@@ -1,6 +1,8 @@
 # Reading the possession study
 
-Open explorer.html in a browser. Select a TinyLM seed and move the checkpoint slider. The horizontal axis is optimizer step, so the earliest measurements are close together. The teal line counts correct continuations. The purple line counts story pairs in which both continuations are correct. The lower plot shows validation loss in nats per token on the same step axis. The marker on each plot follows the slider. The table below the chart compares three ways to guess the model's choice. Each column has the same denominator within a row.
+Open explorer.html and choose Pair 1 in the item menu. Read the keep version and the trade version before looking at each model's noun. The menu contains ten whole pairs spread evenly across the test in generation order. Each model saw the same text, including the instruction-tuned models. The owner pilot was scored separately on these twenty items for this comparison.
+
+To explore training, select a TinyLM seed and move the checkpoint slider. The horizontal axis is optimizer step, so the earliest measurements are close together. The teal line counts correct continuations. The purple line counts story pairs in which both continuations are correct. The lower plot shows validation loss in nats per token on the same step axis. The marker on each plot follows the slider. The table below the chart compares three ways to guess the model's choice. Each column has the same denominator within a row.
 
 ## Work through one pair
 
@@ -11,6 +13,12 @@ Mia has a stick and Jack has a rock. If they keep their things, Mia should still
 A donor story exchanges the two nouns at the beginning. Read both stories, save a component's output on the donor, and run the original again while replacing that output at the last prefix token. Everything else up to the replacement follows the original computation. A change in the answer score measures a causal effect of this replacement. A head contributes through part of an attention layer's output. An MLP transforms the current token representation. Zero ablation removes the chosen outputs. Both operations can disrupt ordinary noun prediction. We require reliable behavior before interpreting either as evidence for a tracking mechanism.
 
 Divide the mean patch-induced score change by the difference available from replacing the entire story with its donor. A near-zero denominator can turn noise into a large recovery fraction. The protocol sets a minimum contrast of 0.10 logits. Discovery and evaluation have separate vocabularies. The selected three components must outperform sets of random components with the same mixture of heads and MLPs. The initial 14M comparisons and the interrupted seed-1701 analyses are preserved under results/causal.
+
+## Read the two modern-model tables
+
+In the behavioral table, compare the Qwen2.5 base rows at 0.5B and 1.5B. Correct trades rose from 68 to 179 out of 192. Correct keeps also increased. Both tests and the complete-pair requirement matter because a model that always assumes a trade can answer every trade correctly. SmolLM2 independently passed at 1.7B in both tuning conditions. These releases show that the unchanged prompts can elicit the expected choices. They leave open how an individual human reader interprets each sentence.
+
+In the causal table, read the selected effect next to the 95th percentile of the 99 random sets. At 1.5B the noun-swap patch cleared that comparison but recovered only a quarter of the whole donor effect. The model still passed after the three heads were zeroed. Switching the donor from keep to trade while leaving both nouns in place also produced a smaller effect than the random threshold. The heads influence the noun score. They do not, on this evidence, explain the ownership update. At 0.5B the three heads were selected independently and their effects describe a failing model.
 
 ## Questions a reviewer could ask
 
@@ -34,7 +42,7 @@ Divide the mean patch-induced score change by the difference available from repl
 18. **Does the seed SD generalize to all runs?** Three seeds give descriptive variation. The owner pilot uses another split and stays outside the estimate.
 19. **Can the sweep prove a minimum parameter count?** It can identify a smallest observed pass on a discrete grid. Untested sizes, prompts and seeds could behave differently.
 20. **What if tracking appears and disappears?** Final screening can miss transient behavior. The local checkpoint trajectories test for sampled reversals.
-21. **How precisely can onset be dated?** The protocol requires two consecutive passing saves. Its interval extends back to the preceding sampled failure.
+21. **How precisely can onset be dated?** The protocol requires two consecutive passing saves and uses the preceding failure to bound onset. Qwen supplied only one distinct base weight file at 1.5B. The observed size boundary cannot date a change during pretraining.
 22. **How do mechanisms compare across seeds?** Compare the pattern of patch effects across template, event and delay against matched random sets. Matching head indices alone is weak evidence.
 23. **What does a missing recovery value mean?** The denominator can be too small, or the intervention may never have been run. The explorer distinguishes these cases.
 24. **Does lower validation loss imply better tracking?** Loss averages over all predicted tokens in a story stream. The paired assay isolates a particular ownership decision.
@@ -43,3 +51,5 @@ Divide the mean patch-induced score change by the difference available from repl
 ## Audit trail
 
 The wordings are in prompts.py and family.py. Protocol v2 explains why failing finals ended the intervention queue. For each checkpoint, behavior_local.py or cloud_scale.py records both noun logits. summarize_behavior.py derives the choice agreements and trajectories. check.py replays the pilot and verifies the raw records. build_explorer.py embeds local results into the single HTML file.
+
+The modern extension uses cloud_modern.py for behavior, modern_patch.py for interventions and modern_results.py for checks and item choices. In each causal JSON, the discovery, test and event fields contain compressed NumPy arrays encoded as base64. modern_results.py shows how to read them and independently verifies their order, endpoint checks and selection. modern_tables.py rebuilds the tables, and typeset.py records the LaTeX source and compiled PDF hashes.

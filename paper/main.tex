@@ -8,7 +8,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-When two children trade objects, the right completion of a story changes even though the children and objects appear in the same order. Three TinyStories decoders averaged 49.22\% correct, and none passed our behavioral criterion at any saved checkpoint. Pythia-12B solved 39 of 192 keep/trade pairs. On exactly the same prefixes, Qwen2.5-1.5B base solved 156 pairs, up from 16 at 0.5B. This positive control establishes that a model can satisfy the criterion with the original wording and next-token readout. It locates a difference between two released sizes. Its timing during training remains unknown.
+When two children trade objects, the right completion of a story changes even though the children and objects appear in the same order. Three TinyStories decoders averaged 49.22\% correct, and none passed our behavioral criterion at any saved checkpoint. Pythia-12B solved 39 of 192 keep/trade pairs. On exactly the same prefixes, Qwen2.5-1.5B base solved 156 pairs, up from 16 at 0.5B. This positive control establishes that a model can satisfy the criterion with the original wording and next-token readout. Three final-position attention heads identified on separate stories reproduced 25.6\% of the available noun-swap effect at 1.5B. Zeroing them left behavior above criterion. Their outputs influence the answer, but the experiment leaves open how the model computes the change of ownership.
 \end{abstract}
 
 \section{Question}
@@ -39,7 +39,16 @@ Qwen2.5-0.5B base answered 140 of 192 keeps correctly but only 68 trades. At 1.5
 
 \input{modern}
 
-We inspected the publisher's base-release branches, tags, commit history and model inventory. We found one distinct pretraining weight file for Qwen2.5-1.5B. We could neither date its behavioral change nor estimate seed variation at that size. The instruction-tuned release represents a later training stage. SmolLM2 has public intermediate checkpoints, but our preregistered ordering selected Qwen for the intervention comparison.
+We inspected the publisher's base-release branches, tags, commit history and model inventory. We found one distinct pretraining weight file for Qwen2.5-1.5B. We could neither date its behavioral change nor estimate seed variation at that size. The instruction-tuned release represents a later training stage. SmolLM2 has public intermediate checkpoints, but our preregistered ordering selected Qwen for the intervention comparison \cite{history,smolsteps}.
+
+\section{What the interventions changed}
+For each discovery story we interchanged the two initial nouns to make a donor. The donor preserved the event, queried name and delay while reversing the correct object. On each original story we replaced one head's output before its projection, or one MLP's down-projection output, at the last token with the corresponding donor value. We ranked components by the mean reduction in the correct noun's logit advantage. On held-out names and nouns we patched the top three together, zeroed their outputs, and repeated both operations for 99 random sets with the same numbers of heads and MLPs. Random thresholds are nearest-rank 95th percentiles. Recovery divides the joint reduction by the difference between clean and whole-donor margins in the clean answer orientation.
+
+Table~\ref{tab:causal} compares the held-out effects. At 0.5B the independently selected sites were heads 7 and 0 in layer 16 and head 10 in layer 20. Together they recovered 22.2\% of the noun-swap contrast. The patch exceeded its random threshold, while zeroing the heads reduced the mean margin by just 0.03 logits. Event-only patching moved it by 0.16 logits (random threshold 0.12). This model failed the behavioral criterion, so the interventions measure sensitivity in a model that often gives the wrong answer after a trade.
+
+At 1.5B the screen selected heads 7, 4 and 1 in layers 22, 23 and 27, respectively (zero-based). Patching the three reduced the margin by 0.92 logits, above the random threshold of 0.24. That accounts for 25.6\% of a 3.57-logit donor effect, below the registered 50\%. Zeroing the heads reduced the mean margin by 0.18 logits, below the random threshold of 0.33. After zeroing, the model solved 166 complete pairs, up from 156. Some close decisions can improve even as the average margin falls.
+
+The noun-swap donor also changes what a child holds in a story without a trade. To test sensitivity to the update itself, we kept the nouns fixed and took final-token activations from the opposite event. We used the same three heads and the same random sets. The selected patch shifted the margin by 0.53 logits, below the random threshold of 0.80. These heads carry information that affects noun choice. The measured effects do not establish that these three outputs implement the trade. Components at earlier token positions, redundant components and interactions beyond the selected three remain possible. For each model we checked the cached final-token computation against direct full-sequence forwards. Replacing all final-position components reproduced the whole donor margin on every held-out item to within 0.0001 logits.
 
 \section{Limits}
 The assay supplies a prefix and two candidate nouns. It cannot establish how long a model sustains an unconstrained story. Three repeated TinyLM runs describe seed variation, and the larger Pythia finals each represent one run. A failed final can follow an earlier success. Comparing TinyStories with Pythia changes corpus, architecture, vocabulary and training budget together. The stories have two named children, two nouns and one possible exchange. One template says the children decided to swap, leaving execution implicit. Correct choices on these stories are compatible with a rule that combines the event word with the queried name and mention order. More entities, interrupted exchanges and repeated transfers would test whether the behavior generalizes.
@@ -55,6 +64,8 @@ OpenAI Codex assisted with protocol drafting, experiment implementation, executi
 \bibitem{qwen} Qwen Team. Qwen2.5 release and model sizes. \url{https://qwenlm.github.io/blog/qwen2.5/}
 \bibitem{smol} Hugging Face. SmolLM2 base and instruct releases. \url{https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B}
 \bibitem{social} P. Tsvilodub et al. On Emergent Social World Models---Evidence for Functional Integration of Theory of Mind and Pragmatic Reasoning in Language Models. ACL, 2026, Appendix D.1. \url{https://aclanthology.org/2026.acl-long.1735/}
+\bibitem{history} Qwen. Qwen2.5-1.5B public release history. \url{https://huggingface.co/Qwen/Qwen2.5-1.5B/commits/main}
+\bibitem{smolsteps} Hugging Face. SmolLM2 intermediate checkpoints. \url{https://huggingface.co/collections/HuggingFaceTB/smollm2-intermediate-checkpoints}
 \end{thebibliography}
 \end{document}
 

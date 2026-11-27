@@ -1,0 +1,28 @@
+\begin{table}[htbp]\centering\small
+\begin{tabular}{lrrrrr}\hline
+Final model & Keep & Trade & Both & Min. template $D$ & Pass \\ \hline
+Qwen2.5-0.5B & 140 & 68 & 16 & 0.12 & No \\
+Qwen2.5-0.5B-Instruct & 153 & 68 & 29 & 0.17 & No \\
+Qwen2.5-1.5B & 169 & 179 & 156 & 1.30 & Yes \\
+Qwen2.5-1.5B-Instruct & 173 & 178 & 159 & 1.77 & Yes \\
+Qwen2.5-3B & 149 & 169 & 126 & 1.23 & Yes \\
+Qwen2.5-3B-Instruct & 156 & 172 & 136 & 2.65 & Yes \\
+Qwen2.5-7B & 161 & 192 & 161 & 2.09 & Yes \\
+Qwen2.5-7B-Instruct & 145 & 192 & 145 & 3.20 & Yes \\
+Qwen2.5-14B & 123 & 190 & 121 & 0.95 & Yes \\
+Qwen2.5-14B-Instruct & 121 & 190 & 119 & 1.89 & Yes \\
+SmolLM2-135M & 116 & 82 & 9 & 0.05 & No \\
+SmolLM2-135M-Instruct & 121 & 81 & 12 & 0.10 & No \\
+SmolLM2-360M & 136 & 85 & 33 & 0.04 & No \\
+SmolLM2-360M-Instruct & 145 & 107 & 61 & 0.18 & No \\
+SmolLM2-1.7B & 168 & 139 & 115 & 0.48 & Yes \\
+SmolLM2-1.7B-Instruct & 139 & 150 & 97 & 0.74 & Yes \\
+\hline\end{tabular}
+\caption{Higher-logit noun choices on identical raw prefixes. Keep, trade and complete pairs each have denominator 192. $D$ is the correct noun's logit minus its alternative's.}\label{tab:controls}\end{table}
+\begin{table}[htbp]\centering\small
+\begin{tabular}{lrrrrrr}\hline
+Model & Donor & Patch & Random$_{95}$ & Zero & Random$_{95}$ & Recovery \\ \hline
+Qwen2.5-0.5B & 0.63 & 0.14 & 0.03 & 0.03 & 0.06 & 22.2\% \\
+Qwen2.5-1.5B & 3.57 & 0.92 & 0.24 & 0.18 & 0.33 & 25.6\% \\
+\hline\end{tabular}
+\caption{Joint interventions on three discovery-selected components at the final token. Effects and random 95th percentiles are in logits on held-out stories.}\label{tab:causal}\end{table}
