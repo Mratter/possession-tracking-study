@@ -24,7 +24,7 @@ class Prefix:
                      for prefix,last in zip(self.cache[layer],(key,value)))
 
 
-def take_output(net, ids, heads):
+def take_output(net, ids):
     before, mlp = {}, {}
     with ExitStack() as hooks:
         for i,layer in enumerate(net.model.layers):
@@ -79,8 +79,8 @@ def effects(net, rows, conditions, event_donor=False):
             ids=torch.tensor([rows[i]["ids"] for i in ix],device="cuda")
             did=torch.tensor([rows[donor_ix[i]]["ids"] for i in ix],device="cuda")
             candidates=torch.tensor([rows[i]["choices"][::1 if rows[i]["target"]==0 else -1] for i in ix],device="cuda")
-            clean,_,_=take_output(net,ids,heads)
-            donor,attn,mlp=take_output(net,did,heads)
+            clean,_,_=take_output(net,ids)
+            donor,attn,mlp=take_output(net,did)
             weights=net.lm_head.weight[candidates]
             def margin(hidden):
                 scores=torch.einsum("nbh,bch->nbc",hidden,weights)
@@ -142,7 +142,7 @@ def verify_full(net,rows,conditions,raw,indices):
         ids=torch.tensor([r["ids"]],device="cuda")
         a,b=r["choices"]
         donor=torch.tensor([[b if t==a else a if t==b else t for t in r["ids"]]],device="cuda")
-        _,attn,mlp=take_output(net,donor,heads)
+        _,attn,mlp=take_output(net,donor)
         for index in indices:
             mode,parts=conditions[index]
             with ExitStack() as hooks:
@@ -170,6 +170,7 @@ def analyze(net,rows):
     train=[r for r in rows if r["pair"].startswith("discovery-")]
     test=[r for r in rows if r["pair"].startswith("test-")]
     configs=[("patch",[p]) for p in components]
+    print("Discovery components:",len(components),flush=True)
     screen=effects(net,train,[*configs,("patch",[]),("patch",components)])
     np.testing.assert_allclose(screen[-2:],screen[:2],atol=0.002,rtol=1e-4)
     drops=(screen[0]-screen[2:-2]).mean(axis=1,dtype=np.float64)
@@ -180,10 +181,13 @@ def analyze(net,rows):
     sets=[selected]+[sorted(rng.sample([p for p in components if p[1]<heads],n)+
                             rng.sample([p for p in components if p[1]==heads],3-n)) for _ in range(99)]
     conditions=[(mode,s) for mode in ("patch","zero") for s in sets]
+    print("Held-out noun patch and zero:",selected,flush=True)
     held=effects(net,test,conditions+[("patch",[]),("patch",components)])
     np.testing.assert_allclose(held[-2:],held[:2],atol=0.002,rtol=1e-4)
     held_error=verify_full(net,test,conditions,held,[0,1,100,101])
+    print("Held-out event patch",flush=True)
     event=effects(net,test,[("patch",s) for s in sets]+[("patch",[]),("patch",components)],event_donor=True)
     np.testing.assert_allclose(event[-2:],event[:2],atol=0.002,rtol=1e-4)
     return dict(event=raw64(event),full_forward_error=dict(discovery=discovery_error,test=held_error),components=components,sets=sets,discovery=raw64(screen),test=raw64(held),
                 items={s:[[r["pair"],r["trade"]] for r in rs] for s,rs in (("test",test),("discovery",train))})
+
