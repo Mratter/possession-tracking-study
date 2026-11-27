@@ -1,0 +1,37 @@
+\begin{table}[htbp]\centering\small
+\caption{Behavior and rule agreement. Correct counts use 384 stories. Both-correct and same-choice counts use 192 pairs. Keep and trade accuracies and the three rule agreements are percentages. Pythia rows give nominal size and seed when numbered. Larger releases use seed 1234.}
+\begin{tabular}{lrrrrrrrr}
+\hline
+Model & Correct & Keep & Trade & Both & Same & Last & Orig. & Lex. \\
+TinyLM 407 (pilot) & 194 & 50.5 & 50.5 & 9 & 176 & 31.8 & 50.0 & 57.8 \\
+14M / 1 & 192 & 50.0 & 50.0 & 0 & 192 & 50.0 & 50.0 & 100.0 \\
+14M / 2 & 195 & 50.5 & 51.0 & 9 & 177 & 49.2 & 49.7 & 90.4 \\
+14M / 3 & 192 & 50.0 & 50.0 & 0 & 192 & 50.0 & 50.0 & 100.0 \\
+TinyLM 1701 & 189 & 49.0 & 49.5 & 11 & 167 & 60.7 & 49.7 & 60.2 \\
+TinyLM 1702 & 186 & 48.4 & 48.4 & 12 & 162 & 50.5 & 50.0 & 63.5 \\
+TinyLM 1703 & 192 & 49.5 & 50.5 & 4 & 184 & 52.6 & 49.5 & 97.4 \\
+31M / 1 & 191 & 49.5 & 50.0 & 5 & 181 & 47.7 & 49.7 & 53.4 \\
+70M / 1 & 193 & 54.7 & 45.8 & 1 & 191 & 65.9 & 54.4 & 76.8 \\
+160M / 1 & 195 & 51.0 & 50.5 & 5 & 185 & 74.2 & 50.3 & 75.8 \\
+410M / 1 & 204 & 85.4 & 20.8 & 15 & 174 & 38.5 & 82.3 & 64.6 \\
+1B & 201 & 69.3 & 35.4 & 15 & 171 & 47.1 & 66.9 & 71.6 \\
+1.4B & 192 & 64.1 & 35.9 & 11 & 170 & 69.8 & 64.1 & 34.4 \\
+2.8B & 207 & 78.1 & 29.7 & 20 & 167 & 47.7 & 74.2 & 48.7 \\
+6.9B & 203 & 84.9 & 20.8 & 11 & 181 & 54.4 & 82.0 & 63.3 \\
+12B & 229 & 71.4 & 47.9 & 39 & 151 & 37.8 & 61.7 & 52.9 \\
+\hline\end{tabular}
+\end{table}
+\begin{table}[htbp]\centering\small
+\caption{Role controls. Object-choice columns count correct responses out of 192 for each final state. Transfer columns give correct recipient-role responses out of 16 per giver.}
+\begin{tabular}{lrrrr}
+\hline
+Model & Child holds toy & Parent holds toy & Parent gives & Child gives \\
+TinyLM 407 (pilot) & 96 & 97 & 14 & 3 \\
+TinyLM 1701 & 96 & 96 & 16 & 0 \\
+TinyLM 1702 & 100 & 96 & 13 & 2 \\
+TinyLM 1703 & 97 & 96 & 0 & 16 \\
+14M / 1 & 96 & 96 & 16 & 0 \\
+14M / 2 & 96 & 96 & 16 & 0 \\
+14M / 3 & 97 & 97 & 16 & 0 \\
+\hline\end{tabular}
+\end{table}
