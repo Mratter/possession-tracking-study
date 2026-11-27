@@ -65,6 +65,9 @@ def map_stats(r):
     qe = float((clean-np.array(r["query_patch"])).mean())
     qr = ratio(qe,qb)
     return dict(anchor=[l,p],token=r["tokens"][0][p],verb=r["verb"],query=r["name"],
+                verb_blocks=np.flatnonzero(qualifies[:,r["verb"]]).tolist(),
+                final_blocks=np.flatnonzero(qualifies[:,-1]).tolist(),
+                interior_cells=int(qualifies[:,r["verb"]+1:-1].sum()),
                 depth=r["layers"],tokens=T,contrast=B,mean_effect=effect,recovery=ratio(effect,B),
                 per_query=qgroups,donor_choices=int((raw[l,p]<0).sum()),event_pass=bool(qualifies[l,p]),
                 query_contrast=qb,query_effect=qe,query_recovery=qr,
@@ -93,15 +96,48 @@ def path_stats(r):
                 abs(remaining[0])<=.2*B and effect[0]>e95 and removed[0]>c95))
 
 
-def summarize():
-    summary = dict(maps={},paths={})
-    for model,split in [(PRIMARY,"discovery"),(PRIMARY,"fresh"),(SMALL,"fresh"),(OTHER,"fresh")]:
-        data = read(model,"map",split)
-        prior = json.loads((ROOT/f"results/modern/behavior/{model}.json").read_text())
-        assert data["revision"]==prior["revision"]
-        key = model+" "+split
-        summary["maps"][key]={t:map_stats(r) for t,r in data["templates"].items()}
-    discovered = read(PRIMARY,"paths","discovery")["templates"]
+def windows():
+    result = {}
+    for t,r in read(PRIMARY,"map","discovery")["templates"].items():
+        clean,B = baseline(r)
+        d = clean-array(r["raw"])
+        sufficient = (d.mean(2)>=.5*B) & (B>=.1)
+        for q in (0,1):
+            sufficient &= d[:,:,[i for i,row in enumerate(r["rows"]) if row["query"]==q]].mean(2)>0
+        last = int(np.flatnonzero(sufficient[:,-1])[0])
+        first = int(np.flatnonzero(sufficient[:last,r["verb"]])[-1])
+        result[t]=dict(window=[first,last],layers=r["layers"])
+    return result
+
+
+def answer_stats(r,control):
+    clean,B=baseline(r)
+    np.testing.assert_allclose(clean,control["clean"],atol=.002)
+    query=array(control["query_raw"])
+    noun=array(control["noun_final_raw"])
+    event=array(r["raw"])
+    assert query.shape==event.shape and noun.shape==event[:,-1].shape
+    l,p=r["anchor"]
+    np.testing.assert_allclose(query[l,p],r["query_patch"],atol=.002)
+    groups=np.array([row["query"] for row in r["rows"]])
+    joint=np.ones(len(noun),dtype=bool)
+    profiles={}
+    for key,raw,partner in (("event",event[:,-1],1),("query",query[:,-1],2),("noun",noun,4)):
+        donor=-clean[np.arange(len(clean))^partner]
+        np.testing.assert_allclose(raw[-1],donor,atol=.002)
+        contrast=(clean-donor).mean()
+        delta=clean-raw
+        enough=(delta.mean(1)>=.5*contrast) & (contrast>=.1)
+        for q in (0,1):
+            enough &= delta[:,groups==q].mean(1)>0
+        joint &= enough
+        profiles[key]=np.flatnonzero(enough).tolist()
+    return dict(blocks=np.flatnonzero(joint).tolist(),by_donor=profiles)
+
+
+def verify_paths(phase):
+    discovered = read(PRIMARY,phase,"discovery")["templates"]
+    stats = {}
     for r in discovered.values():
         clean,_ = baseline(r)
         for stage in ("sender","receiver"):
@@ -109,16 +145,34 @@ def summarize():
             ranking = np.argsort(-(clean-raw).mean(1),kind="stable")[:4]
             assert [r[stage+"_pool"][i] for i in ranking]==r[stage+"s"]
     for model in (PRIMARY,SMALL):
-        data = read(model,"paths","fresh")
-        summary["paths"][model]={t:path_stats(r) for t,r in data["templates"].items()}
+        data = read(model,phase,"fresh")
+        stats[model]={t:path_stats(r) for t,r in data["templates"].items()}
         for t,r in data["templates"].items():
             ref = read(model,"map","fresh")["templates"][t]
             np.testing.assert_allclose(r["clean"],ref["clean"],atol=.002)
+            if phase=="edge":
+                for field in ("path","clamp"):
+                    np.testing.assert_allclose(array(r[field+"_raw"])[0],r["full_"+field],atol=.002)
             if model==PRIMARY:
                 assert set(map(tuple,r["senders"]))==set(map(tuple,discovered[t]["senders"]))
                 assert set(map(tuple,r["receivers"]))==set(map(tuple,discovered[t]["receivers"]))
+    return stats
+
+
+def summarize():
+    summary = dict(maps={},paths=verify_paths("paths"),edges=verify_paths("edge"))
+    assert windows()==json.loads((FOLDER/"windows.json").read_text())
+    for model,split in [(PRIMARY,"discovery"),(PRIMARY,"fresh"),(SMALL,"fresh"),(OTHER,"fresh")]:
+        data = read(model,"map",split)
+        prior = json.loads((ROOT/f"results/modern/behavior/{model}.json").read_text())
+        assert data["revision"]==prior["revision"]
+        key = model+" "+split
+        summary["maps"][key]={t:map_stats(r) for t,r in data["templates"].items()}
+        controls = data if model==OTHER else read(model,"edge",split)
+        for t,r in data["templates"].items():
+            summary["maps"][key][t]["readout"]=answer_stats(r,controls["templates"][t])
     summary["family_transfer"] = all(r["event_pass"] for r in summary["maps"][OTHER+" fresh"].values())
-    summary["circuit_support"] = all(r["passed"] for r in summary["paths"][PRIMARY].values())
+    summary["circuit_support"] = {key:all(r["passed"] for r in summary[key][PRIMARY].values()) for key in ("paths","edges")}
     return summary
 
 

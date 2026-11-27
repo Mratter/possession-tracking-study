@@ -146,3 +146,87 @@ def path_study(t,plan):
     assert all(l<=path.l for l,p,h in ss) and all(l>path.l for l,p,h in rr)
     return dict(**base,senders=ss,receivers=rr,collisions=[len(plan["senders"])-len(ss),len(plan["receivers"])-len(rr)],
                 **path.evaluate(ss,rr))
+
+class VerbEdges(Paths):
+    """Only the event token's K and V can carry donor information into a sender head."""
+    def __init__(self,t,first,last):
+        super().__init__(t,(last,t.T-1))
+        self.sender_pool = [(l,t.T-1,h) for l in range(first,last+1) for h in range(t.H)]
+        self.receiver_pool = self.pool(range(last+1,min(last+4,t.L)),(t.T-1,))
+        assert self.receiver_pool
+        self.from_verb = {}
+        for l in range(first,last+1):
+            attn = t.layers[l].self_attn
+            def swap(mod,args,out):
+                out[:,t.verb] = out[t.event,t.verb]
+            def capture(mod,args):
+                self.from_verb[l] = args[0][:,-1].clone()
+            with ExitStack() as hooks:
+                for projection in (attn.k_proj,attn.v_proj):
+                    hooks.enter_context(projection.register_forward_hook(swap))
+                hooks.enter_context(attn.o_proj.register_forward_pre_hook(capture))
+                t.advance(t.x[l],l,l+1)
+
+    def landmark(self,sender_sets):
+        def source(slot,unit):
+            l,p,h = unit
+            return self.from_verb[l].chunk(self.t.H,dim=-1)[h]
+        return self.edit(sender_sets,self.l+1,source)[:,-1].clone()
+
+    def full_check(self,senders,receivers):
+        """Repeat the selected route with ordinary complete model forwards."""
+        t = self.t
+        def full():
+            logits=t.net(t.ids,use_cache=False,logits_to_keep=1).logits[:,-1].gather(1,t.answers)
+            return (logits[:,0]-logits[:,1]).cpu().numpy()
+        def hook_output(stack,u,action):
+            l,p,h=u
+            if h==t.H:
+                def post(mod,args,out):
+                    action(self.value(out,u))
+                stack.enter_context(t.layers[l].mlp.register_forward_hook(post))
+            else:
+                def pre(mod,args):
+                    action(self.value(args[0],u))
+                stack.enter_context(t.layers[l].self_attn.o_proj.register_forward_pre_hook(pre))
+        send,recv={},{}
+        for l in sorted({u[0] for u in senders}):
+            attn=t.layers[l].self_attn
+            with ExitStack() as stack:
+                def swap(mod,args,out):
+                    out[:,t.verb]=out[t.event,t.verb]
+                for module in (attn.k_proj,attn.v_proj):
+                    stack.enter_context(module.register_forward_hook(swap))
+                for u in (u for u in senders if u[0]==l):
+                    hook_output(stack,u,lambda tensor,u=u:send.update({u:tensor.clone()}))
+                full()
+        with ExitStack() as stack:
+            for u in senders:
+                hook_output(stack,u,lambda tensor,u=u:tensor.copy_(send[u]))
+            for u in receivers:
+                hook_output(stack,u,lambda tensor,u=u:recv.update({u:tensor.clone()}))
+            full()
+        with ExitStack() as stack:
+            for u in receivers:
+                hook_output(stack,u,lambda tensor,u=u:tensor.copy_(recv[u]))
+            routed=full()
+        with ExitStack() as stack:
+            for u in set(senders+receivers):
+                hook_output(stack,u,lambda tensor,u=u:tensor.copy_((self.clean(u)+self.clean(u)[t.event])*.5))
+            clamped=full()
+        return dict(full_path=routed.tolist(),full_clamp=clamped.tolist())
+
+
+def verb_study(t,plan):
+    first,last = [transfer(l,plan["layers"],t.L) for l in plan["window"]]
+    path = VerbEdges(t,first,last)
+    common = dict(window=[first,last],anchor=[last,t.T-1])
+    if "senders" not in plan:
+        return dict(**common,**path.screen())
+    def convert(units):
+        return sorted(set((transfer(l,plan["layers"],t.L),t.T-1,
+                       t.H if h==plan["heads"] else transfer(h,plan["heads"],t.H)) for l,p,h in units))
+    ss,rr = convert(plan["senders"]),convert(plan["receivers"])
+    assert set(ss)<=set(path.sender_pool) and all(l>last for l,p,h in rr)
+    return dict(**common,senders=ss,receivers=rr,collisions=[4-len(ss),4-len(rr)],
+                **path.evaluate(ss,rr),**path.full_check(ss,rr))

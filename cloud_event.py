@@ -33,10 +33,12 @@ def main(model:str,phase:str,ref:str):
     folder.mkdir(parents=True,exist_ok=True)
     operation,split = phase.split("-")[1:]
     plans = {}
-    if (operation,split)!=("map","discovery"):
-        prior = "paths" if operation=="paths" and split=="fresh" else "map"
+    if operation=="edge" and split=="discovery":
+        plans = json.loads((folder/"windows.json").read_text())
+    elif (operation,split)!=("map","discovery"):
+        prior = operation if operation in ("paths","edge") and split=="fresh" else "map"
         plans = json.loads((folder/f"Qwen2.5-1.5B-{prior}-discovery.json").read_text())["templates"]
-        plans = {t:{k:r[k] for k in ("anchor","layers","heads","tokens","senders","receivers") if k in r} for t,r in plans.items()}
+        plans = {t:{k:r[k] for k in ("anchor","layers","heads","tokens","senders","receivers","window") if k in r} for t,r in plans.items()}
     name = model.split("/")[-1]
     rev = json.loads(Path(f"results/modern/behavior/{name}.json").read_text())["revision"]
     result = evaluate.remote(model,rev,TEMPLATES,split,operation,plans)

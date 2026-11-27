@@ -95,20 +95,34 @@ class Trace:
         x[:,p] = values
         return self.margin(self.advance(x,l+1,self.L))
 
-    def map(self):
+    def map(self, donor_index=None):
+        donor_index = self.event if donor_index is None else donor_index
         raw = np.broadcast_to(self.clean,(self.L,self.T,self.B)).copy()
         for l in range(self.L):
             x = self.x[l+1]
-            positions = (x != x[self.event]).any(-1).any(0).nonzero().flatten().tolist()
+            positions = (x != x[donor_index]).any(-1).any(0).nonzero().flatten().tolist()
             for off in range(0,len(positions),4):
                 group = positions[off:off+4]
                 batch = x.repeat(len(group),1,1)
                 for j,p in enumerate(group):
-                    batch[j*self.B:(j+1)*self.B,p] = x[self.event,p]
+                    batch[j*self.B:(j+1)*self.B,p] = x[donor_index,p]
                 raw[l,group] = self.margin(self.advance(batch,l+1,self.L))
-        np.testing.assert_allclose(raw[-1,-1],self.donor,atol=.002,rtol=1e-4)
-        np.testing.assert_allclose(raw[:,:self.verb], np.broadcast_to(self.clean,raw[:,:self.verb].shape),atol=.002)
+        np.testing.assert_allclose(raw[-1,-1],-self.clean[donor_index.cpu().numpy()],atol=.002,rtol=1e-4)
+        first=int((self.ids != self.ids[donor_index]).any(0).nonzero()[0])
+        np.testing.assert_allclose(raw[:,:first], np.broadcast_to(self.clean,raw[:,:first].shape),atol=.002)
         return raw
+
+    def answer_controls(self):
+        opposite = torch.arange(self.B,device=self.net.device)^4
+        for i,j in enumerate(opposite.tolist()):
+            a,b = self.rows[i],self.rows[j]
+            assert a["objects"]==b["objects"][::-1] and a["target"]==b["target"]
+            ids = self.ids[i]
+            differences = ids!=self.ids[j]
+            assert differences.sum()==2 and set(ids[differences].tolist())==set(self.answers[i].tolist())
+        noun = [self.downstream(l,-1,self.x[l+1][opposite,-1])[0] for l in range(self.L)]
+        np.testing.assert_allclose(noun[-1],-self.clean[opposite.cpu().numpy()],atol=.002,rtol=1e-4)
+        return dict(query_raw=pack(self.map(self.query)),noun_final_raw=pack(noun))
 
     def info(self):
         return dict(rows=self.rows,tokens=self.tokens,clean=self.clean.tolist(),donor=self.donor.tolist(),
@@ -153,7 +167,12 @@ def measure(net,tok,templates,template,split,phase,plan):
         q = tr.downstream(l,p,tr.x[l+1][tr.query,p])[0]
         record.update(raw=pack(raw),anchor=site,qualified=qualified,query_patch=q.tolist(),
                       query_donor=(-tr.clean[np.arange(tr.B)^2]).tolist())
+    elif phase == "edge":
+        from event_paths import verb_study
+        record.update(verb_study(tr,plan))
     else:
         from event_paths import path_study
         record.update(path_study(tr,plan))
+    if phase=="edge" or (phase=="map" and net.config.model_type=="llama"):
+        record.update(tr.answer_controls())
     return record
