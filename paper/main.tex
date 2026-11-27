@@ -8,7 +8,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Three independently trained TinyStories decoders averaged 49.22\% correct when asked which object a child held after two children kept or exchanged their belongings. None met our behavioral criterion at any saved checkpoint. We screened final checkpoints in the Pythia series using the same paired stories. The 12B model answered 229 of 384 stories correctly. Of the 41 pairs on which it changed its choice, it changed in the correct direction on 39. On the remaining 151 pairs it chose the same noun after keep and trade. This partial sensitivity to the update leaves the onset of reliable tracking unresolved.
+When two children trade objects, the right completion of a story changes even though the children and objects appear in the same order. Three TinyStories decoders averaged 49.22\% correct, and none passed our behavioral criterion at any saved checkpoint. Pythia-12B solved 39 of 192 keep/trade pairs. On exactly the same prefixes, Qwen2.5-1.5B base solved 156 pairs, up from 16 at 0.5B. This positive control establishes that a model can satisfy the criterion with the original wording and next-token readout. It locates a difference between two released sizes. Its timing during training remains unknown.
 \end{abstract}
 
 \section{Question}
@@ -18,6 +18,8 @@ When a model chooses the right noun, it might have recalled the last noun, prefe
 Each split crosses two pairs of names, two noun pairs, both mention orders for names and objects, three templates, two delays, and both queried children. Keep and trade stories share the introduction and query. The long delay inserts two neutral sentences. We score the next token given the supplied story. Each candidate appends as one token. A tie counts as failure. We required at least 60\% accuracy separately on keep and trade, at least 40\% of complete pairs correct, and a positive mean correct-minus-alternative logit margin for each template. The owner pilot uses different names and nouns from the repeated runs.
 
 The TinyLM decoder has 10,573,440 parameters, eight layers and five heads per layer. Three new runs used the owner's TinyStories data and tokenizer for 12,288 updates of 8,192 targets each. We evaluated initialization and 21 subsequent saves per seed. After the owner pilot and three Pythia-14M runs missed the behavioral criterion, we registered a size screen before evaluating further public sizes. We retained existing interventions and stopped the local intervention queue. We tested nine further sizes from 31M through 12B in the standard Pythia series \cite{pythia}. The screen used seed 1 through 410M and the main run above it. Replication and intermediate public checkpoints were conditional on a final pass.
+
+We then registered a positive-control screen of Qwen2.5 base and instruction-tuned releases at five sizes from 0.5B to 14B, plus SmolLM2 at 135M, 360M and 1.7B \cite{qwen,smol}. Qwen2.5 base and instruction-tuned models have also been evaluated on box-content completions \cite{social}. Each model here received the same raw story prefix, without a chat wrapper. We verified that each candidate, including its leading space, extended that prefix by exactly one token. We compared both logits in fp32. Ten pairs selected by equally spaced indices in the fixed item order appear in the companion explorer, alongside the two possible nouns, the expected answer and each final model's choice.
 
 \section{Results}
 The owner pilot got 194/384 items right. The two nouns together carried 80.32\% of its next-token probability on average, and it solved all four simple copy controls. Yet it kept the same preferred noun on 176/192 pairs. The three new finals ranged from 48.44\% to 50.00\% correct (sample SD 0.78 percentage points). Across their 66 saves, the largest complete-pair score was 16/192. Validation loss fell from about 7.7 to 1.59 nats per token in each run. Within-seed rank correlations between loss and pair success were $-0.64$, $-0.79$ and $-0.53$ in seed order. Each series had downward as well as upward changes in pair success.
@@ -30,18 +32,29 @@ We fitted a word preference for each unordered noun pair on two templates and pr
 In 110,558 packed training stories, 31,737 contained both a parent and a child word. Explicit toy-holding matches occurred with 15 child and two parent subjects. Giving verbs occurred 14.67 times per thousand parent mentions and 1.31 times per thousand child mentions. These patterns omit names, pronouns and implicit subjects. The owner pilot barely changed accuracy between child-holds-toy and parent-holds-toy conditions. Its recipient-role choices depended strongly on giver direction (Table 2). A preference for the word \emph{child} could contribute to that difference. An early generator duplicated name orders. We corrected the wording and reran the transfer contrast, which remains exploratory.
 
 \paragraph{Causal evidence.}
-The original analysis swapped the nouns in a donor story, patched final-position head or MLP outputs into the clean computation, and compared three selected components against 99 matched random sets. The donor contrasts for the three 14M seeds were 0.00164, 0.02520 and 0.00093 logits. All fell below the registered 0.10 minimum for interpreting the recovery fraction. The interrupted seed-1701 series also had a final contrast below this floor. No final in the revised screen qualified for intervention or for dating the onset of a passing public mechanism.
+The original analysis swapped the nouns in a donor story, patched final-position head or MLP outputs into the clean computation, and compared three selected components against 99 matched random sets. The donor contrasts for the three 14M seeds were 0.00164, 0.02520 and 0.00093 logits. All fell below the registered 0.10 minimum for interpreting the recovery fraction. The interrupted seed-1701 series also had a final contrast below this floor. No Pythia final qualified for a follow-up under the behavioral gate.
+
+\section{Positive controls and the first observed pass}
+Qwen2.5-0.5B base answered 140 of 192 keeps correctly but only 68 trades. At 1.5B the corresponding counts were 169 and 179. The model answered both versions correctly on 156 pairs (81.25\%), and its weakest template still had a positive mean margin. The original gate therefore distinguishes at least two releases within one base-model family. Table~\ref{tab:controls} gives the entire size and tuning grid. A passing completion shows a preference between the two supplied nouns. It does not establish that the model would generate an unprompted account of the trade.
+
+\input{modern}
+
+We inspected the publisher's base-release branches, tags, commit history and model inventory. We found one distinct pretraining weight file for Qwen2.5-1.5B. We could neither date its behavioral change nor estimate seed variation at that size. The instruction-tuned release represents a later training stage and cannot serve as an independent pretraining seed.
 
 \section{Limits}
-The assay supplies a prefix and two candidate nouns. It cannot establish how long a model sustains an unconstrained story. Three repeated TinyLM runs describe seed variation, and the larger Pythia finals each represent one run. A failed final can follow an earlier success. Comparing TinyStories with Pythia changes corpus, architecture, vocabulary and training budget together. The strongest positive observation is narrow. At 12B an update sometimes reversed the noun preference correctly under a fixed query. General ownership tracking would require success on a wider range of updates and entities.
+The assay supplies a prefix and two candidate nouns. It cannot establish how long a model sustains an unconstrained story. Three repeated TinyLM runs describe seed variation, and the larger Pythia finals each represent one run. A failed final can follow an earlier success. Comparing TinyStories with Pythia changes corpus, architecture, vocabulary and training budget together. The stories have two named children, two nouns and one possible exchange. One template says the children decided to swap, leaving execution implicit. Correct choices on these stories are compatible with a rule that combines the event word with the queried name and mention order. More entities, interrupted exchanges and repeated transfers would test whether the behavior generalizes.
 
 \section*{Acknowledgments}
 OpenAI Codex assisted with protocol drafting, experiment implementation, execution, analysis, and writing throughout this private draft. Human author review is pending.
 
-\begin{thebibliography}{4}
+\begin{thebibliography}{9}
 \bibitem{kim} N. Kim and S. Schuster. Entity Tracking in Language Models. ACL, 2023. \url{https://aclanthology.org/2023.acl-long.213/}
 \bibitem{prakash} Prakash et al. Fine-Tuning Enhances Existing Mechanisms: A Case Study on Entity Tracking. \url{https://arxiv.org/abs/2402.14811}
-\bibitem{swap} A retrieval conditioned rebinding circuit for dynamic entity tracking in large language models. \url{https://arxiv.org/html/2606.08644v1}
+\bibitem{swap} S. Oh and V. Demberg. A retrieval conditioned rebinding circuit for dynamic entity tracking in large language models. \url{https://arxiv.org/html/2606.08644v1}
 \bibitem{pythia} EleutherAI. Pythia release inventory, checkpoints and additional training seeds. \url{https://github.com/EleutherAI/pythia}
+\bibitem{qwen} Qwen Team. Qwen2.5 release and model sizes. \url{https://qwenlm.github.io/blog/qwen2.5/}
+\bibitem{smol} Hugging Face. SmolLM2 base and instruct releases. \url{https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B}
+\bibitem{social} P. Tsvilodub et al. On Emergent Social World Models---Evidence for Functional Integration of Theory of Mind and Pragmatic Reasoning in Language Models. ACL, 2026, Appendix D.1. \url{https://aclanthology.org/2026.acl-long.1735/}
 \end{thebibliography}
 \end{document}
+
