@@ -35,7 +35,7 @@ In 110,558 packed training stories, 31,737 contained both a parent and a child w
 The original analysis swapped the nouns in a donor story, patched final-position head or MLP outputs into the clean computation, and compared three selected components against 99 matched random sets. The donor contrasts for the three 14M seeds were 0.00164, 0.02520 and 0.00093 logits. All fell below the registered 0.10 minimum for interpreting the recovery fraction. The interrupted seed-1701 series also had a final contrast below this floor. No Pythia final qualified for a follow-up under the behavioral gate.
 
 \section{Positive controls and the first observed pass}
-Qwen2.5-0.5B base answered 140 of 192 keeps correctly but only 68 trades. At 1.5B the corresponding counts were 169 and 179. The model answered both versions correctly on 156 pairs (81.25\%), and its weakest template still had a positive mean margin. The original gate therefore distinguishes at least two releases within one base-model family. Table~\ref{tab:controls} gives the entire size and tuning grid. A passing completion shows a preference between the two supplied nouns. It does not establish that the model would generate an unprompted account of the trade.
+Qwen2.5-0.5B base answered 140 of 192 keeps correctly but only 68 trades. At 1.5B the corresponding counts were 169 and 179. The model answered both versions correctly on 156 pairs (81.25\%), and its weakest template still had a positive mean margin. The original gate therefore distinguishes at least two releases within one base-model family. Both Qwen tuning conditions passed at every tested size from 1.5B upward. Performance varied above that boundary. The 14B base model solved 121 complete pairs, with 123 correct keeps and 190 correct trades. Table~\ref{tab:controls} gives the entire size and tuning grid. A passing completion shows a preference between the two supplied nouns. It does not establish that the model would generate an unprompted account of the trade.
 
 \input{modern}
 
@@ -57,4 +57,5 @@ OpenAI Codex assisted with protocol drafting, experiment implementation, executi
 \bibitem{social} P. Tsvilodub et al. On Emergent Social World Models---Evidence for Functional Integration of Theory of Mind and Pragmatic Reasoning in Language Models. ACL, 2026, Appendix D.1. \url{https://aclanthology.org/2026.acl-long.1735/}
 \end{thebibliography}
 \end{document}
+
 
