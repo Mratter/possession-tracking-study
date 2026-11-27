@@ -39,8 +39,11 @@ def explain(rows):
         original=mean(agree(r,r["objects"][r["query"]]) for r in items),lexical=mean(lexical))
 
 def main():
+    def scale_order(p):
+        record=json.loads(p.read_text())
+        return record["parameters"],record["model"],record["step"]
     files=[R/"pilot.json",*sorted(R.glob("pythia-*-test.json")),*sorted(R.glob("tiny-*/step-12288.json")),
-           *sorted((R/"scale").glob("*.json"))]
+           *sorted((R/"scale").glob("*.json"),key=scale_order)]
     finals={str(p.relative_to(R).as_posix()):explain(json.loads(p.read_text())["rows"]) for p in files}
     curves={}
     for seed in (1701,1702,1703):

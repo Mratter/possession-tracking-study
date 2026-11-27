@@ -1,9 +1,7 @@
-"""Fetch pinned public Pythia weights and evaluate the fixed batteries locally."""
+"""Verify cached public Pythia weights and evaluate the fixed batteries locally."""
 import hashlib
 import json
 import os
-import shutil
-import urllib.request
 from pathlib import Path
 
 os.environ.setdefault("HF_HOME", str(Path("work/hf").resolve()))
@@ -25,19 +23,15 @@ def fetch(seed):
     model = f"EleutherAI/pythia-14m-seed{seed}"
     rev = REVISIONS[seed]
     directory = Path("work") / f"pythia-{seed}"
-    directory.mkdir(parents=True, exist_ok=True)
-    url = "https://huggingface.co"
     source = json.loads(Path("results/pythia-sources.json").read_text())[str(seed)]
     assert source["revision"]==rev and source["model"]==model
     tree = source["files"]
     hashes = {}
     for name in ("pytorch_model.bin","config.json","tokenizer.json"):
         metadata = tree[name]
-        dest = directory / name
-        path = dest if dest.exists() else dest.with_suffix(".partial")
-        if path != dest:
-            with urllib.request.urlopen(f"{url}/{model}/resolve/{rev}/{name}", timeout=120) as source, path.open("wb") as out:
-                shutil.copyfileobj(source, out)
+        path = directory / name
+        if not path.is_file():
+            raise FileNotFoundError(f"{path} is absent. Evaluate missing public checkpoints on Modal.")
         assert path.stat().st_size == metadata["size"]
         hashes[name] = sha(path)
         if "lfs" in metadata:
@@ -45,8 +39,6 @@ def fetch(seed):
         else:
             raw = path.read_bytes()
             assert hashlib.sha1(f"blob {len(raw)}\0".encode()+raw).hexdigest() == metadata["oid"]
-        if path != dest:
-            path.replace(dest)
     return directory, dict(model=model, revision=rev, step=143000, sha256=hashes)
 
 

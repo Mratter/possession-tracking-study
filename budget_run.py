@@ -1,6 +1,7 @@
 """Run one registered screen with a conservative host-inclusive reservation."""
 import csv
 import math
+import json
 import os
 from pathlib import Path
 import subprocess
@@ -13,9 +14,11 @@ ledger = Path("E:/Flagships/_orchestrator/modal-ledger.csv")
 model = sys.argv[1]
 step = int(sys.argv[2]) if len(sys.argv)>2 else 143000
 size = model.split("-")[1]
-gpu, rate = {"6.9b":("L40S",0.000542),"12b":("A100-80GB",0.000694)}.get(size, ("T4",0.000164))
+gpu, tariff = {"6.9b":("L40S","l40s"),"12b":("A100-80GB","a100_80gb")}.get(size, ("T4","t4"))
+rates = json.loads(Path("results/modal-rates.json").read_text(encoding="utf-8-sig"))
+rate = float(rates[f"gpu_hour_cost_{tariff}"])/3600
 # Maximum two physical cores and 16 GiB. Include startup and termination headroom.
-rate += 2*0.0000131 + 16*0.00000222
+rate += (2*float(rates["cpu_hour_cost"]) + 16*float(rates["mem_gib_hour_cost"]))/3600
 limit = 1150
 amount = math.ceil(limit*rate*100)/100
 job = f"{model}-step{step}-{uuid4().hex[:8]}"
@@ -33,5 +36,5 @@ env = dict(os.environ, UV_CACHE_DIR="E:/Flagships/_cache/uv",UV_OFFLINE="1",INTE
 start=time.monotonic()
 rc=subprocess.run(["uv","run","--with","modal","python","-m","modal","run","cloud_scale.py","--model",model,"--step",str(step)], env=env).returncode
 seconds=math.ceil(time.monotonic()-start)
-log(seconds,round(min(seconds,limit)*rate,6),"actual")
+log(seconds,round(seconds*rate,6),"actual")
 sys.exit(rc)

@@ -1,0 +1,111 @@
+[
+  {
+    "app": "ap-gSJvIhcuneIGgBPUEELb05",
+    "purpose": "pythia-31m-seed1-step143000-272d4265",
+    "usd": "0.00200673",
+    "resources": {
+      "Network Egress": "0.00005245",
+      "Memory": "0.00004176",
+      "CPU": "0.00191252"
+    }
+  },
+  {
+    "app": "ap-ovyUZQ8KzVlHJKp4BhS9uX",
+    "purpose": "pythia-31m-seed1-step143000-c4ade532",
+    "usd": "0.00441570",
+    "resources": {
+      "Network Egress": "0.00000716",
+      "Memory": "0.00021078",
+      "CPU": "0.00031155",
+      "T4": "0.00388620"
+    }
+  },
+  {
+    "app": "ap-a4u59dDebDkTkkMo4zb54O",
+    "purpose": "pythia-70m-seed1-step143000-c49955a5",
+    "usd": "0.00361317",
+    "resources": {
+      "Network Egress": "0.00001201",
+      "Memory": "0.00017189",
+      "CPU": "0.00026004",
+      "T4": "0.00316923"
+    }
+  },
+  {
+    "app": "ap-zLtAsijIflsv7W2pSwBwn4",
+    "purpose": "pythia-160m-seed1-step143000-d0240351",
+    "usd": "0.00342614",
+    "resources": {
+      "Network Egress": "0.00001100",
+      "Memory": "0.00016286",
+      "CPU": "0.00024961",
+      "T4": "0.00300267"
+    }
+  },
+  {
+    "app": "ap-1qU82V2Sgx4jmyPdtKyEdo",
+    "purpose": "pythia-410m-seed1-step143000-35529a0d",
+    "usd": "0.01071322",
+    "resources": {
+      "Network Egress": "0.00047480",
+      "Memory": "0.00048408",
+      "CPU": "0.00082918",
+      "T4": "0.00892517"
+    }
+  },
+  {
+    "app": "ap-8e9KVbj3w0eCPhoqzEmTkg",
+    "purpose": "pythia-1b-step143000-7affe385",
+    "usd": "0.00788195",
+    "resources": {
+      "Network Egress": "0.00033483",
+      "Memory": "0.00035336",
+      "CPU": "0.00067859",
+      "T4": "0.00651516"
+    }
+  },
+  {
+    "app": "ap-K1aHedqerC1DqBMXEg2hbJ",
+    "purpose": "pythia-1.4b-step143000-97fe2293",
+    "usd": "0.01212700",
+    "resources": {
+      "Network Egress": "0.00030160",
+      "Memory": "0.00055213",
+      "CPU": "0.00109342",
+      "T4": "0.01017985"
+    }
+  },
+  {
+    "app": "ap-DQLpIaKdHJeILWFVs73Lx7",
+    "purpose": "pythia-2.8b-step143000-817fcddf",
+    "usd": "0.01664529",
+    "resources": {
+      "Network Egress": "0.00165339",
+      "Memory": "0.00070274",
+      "CPU": "0.00133241",
+      "T4": "0.01295675"
+    }
+  },
+  {
+    "app": "ap-Tzu1Y0W3P4PM7oso61SpUn",
+    "purpose": "pythia-6.9b-step143000-d2a05ebc",
+    "usd": "0.06638628",
+    "resources": {
+      "L40S": "0.05891630",
+      "Network Egress": "0.00443362",
+      "Memory": "0.00096683",
+      "CPU": "0.00206952"
+    }
+  },
+  {
+    "app": "ap-ZVrOtAA5OnymmM5Leq5aAI",
+    "purpose": "pythia-12b-step143000-6783b03a",
+    "usd": "0.16443168",
+    "resources": {
+      "Network Egress": "0.00573574",
+      "Memory": "0.00195556",
+      "CPU": "0.00396203",
+      "A100-80GB": "0.15277835"
+    }
+  }
+]

@@ -1,0 +1,837 @@
+{
+  "finals": {
+    "pilot.json": {
+      "n": 384,
+      "correct": 194,
+      "pairs": 192,
+      "both": 9,
+      "same": 176,
+      "keep": 0.5052083333333334,
+      "trade": 0.5052083333333334,
+      "passed": false,
+      "ties": 0,
+      "last": 0.3177083333333333,
+      "original": 0.5,
+      "lexical": 0.578125
+    },
+    "pythia-1-test.json": {
+      "n": 384,
+      "correct": 192,
+      "pairs": 192,
+      "both": 0,
+      "same": 192,
+      "keep": 0.5,
+      "trade": 0.5,
+      "passed": false,
+      "ties": 0,
+      "last": 0.5,
+      "original": 0.5,
+      "lexical": 1.0
+    },
+    "pythia-2-test.json": {
+      "n": 384,
+      "correct": 195,
+      "pairs": 192,
+      "both": 9,
+      "same": 177,
+      "keep": 0.5052083333333334,
+      "trade": 0.5104166666666666,
+      "passed": false,
+      "ties": 0,
+      "last": 0.4921875,
+      "original": 0.4973958333333333,
+      "lexical": 0.9036458333333334
+    },
+    "pythia-3-test.json": {
+      "n": 384,
+      "correct": 192,
+      "pairs": 192,
+      "both": 0,
+      "same": 192,
+      "keep": 0.5,
+      "trade": 0.5,
+      "passed": false,
+      "ties": 0,
+      "last": 0.5,
+      "original": 0.5,
+      "lexical": 1.0
+    },
+    "tiny-1701/step-12288.json": {
+      "n": 384,
+      "correct": 189,
+      "pairs": 192,
+      "both": 11,
+      "same": 167,
+      "keep": 0.4895833333333333,
+      "trade": 0.4947916666666667,
+      "passed": false,
+      "ties": 0,
+      "last": 0.6067708333333334,
+      "original": 0.4973958333333333,
+      "lexical": 0.6015625
+    },
+    "tiny-1702/step-12288.json": {
+      "n": 384,
+      "correct": 186,
+      "pairs": 192,
+      "both": 12,
+      "same": 162,
+      "keep": 0.484375,
+      "trade": 0.484375,
+      "passed": false,
+      "ties": 0,
+      "last": 0.5052083333333334,
+      "original": 0.5,
+      "lexical": 0.6354166666666666
+    },
+    "tiny-1703/step-12288.json": {
+      "n": 384,
+      "correct": 192,
+      "pairs": 192,
+      "both": 4,
+      "same": 184,
+      "keep": 0.4947916666666667,
+      "trade": 0.5052083333333334,
+      "passed": false,
+      "ties": 0,
+      "last": 0.5260416666666666,
+      "original": 0.4947916666666667,
+      "lexical": 0.9739583333333334
+    },
+    "scale/pythia-31m-seed1-step143000.json": {
+      "n": 384,
+      "correct": 191,
+      "pairs": 192,
+      "both": 5,
+      "same": 181,
+      "keep": 0.4947916666666667,
+      "trade": 0.5,
+      "passed": false,
+      "ties": 0,
+      "last": 0.4765625,
+      "original": 0.4973958333333333,
+      "lexical": 0.5338541666666666
+    },
+    "scale/pythia-70m-seed1-step143000.json": {
+      "n": 384,
+      "correct": 193,
+      "pairs": 192,
+      "both": 1,
+      "same": 191,
+      "keep": 0.546875,
+      "trade": 0.4583333333333333,
+      "passed": false,
+      "ties": 0,
+      "last": 0.6588541666666666,
+      "original": 0.5442708333333334,
+      "lexical": 0.7682291666666666
+    },
+    "scale/pythia-160m-seed1-step143000.json": {
+      "n": 384,
+      "correct": 195,
+      "pairs": 192,
+      "both": 5,
+      "same": 185,
+      "keep": 0.5104166666666666,
+      "trade": 0.5052083333333334,
+      "passed": false,
+      "ties": 0,
+      "last": 0.7421875,
+      "original": 0.5026041666666666,
+      "lexical": 0.7578125
+    },
+    "scale/pythia-410m-seed1-step143000.json": {
+      "n": 384,
+      "correct": 204,
+      "pairs": 192,
+      "both": 15,
+      "same": 174,
+      "keep": 0.8541666666666666,
+      "trade": 0.20833333333333334,
+      "passed": false,
+      "ties": 0,
+      "last": 0.3854166666666667,
+      "original": 0.8229166666666666,
+      "lexical": 0.6458333333333334
+    },
+    "scale/pythia-1b-step143000.json": {
+      "n": 384,
+      "correct": 201,
+      "pairs": 192,
+      "both": 15,
+      "same": 171,
+      "keep": 0.6927083333333334,
+      "trade": 0.3541666666666667,
+      "passed": false,
+      "ties": 0,
+      "last": 0.4713541666666667,
+      "original": 0.6692708333333334,
+      "lexical": 0.7161458333333334
+    },
+    "scale/pythia-1.4b-step143000.json": {
+      "n": 384,
+      "correct": 192,
+      "pairs": 192,
+      "both": 11,
+      "same": 170,
+      "keep": 0.640625,
+      "trade": 0.359375,
+      "passed": false,
+      "ties": 0,
+      "last": 0.6979166666666666,
+      "original": 0.640625,
+      "lexical": 0.34375
+    },
+    "scale/pythia-2.8b-step143000.json": {
+      "n": 384,
+      "correct": 207,
+      "pairs": 192,
+      "both": 20,
+      "same": 167,
+      "keep": 0.78125,
+      "trade": 0.296875,
+      "passed": false,
+      "ties": 0,
+      "last": 0.4765625,
+      "original": 0.7421875,
+      "lexical": 0.4869791666666667
+    },
+    "scale/pythia-6.9b-step143000.json": {
+      "n": 384,
+      "correct": 203,
+      "pairs": 192,
+      "both": 11,
+      "same": 181,
+      "keep": 0.8489583333333334,
+      "trade": 0.20833333333333334,
+      "passed": false,
+      "ties": 0,
+      "last": 0.5442708333333334,
+      "original": 0.8203125,
+      "lexical": 0.6328125
+    },
+    "scale/pythia-12b-step143000.json": {
+      "n": 384,
+      "correct": 229,
+      "pairs": 192,
+      "both": 39,
+      "same": 151,
+      "keep": 0.7135416666666666,
+      "trade": 0.4791666666666667,
+      "passed": false,
+      "ties": 0,
+      "last": 0.3776041666666667,
+      "original": 0.6171875,
+      "lexical": 0.5286458333333334
+    }
+  },
+  "tiny": {
+    "1701": {
+      "points": [
+        {
+          "step": 0,
+          "loss": 7.708333699822575,
+          "accuracy": 0.5,
+          "pair": 0.005208333333333333,
+          "passed": false
+        },
+        {
+          "step": 32,
+          "loss": 6.209382257715431,
+          "accuracy": 0.5,
+          "pair": 0,
+          "passed": false
+        },
+        {
+          "step": 128,
+          "loss": 3.998139117534107,
+          "accuracy": 0.5,
+          "pair": 0,
+          "passed": false
+        },
+        {
+          "step": 256,
+          "loss": 3.1363744841048242,
+          "accuracy": 0.5,
+          "pair": 0,
+          "passed": false
+        },
+        {
+          "step": 512,
+          "loss": 2.5689905344059656,
+          "accuracy": 0.5,
+          "pair": 0,
+          "passed": false
+        },
+        {
+          "step": 768,
+          "loss": 2.3421252398541927,
+          "accuracy": 0.4973958333333333,
+          "pair": 0,
+          "passed": false
+        },
+        {
+          "step": 1024,
+          "loss": 2.2209286988354577,
+          "accuracy": 0.5052083333333334,
+          "pair": 0.036458333333333336,
+          "passed": false
+        },
+        {
+          "step": 1536,
+          "loss": 2.0726584960554923,
+          "accuracy": 0.4947916666666667,
+          "pair": 0.046875,
+          "passed": false
+        },
+        {
+          "step": 2304,
+          "loss": 1.9519399623400102,
+          "accuracy": 0.4973958333333333,
+          "pair": 0.010416666666666666,
+          "passed": false
+        },
+        {
+          "step": 3072,
+          "loss": 1.8817956323119078,
+          "accuracy": 0.5026041666666666,
+          "pair": 0.026041666666666668,
+          "passed": false
+        },
+        {
+          "step": 3840,
+          "loss": 1.8262822769590117,
+          "accuracy": 0.4973958333333333,
+          "pair": 0.010416666666666666,
+          "passed": false
+        },
+        {
+          "step": 4608,
+          "loss": 1.790582135609932,
+          "accuracy": 0.5052083333333334,
+          "pair": 0.036458333333333336,
+          "passed": false
+        },
+        {
+          "step": 5376,
+          "loss": 1.7520066146970414,
+          "accuracy": 0.4973958333333333,
+          "pair": 0.010416666666666666,
+          "passed": false
+        },
+        {
+          "step": 6144,
+          "loss": 1.7232670600396633,
+          "accuracy": 0.5026041666666666,
+          "pair": 0.036458333333333336,
+          "passed": false
+        },
+        {
+          "step": 6912,
+          "loss": 1.697826369881854,
+          "accuracy": 0.5078125,
+          "pair": 0.041666666666666664,
+          "passed": false
+        },
+        {
+          "step": 7680,
+          "loss": 1.6722763217328895,
+          "accuracy": 0.4895833333333333,
+          "pair": 0,
+          "passed": false
+        },
+        {
+          "step": 8448,
+          "loss": 1.6514560238120246,
+          "accuracy": 0.4895833333333333,
+          "pair": 0.03125,
+          "passed": false
+        },
+        {
+          "step": 9216,
+          "loss": 1.6306388032820134,
+          "accuracy": 0.5104166666666666,
+          "pair": 0.036458333333333336,
+          "passed": false
+        },
+        {
+          "step": 9984,
+          "loss": 1.616989094117287,
+          "accuracy": 0.4947916666666667,
+          "pair": 0.057291666666666664,
+          "passed": false
+        },
+        {
+          "step": 10752,
+          "loss": 1.6067162716260124,
+          "accuracy": 0.4947916666666667,
+          "pair": 0.020833333333333332,
+          "passed": false
+        },
+        {
+          "step": 11520,
+          "loss": 1.5967681930064923,
+          "accuracy": 0.5104166666666666,
+          "pair": 0.036458333333333336,
+          "passed": false
+        },
+        {
+          "step": 12288,
+          "loss": 1.590945331544571,
+          "accuracy": 0.4921875,
+          "pair": 0.057291666666666664,
+          "passed": false
+        }
+      ],
+      "onset": null,
+      "rise": {
+        "lower_interval": [
+          768,
+          1024
+        ],
+        "upper_interval": [
+          1024,
+          1536
+        ],
+        "shape": "abrupt at sampled resolution",
+        "decreasing_intervals": [
+          [
+            0,
+            32
+          ],
+          [
+            1536,
+            2304
+          ],
+          [
+            3072,
+            3840
+          ],
+          [
+            4608,
+            5376
+          ],
+          [
+            6912,
+            7680
+          ],
+          [
+            9984,
+            10752
+          ]
+        ]
+      },
+      "pair_loss_rho": -0.6434039714816515
+    },
+    "1702": {
+      "points": [
+        {
+          "step": 0,
+          "loss": 7.679468052209165,
+          "accuracy": 0.5,
+          "pair": 0,
+          "passed": false
+        },
+        {
+          "step": 32,
+          "loss": 6.223614692780534,
+          "accuracy": 0.5,
+          "pair": 0,
+          "passed": false
+        },
+        {
+          "step": 128,
+          "loss": 3.966394538694441,
+          "accuracy": 0.5,
+          "pair": 0,
+          "passed": false
+        },
+        {
+          "step": 256,
+          "loss": 3.155208806478841,
+          "accuracy": 0.5,
+          "pair": 0,
+          "passed": false
+        },
+        {
+          "step": 512,
+          "loss": 2.561843487245641,
+          "accuracy": 0.5,
+          "pair": 0,
+          "passed": false
+        },
+        {
+          "step": 768,
+          "loss": 2.3257147526477358,
+          "accuracy": 0.4947916666666667,
+          "pair": 0.026041666666666668,
+          "passed": false
+        },
+        {
+          "step": 1024,
+          "loss": 2.205161514756882,
+          "accuracy": 0.4947916666666667,
+          "pair": 0.0625,
+          "passed": false
+        },
+        {
+          "step": 1536,
+          "loss": 2.06266077203704,
+          "accuracy": 0.4973958333333333,
+          "pair": 0,
+          "passed": false
+        },
+        {
+          "step": 2304,
+          "loss": 1.9453974874072073,
+          "accuracy": 0.5,
+          "pair": 0,
+          "passed": false
+        },
+        {
+          "step": 3072,
+          "loss": 1.8729001847928841,
+          "accuracy": 0.5,
+          "pair": 0.057291666666666664,
+          "passed": false
+        },
+        {
+          "step": 3840,
+          "loss": 1.831036607595656,
+          "accuracy": 0.4895833333333333,
+          "pair": 0.0625,
+          "passed": false
+        },
+        {
+          "step": 4608,
+          "loss": 1.784260231188597,
+          "accuracy": 0.5,
+          "pair": 0.046875,
+          "passed": false
+        },
+        {
+          "step": 5376,
+          "loss": 1.7496815244324087,
+          "accuracy": 0.4947916666666667,
+          "pair": 0.015625,
+          "passed": false
+        },
+        {
+          "step": 6144,
+          "loss": 1.720171891349866,
+          "accuracy": 0.5078125,
+          "pair": 0.03125,
+          "passed": false
+        },
+        {
+          "step": 6912,
+          "loss": 1.6934613431728787,
+          "accuracy": 0.5026041666666666,
+          "pair": 0.020833333333333332,
+          "passed": false
+        },
+        {
+          "step": 7680,
+          "loss": 1.6697174424459447,
+          "accuracy": 0.4947916666666667,
+          "pair": 0.0625,
+          "passed": false
+        },
+        {
+          "step": 8448,
+          "loss": 1.6482437449184058,
+          "accuracy": 0.4973958333333333,
+          "pair": 0.07291666666666667,
+          "passed": false
+        },
+        {
+          "step": 9216,
+          "loss": 1.628502087902369,
+          "accuracy": 0.4921875,
+          "pair": 0.041666666666666664,
+          "passed": false
+        },
+        {
+          "step": 9984,
+          "loss": 1.6146857612264551,
+          "accuracy": 0.5026041666666666,
+          "pair": 0.08333333333333333,
+          "passed": false
+        },
+        {
+          "step": 10752,
+          "loss": 1.6041957675357328,
+          "accuracy": 0.4947916666666667,
+          "pair": 0.07291666666666667,
+          "passed": false
+        },
+        {
+          "step": 11520,
+          "loss": 1.5954504161168568,
+          "accuracy": 0.5026041666666666,
+          "pair": 0.078125,
+          "passed": false
+        },
+        {
+          "step": 12288,
+          "loss": 1.5899522407234687,
+          "accuracy": 0.484375,
+          "pair": 0.0625,
+          "passed": false
+        }
+      ],
+      "onset": null,
+      "rise": {
+        "lower_interval": [
+          512,
+          768
+        ],
+        "upper_interval": [
+          768,
+          1024
+        ],
+        "shape": "abrupt at sampled resolution",
+        "decreasing_intervals": [
+          [
+            1024,
+            1536
+          ],
+          [
+            3840,
+            4608
+          ],
+          [
+            4608,
+            5376
+          ],
+          [
+            6144,
+            6912
+          ],
+          [
+            8448,
+            9216
+          ],
+          [
+            9984,
+            10752
+          ],
+          [
+            11520,
+            12288
+          ]
+        ]
+      },
+      "pair_loss_rho": -0.7920896856729591
+    },
+    "1703": {
+      "points": [
+        {
+          "step": 0,
+          "loss": 7.700186542204791,
+          "accuracy": 0.4895833333333333,
+          "pair": 0.015625,
+          "passed": false
+        },
+        {
+          "step": 32,
+          "loss": 6.209205987505021,
+          "accuracy": 0.5,
+          "pair": 0,
+          "passed": false
+        },
+        {
+          "step": 128,
+          "loss": 3.994364850824851,
+          "accuracy": 0.5,
+          "pair": 0,
+          "passed": false
+        },
+        {
+          "step": 256,
+          "loss": 3.1770571923840585,
+          "accuracy": 0.5,
+          "pair": 0,
+          "passed": false
+        },
+        {
+          "step": 512,
+          "loss": 2.5888792873485027,
+          "accuracy": 0.5,
+          "pair": 0.020833333333333332,
+          "passed": false
+        },
+        {
+          "step": 768,
+          "loss": 2.3650052390821608,
+          "accuracy": 0.5,
+          "pair": 0.020833333333333332,
+          "passed": false
+        },
+        {
+          "step": 1024,
+          "loss": 2.2320815087931165,
+          "accuracy": 0.5026041666666666,
+          "pair": 0.005208333333333333,
+          "passed": false
+        },
+        {
+          "step": 1536,
+          "loss": 2.0807349595658415,
+          "accuracy": 0.5026041666666666,
+          "pair": 0.005208333333333333,
+          "passed": false
+        },
+        {
+          "step": 2304,
+          "loss": 1.963554245905326,
+          "accuracy": 0.5078125,
+          "pair": 0.03125,
+          "passed": false
+        },
+        {
+          "step": 3072,
+          "loss": 1.882774169773583,
+          "accuracy": 0.5026041666666666,
+          "pair": 0.015625,
+          "passed": false
+        },
+        {
+          "step": 3840,
+          "loss": 1.83426228981687,
+          "accuracy": 0.4895833333333333,
+          "pair": 0.026041666666666668,
+          "passed": false
+        },
+        {
+          "step": 4608,
+          "loss": 1.789209103008708,
+          "accuracy": 0.5,
+          "pair": 0.026041666666666668,
+          "passed": false
+        },
+        {
+          "step": 5376,
+          "loss": 1.7546904522638807,
+          "accuracy": 0.5130208333333334,
+          "pair": 0.036458333333333336,
+          "passed": false
+        },
+        {
+          "step": 6144,
+          "loss": 1.7242764798868904,
+          "accuracy": 0.4921875,
+          "pair": 0.005208333333333333,
+          "passed": false
+        },
+        {
+          "step": 6912,
+          "loss": 1.698184358064336,
+          "accuracy": 0.4947916666666667,
+          "pair": 0.041666666666666664,
+          "passed": false
+        },
+        {
+          "step": 7680,
+          "loss": 1.672024039079951,
+          "accuracy": 0.5052083333333334,
+          "pair": 0.03125,
+          "passed": false
+        },
+        {
+          "step": 8448,
+          "loss": 1.6510010073835724,
+          "accuracy": 0.5,
+          "pair": 0.036458333333333336,
+          "passed": false
+        },
+        {
+          "step": 9216,
+          "loss": 1.632230798872862,
+          "accuracy": 0.4973958333333333,
+          "pair": 0.005208333333333333,
+          "passed": false
+        },
+        {
+          "step": 9984,
+          "loss": 1.617829705853828,
+          "accuracy": 0.4973958333333333,
+          "pair": 0.036458333333333336,
+          "passed": false
+        },
+        {
+          "step": 10752,
+          "loss": 1.606800812401878,
+          "accuracy": 0.5026041666666666,
+          "pair": 0.046875,
+          "passed": false
+        },
+        {
+          "step": 11520,
+          "loss": 1.5984298579315366,
+          "accuracy": 0.4895833333333333,
+          "pair": 0.010416666666666666,
+          "passed": false
+        },
+        {
+          "step": 12288,
+          "loss": 1.5916181089408217,
+          "accuracy": 0.5,
+          "pair": 0.020833333333333332,
+          "passed": false
+        }
+      ],
+      "onset": null,
+      "rise": {
+        "lower_interval": [
+          256,
+          512
+        ],
+        "upper_interval": [
+          256,
+          512
+        ],
+        "shape": "abrupt at sampled resolution",
+        "decreasing_intervals": [
+          [
+            0,
+            32
+          ],
+          [
+            768,
+            1024
+          ],
+          [
+            2304,
+            3072
+          ],
+          [
+            5376,
+            6144
+          ],
+          [
+            6912,
+            7680
+          ],
+          [
+            8448,
+            9216
+          ],
+          [
+            10752,
+            11520
+          ]
+        ]
+      },
+      "pair_loss_rho": -0.5317165896546913
+    }
+  },
+  "tiny_final": {
+    "mean": 0.4921875,
+    "sd": 0.0078125,
+    "range": [
+      0.484375,
+      0.5
+    ]
+  }
+}
