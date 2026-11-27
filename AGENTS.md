@@ -20,7 +20,13 @@ Fix these, or sharper versions of them, in the protocol before spending compute.
 
 1. **Behaviour.** At what point in training can the model continue a story consistently
    with who holds which object, and how much does that point vary across random seeds?
-   The test must rule out shortcuts such as recency or word frequency.
+   The test must rule out shortcuts such as recency or word frequency. It must also rule
+   out the dataset's own habits: TinyStories is narrow, and its stories usually centre on
+   a small child with a parent, most often the mother, where the child tends to hold the
+   toy and the parent tends to give or help. A model can score well by guessing from
+   those habits without tracking anything. Measure the habits in the training data,
+   counterbalance which character holds which object, swap names and roles, and report
+   accuracy separately on prompts that go with the habit and against it.
 2. **Mechanism.** In a fully trained model, which components carry out the tracking?
    Establish it with causal interventions (activation or path patching, ablation with a
    stated faithfulness measure), not with attention patterns alone.
@@ -48,6 +54,12 @@ before spending compute and record why.
 - **Protocol first.** Commit `PROTOCOL.md` before training: questions, prompt sets,
   metrics, baselines, thresholds, the number of seeds and checkpoints, and what result
   would count against each hypothesis. Deviations are logged with reasons.
+- **Beyond TinyStories.** Every finding here is about a small model trained on simple
+  synthetic children's stories, and the paper says so plainly. To test whether a finding
+  is specific to that data, check whether multi-seed checkpoints of a comparably small
+  model trained on general text are publicly released (the Pythia-14M seeds were reported
+  to be; verify rather than assume). If they are, run the behavioural test and the
+  cross-seed analysis on them too, adapting the prompts to that model's vocabulary.
 - **Controls.** Several prompt templates. Names and objects held out from circuit
   discovery and used only for testing. Random-component ablation baselines. Report
   variance across seeds, not the best seed.

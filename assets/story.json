@@ -1,0 +1,1 @@
+{"device":"cuda","width":320,"heads":5,"layers":8,"hidden":864,"context":256,"batch":32,"accum":1,"lr":0.0008,"dropout":0.05,"seed":407,"position":"rope","story_boundaries":true,"warmup":100,"patience":3}

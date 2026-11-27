@@ -1,0 +1,3 @@
+assets/tokenizer.json -text
+assets/manifest.json -text
+assets/story.json -text
