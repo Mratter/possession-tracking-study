@@ -145,13 +145,13 @@ def run(family, seed, step, device):
     out = Path("results/causal") / f"{family}-{seed}"
     out.mkdir(parents=True,exist_ok=True)
     if public:
-        from pythia import Pythia, REVISIONS
+        from pythia import Pythia, fetch
         assert step == 143000
-        directory = Path(f"work/pythia-{seed}")
+        directory, release = fetch(seed)
         net = Pythia(directory)
         tokenizer = Tokenizer.from_file(str(directory/"tokenizer.json"))
         context = net.lm.config.max_position_embeddings
-        source = dict(revision=REVISIONS[seed],weights_sha256=sha(directory/"pytorch_model.bin"))
+        source = dict(revision=release["revision"],weights_sha256=release["sha256"]["pytorch_model.bin"])
     else:
         path = Path(f"runs/{seed}/step-{step:07}.pt")
         ck = torch.load(path,map_location="cpu",weights_only=True,mmap=True)

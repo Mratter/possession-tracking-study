@@ -86,6 +86,836 @@
       "frequency_random_tie": 0.5
     }
   },
+  "pilot_family": {
+    "family": {
+      "overall": {
+        "n": 384,
+        "correct": 193,
+        "accuracy": 0.5026041666666666,
+        "margin": 0.0001799166202545166
+      },
+      "child_has_toy": {
+        "False": {
+          "n": 192,
+          "correct": 97,
+          "accuracy": 0.5052083333333334,
+          "margin": 0.0027936200300852456
+        },
+        "True": {
+          "n": 192,
+          "correct": 96,
+          "accuracy": 0.5,
+          "margin": -0.0024337867895762124
+        }
+      },
+      "parent": {
+        "father": {
+          "n": 192,
+          "correct": 98,
+          "accuracy": 0.5104166666666666,
+          "margin": 0.0002781500418980916
+        },
+        "mother": {
+          "n": 192,
+          "correct": 95,
+          "accuracy": 0.4947916666666667,
+          "margin": 8.168319861094157e-05
+        }
+      },
+      "trade": {
+        "0": {
+          "n": 192,
+          "correct": 95,
+          "accuracy": 0.4947916666666667,
+          "margin": 0.002934252222379049
+        },
+        "1": {
+          "n": 192,
+          "correct": 98,
+          "accuracy": 0.5104166666666666,
+          "margin": -0.0025744189818700156
+        }
+      }
+    },
+    "give": {
+      "overall": {
+        "n": 64,
+        "correct": 33,
+        "accuracy": 0.515625,
+        "margin": -0.0006039440631866455
+      },
+      "child_has_toy": {
+        "False": {
+          "n": 32,
+          "correct": 6,
+          "accuracy": 0.1875,
+          "margin": -0.7234512120485306
+        },
+        "True": {
+          "n": 32,
+          "correct": 27,
+          "accuracy": 0.84375,
+          "margin": 0.7222433239221573
+        }
+      },
+      "parent": {
+        "father": {
+          "n": 32,
+          "correct": 17,
+          "accuracy": 0.53125,
+          "margin": -0.0004245340824127197
+        },
+        "mother": {
+          "n": 32,
+          "correct": 16,
+          "accuracy": 0.5,
+          "margin": -0.0007833540439605713
+        }
+      },
+      "trade": {
+        "0": {
+          "n": 32,
+          "correct": 16,
+          "accuracy": 0.5,
+          "margin": 8.42064619064331e-05
+        },
+        "1": {
+          "n": 32,
+          "correct": 17,
+          "accuracy": 0.53125,
+          "margin": -0.0012920945882797241
+        }
+      },
+      "giver_on_transfer": {
+        "parent": {
+          "n": 16,
+          "correct": 14,
+          "accuracy": 0.875,
+          "margin": 0.7098826169967651
+        },
+        "child": {
+          "n": 16,
+          "correct": 3,
+          "accuracy": 0.1875,
+          "margin": -0.7124668061733246
+        }
+      }
+    }
+  },
+  "pythia": {
+    "pythia-1-test-family": {
+      "family": {
+        "overall": {
+          "n": 384,
+          "correct": 192,
+          "accuracy": 0.5,
+          "margin": 0.0022293726603190103
+        },
+        "child_has_toy": {
+          "False": {
+            "n": 192,
+            "correct": 96,
+            "accuracy": 0.5,
+            "margin": 0.003096898396809896
+          },
+          "True": {
+            "n": 192,
+            "correct": 96,
+            "accuracy": 0.5,
+            "margin": 0.001361846923828125
+          }
+        },
+        "parent": {
+          "father": {
+            "n": 192,
+            "correct": 96,
+            "accuracy": 0.5,
+            "margin": 0.0029246012369791665
+          },
+          "mother": {
+            "n": 192,
+            "correct": 96,
+            "accuracy": 0.5,
+            "margin": 0.0015341440836588542
+          }
+        },
+        "trade": {
+          "0": {
+            "n": 192,
+            "correct": 96,
+            "accuracy": 0.5,
+            "margin": 0.09668286641438802
+          },
+          "1": {
+            "n": 192,
+            "correct": 96,
+            "accuracy": 0.5,
+            "margin": -0.09222412109375
+          }
+        }
+      },
+      "give": {
+        "overall": {
+          "n": 64,
+          "correct": 32,
+          "accuracy": 0.5,
+          "margin": 0.0009098052978515625
+        },
+        "child_has_toy": {
+          "False": {
+            "n": 32,
+            "correct": 0,
+            "accuracy": 0,
+            "margin": -3.3499908447265625
+          },
+          "True": {
+            "n": 32,
+            "correct": 32,
+            "accuracy": 1,
+            "margin": 3.3518104553222656
+          }
+        },
+        "parent": {
+          "father": {
+            "n": 32,
+            "correct": 16,
+            "accuracy": 0.5,
+            "margin": 0.000301361083984375
+          },
+          "mother": {
+            "n": 32,
+            "correct": 16,
+            "accuracy": 0.5,
+            "margin": 0.00151824951171875
+          }
+        },
+        "trade": {
+          "0": {
+            "n": 32,
+            "correct": 16,
+            "accuracy": 0.5,
+            "margin": -0.009937286376953125
+          },
+          "1": {
+            "n": 32,
+            "correct": 16,
+            "accuracy": 0.5,
+            "margin": 0.01175689697265625
+          }
+        },
+        "giver_on_transfer": {
+          "parent": {
+            "n": 16,
+            "correct": 16,
+            "accuracy": 1,
+            "margin": 3.2137985229492188
+          },
+          "child": {
+            "n": 16,
+            "correct": 0,
+            "accuracy": 0,
+            "margin": -3.1902847290039062
+          }
+        }
+      }
+    },
+    "pythia-1-test": {
+      "n": 384,
+      "accuracy": 0.5,
+      "margin": 0.0008198420206705729,
+      "mass": 0.02644516285242086,
+      "pairs": 192,
+      "both_correct": 0,
+      "passed": false,
+      "copy": {
+        "n": 4,
+        "accuracy": 1,
+        "margin": 5.413818359375,
+        "mass": 0.052081859204918146
+      },
+      "by": {
+        "trade": {
+          "0": {
+            "n": 192,
+            "accuracy": 0.5,
+            "margin": 0.06511815388997395,
+            "mass": 0.02743023391515938
+          },
+          "1": {
+            "n": 192,
+            "accuracy": 0.5,
+            "margin": -0.06347846984863281,
+            "mass": 0.025460091789682338
+          }
+        },
+        "delay": {
+          "0": {
+            "n": 192,
+            "accuracy": 0.5,
+            "margin": -8.646647135416667e-05,
+            "mass": 0.035675365549347283
+          },
+          "1": {
+            "n": 192,
+            "accuracy": 0.5,
+            "margin": 0.0017261505126953125,
+            "mass": 0.017214960155494435
+          }
+        },
+        "template": {
+          "0": {
+            "n": 128,
+            "accuracy": 0.5,
+            "margin": 0.0003204345703125,
+            "mass": 0.010881841115406132
+          },
+          "1": {
+            "n": 128,
+            "accuracy": 0.5,
+            "margin": 0.0035276412963867188,
+            "mass": 0.04038883549947059
+          },
+          "2": {
+            "n": 128,
+            "accuracy": 0.5,
+            "margin": -0.0013885498046875,
+            "mass": 0.02806481194238586
+          }
+        }
+      }
+    },
+    "pythia-2-test-family": {
+      "family": {
+        "overall": {
+          "n": 384,
+          "correct": 192,
+          "accuracy": 0.5,
+          "margin": 0.0012378692626953125
+        },
+        "child_has_toy": {
+          "False": {
+            "n": 192,
+            "correct": 96,
+            "accuracy": 0.5,
+            "margin": -0.003348668416341146
+          },
+          "True": {
+            "n": 192,
+            "correct": 96,
+            "accuracy": 0.5,
+            "margin": 0.0058244069417317705
+          }
+        },
+        "parent": {
+          "father": {
+            "n": 192,
+            "correct": 96,
+            "accuracy": 0.5,
+            "margin": 0.002381006876627604
+          },
+          "mother": {
+            "n": 192,
+            "correct": 96,
+            "accuracy": 0.5,
+            "margin": 9.473164876302083e-05
+          }
+        },
+        "trade": {
+          "0": {
+            "n": 192,
+            "correct": 96,
+            "accuracy": 0.5,
+            "margin": 0.03384081522623698
+          },
+          "1": {
+            "n": 192,
+            "correct": 96,
+            "accuracy": 0.5,
+            "margin": -0.03136507670084635
+          }
+        }
+      },
+      "give": {
+        "overall": {
+          "n": 64,
+          "correct": 32,
+          "accuracy": 0.5,
+          "margin": 0.0022373199462890625
+        },
+        "child_has_toy": {
+          "False": {
+            "n": 32,
+            "correct": 0,
+            "accuracy": 0,
+            "margin": -1.2718544006347656
+          },
+          "True": {
+            "n": 32,
+            "correct": 32,
+            "accuracy": 1,
+            "margin": 1.2763290405273438
+          }
+        },
+        "parent": {
+          "father": {
+            "n": 32,
+            "correct": 16,
+            "accuracy": 0.5,
+            "margin": 0.002658843994140625
+          },
+          "mother": {
+            "n": 32,
+            "correct": 16,
+            "accuracy": 0.5,
+            "margin": 0.0018157958984375
+          }
+        },
+        "trade": {
+          "0": {
+            "n": 32,
+            "correct": 16,
+            "accuracy": 0.5,
+            "margin": -0.00732421875
+          },
+          "1": {
+            "n": 32,
+            "correct": 16,
+            "accuracy": 0.5,
+            "margin": 0.011798858642578125
+          }
+        },
+        "giver_on_transfer": {
+          "parent": {
+            "n": 16,
+            "correct": 16,
+            "accuracy": 1,
+            "margin": 1.1783447265625
+          },
+          "child": {
+            "n": 16,
+            "correct": 0,
+            "accuracy": 0,
+            "margin": -1.1547470092773438
+          }
+        }
+      }
+    },
+    "pythia-2-test": {
+      "n": 384,
+      "accuracy": 0.5078125,
+      "margin": 0.012603759765625,
+      "mass": 0.014504349685315296,
+      "pairs": 192,
+      "both_correct": 0.046875,
+      "passed": false,
+      "copy": {
+        "n": 4,
+        "accuracy": 0.75,
+        "margin": 3.05224609375,
+        "mass": 0.015918961289571598
+      },
+      "by": {
+        "trade": {
+          "0": {
+            "n": 192,
+            "accuracy": 0.5052083333333334,
+            "margin": 0.060749053955078125,
+            "mass": 0.014809237354559931
+          },
+          "1": {
+            "n": 192,
+            "accuracy": 0.5104166666666666,
+            "margin": -0.035541534423828125,
+            "mass": 0.01419946201607066
+          }
+        },
+        "delay": {
+          "0": {
+            "n": 192,
+            "accuracy": 0.5104166666666666,
+            "margin": 0.009606679280598959,
+            "mass": 0.021092214380132646
+          },
+          "1": {
+            "n": 192,
+            "accuracy": 0.5052083333333334,
+            "margin": 0.015600840250651041,
+            "mass": 0.007916484990497944
+          }
+        },
+        "template": {
+          "0": {
+            "n": 128,
+            "accuracy": 0.5,
+            "margin": 0.00020599365234375,
+            "mass": 0.004540154493952286
+          },
+          "1": {
+            "n": 128,
+            "accuracy": 0.5078125,
+            "margin": 0.010802268981933594,
+            "mass": 0.015271395513991592
+          },
+          "2": {
+            "n": 128,
+            "accuracy": 0.515625,
+            "margin": 0.026803016662597656,
+            "mass": 0.023701499048002006
+          }
+        }
+      }
+    },
+    "pythia-3-test-family": {
+      "family": {
+        "overall": {
+          "n": 384,
+          "correct": 194,
+          "accuracy": 0.5052083333333334,
+          "margin": 0.0029967625935872397
+        },
+        "child_has_toy": {
+          "False": {
+            "n": 192,
+            "correct": 97,
+            "accuracy": 0.5052083333333334,
+            "margin": 0.0060265858968098955
+          },
+          "True": {
+            "n": 192,
+            "correct": 97,
+            "accuracy": 0.5052083333333334,
+            "margin": -3.3060709635416664e-05
+          }
+        },
+        "parent": {
+          "father": {
+            "n": 192,
+            "correct": 96,
+            "accuracy": 0.5,
+            "margin": -0.002360661824544271
+          },
+          "mother": {
+            "n": 192,
+            "correct": 98,
+            "accuracy": 0.5104166666666666,
+            "margin": 0.00835418701171875
+          }
+        },
+        "trade": {
+          "0": {
+            "n": 192,
+            "correct": 98,
+            "accuracy": 0.5104166666666666,
+            "margin": 0.013633092244466146
+          },
+          "1": {
+            "n": 192,
+            "correct": 96,
+            "accuracy": 0.5,
+            "margin": -0.007639567057291667
+          }
+        }
+      },
+      "give": {
+        "overall": {
+          "n": 64,
+          "correct": 32,
+          "accuracy": 0.5,
+          "margin": 0.006015777587890625
+        },
+        "child_has_toy": {
+          "False": {
+            "n": 32,
+            "correct": 0,
+            "accuracy": 0,
+            "margin": -1.7262611389160156
+          },
+          "True": {
+            "n": 32,
+            "correct": 32,
+            "accuracy": 1,
+            "margin": 1.7382926940917969
+          }
+        },
+        "parent": {
+          "father": {
+            "n": 32,
+            "correct": 16,
+            "accuracy": 0.5,
+            "margin": 0.00933074951171875
+          },
+          "mother": {
+            "n": 32,
+            "correct": 16,
+            "accuracy": 0.5,
+            "margin": 0.0027008056640625
+          }
+        },
+        "trade": {
+          "0": {
+            "n": 32,
+            "correct": 16,
+            "accuracy": 0.5,
+            "margin": -0.015293121337890625
+          },
+          "1": {
+            "n": 32,
+            "correct": 16,
+            "accuracy": 0.5,
+            "margin": 0.027324676513671875
+          }
+        },
+        "giver_on_transfer": {
+          "parent": {
+            "n": 16,
+            "correct": 16,
+            "accuracy": 1,
+            "margin": 1.6674270629882812
+          },
+          "child": {
+            "n": 16,
+            "correct": 0,
+            "accuracy": 0,
+            "margin": -1.6127777099609375
+          }
+        }
+      }
+    },
+    "pythia-3-test": {
+      "n": 384,
+      "accuracy": 0.5,
+      "margin": 0.00046189626057942707,
+      "mass": 0.04195731500597807,
+      "pairs": 192,
+      "both_correct": 0,
+      "passed": false,
+      "copy": {
+        "n": 4,
+        "accuracy": 1,
+        "margin": 5.53765869140625,
+        "mass": 0.16531984088942409
+      },
+      "by": {
+        "trade": {
+          "0": {
+            "n": 192,
+            "accuracy": 0.5,
+            "margin": 0.0457146962483724,
+            "mass": 0.04097941809777694
+          },
+          "1": {
+            "n": 192,
+            "accuracy": 0.5,
+            "margin": -0.04479090372721354,
+            "mass": 0.042935211914179185
+          }
+        },
+        "delay": {
+          "0": {
+            "n": 192,
+            "accuracy": 0.5,
+            "margin": 0.00270843505859375,
+            "mass": 0.05594160993496189
+          },
+          "1": {
+            "n": 192,
+            "accuracy": 0.5,
+            "margin": -0.0017846425374348958,
+            "mass": 0.027973020076994242
+          }
+        },
+        "template": {
+          "0": {
+            "n": 128,
+            "accuracy": 0.5,
+            "margin": 9.441375732421875e-05,
+            "mass": 0.04505574085487751
+          },
+          "1": {
+            "n": 128,
+            "accuracy": 0.5,
+            "margin": 0.004910469055175781,
+            "mass": 0.03738844666804653
+          },
+          "2": {
+            "n": 128,
+            "accuracy": 0.5,
+            "margin": -0.0036191940307617188,
+            "mass": 0.043427757495010155
+          }
+        }
+      }
+    }
+  },
+  "training": {
+    "1701": {
+      "history": [
+        {
+          "step": 0,
+          "tokens": 0,
+          "val_loss": 7.708333699822575
+        },
+        {
+          "step": 32,
+          "tokens": 262144,
+          "val_loss": 6.209382257715431,
+          "perplexity": 497.3938951220281,
+          "train_tokens_s": 28172.685934865076,
+          "elapsed_s": 19.951767200000177,
+          "peak_gpu_mib": 1973.1279296875,
+          "peak_reserved_mib": 2084.0,
+          "peak_rss_mib": 1633.03515625,
+          "gradient_norm": 0.9625916481018066,
+          "lr": 0.00025600000000000004
+        },
+        {
+          "step": 128,
+          "tokens": 1048576,
+          "val_loss": 3.998139117534107,
+          "perplexity": 54.496643767983905,
+          "train_tokens_s": 35808.009599804995,
+          "elapsed_s": 43.970348200000444,
+          "peak_gpu_mib": 1973.1279296875,
+          "peak_reserved_mib": 2084.0,
+          "peak_rss_mib": 1644.87890625,
+          "gradient_norm": 0.6427480578422546,
+          "lr": 0.0007999912802425777
+        },
+        {
+          "step": 256,
+          "tokens": 2097152,
+          "val_loss": 3.1363744841048242,
+          "perplexity": 23.02025508168449,
+          "train_tokens_s": 37446.2256624098,
+          "elapsed_s": 74.10656999999992,
+          "peak_gpu_mib": 1973.1279296875,
+          "peak_reserved_mib": 2084.0,
+          "peak_rss_mib": 1655.91796875,
+          "gradient_norm": 0.7159765362739563,
+          "lr": 0.000799712667835494
+        },
+        {
+          "step": 512,
+          "tokens": 4194304,
+          "val_loss": 2.5689905344059656,
+          "perplexity": 13.052641595637587,
+          "train_tokens_s": 38451.885249908846,
+          "elapsed_s": 130.61669360000087,
+          "peak_gpu_mib": 1973.1279296875,
+          "peak_reserved_mib": 2084.0,
+          "peak_rss_mib": 1669.49609375,
+          "gradient_norm": 0.665540874004364,
+          "lr": 0.0007979813734339036
+        },
+        {
+          "step": 768,
+          "tokens": 6291456,
+          "val_loss": 2.3421252398541927,
+          "perplexity": 10.40332264120495,
+          "train_tokens_s": 38701.164006586834,
+          "elapsed_s": 187.75643259999924,
+          "peak_gpu_mib": 1973.1279296875,
+          "peak_reserved_mib": 2084.0,
+          "peak_rss_mib": 1676.20703125,
+          "gradient_norm": 0.6449800729751587,
+          "lr": 0.0007946916434122449
+        },
+        {
+          "step": 1024,
+          "tokens": 8388608,
+          "val_loss": 2.2209286988354577,
+          "perplexity": 9.215885675140905,
+          "train_tokens_s": 38869.985478241986,
+          "elapsed_s": 244.53230320000148,
+          "peak_gpu_mib": 1973.1279296875,
+          "peak_reserved_mib": 2084.0,
+          "peak_rss_mib": 1679.19140625,
+          "gradient_norm": 0.6103837490081787,
+          "lr": 0.0007898577992766816
+        },
+        {
+          "step": 1536,
+          "tokens": 12582912,
+          "val_loss": 2.0726584960554923,
+          "perplexity": 7.945919258427097,
+          "train_tokens_s": 38759.01858640097,
+          "elapsed_s": 357.5281262999997,
+          "peak_gpu_mib": 1973.1279296875,
+          "peak_reserved_mib": 2084.0,
+          "peak_rss_mib": 1680.97265625,
+          "gradient_norm": 0.5772193074226379,
+          "lr": 0.0007756485737984241
+        },
+        {
+          "step": 2304,
+          "tokens": 18874368,
+          "val_loss": 1.9519399623400102,
+          "perplexity": 7.042336204422952,
+          "train_tokens_s": 39110.70896252507,
+          "elapsed_s": 520.0800925000003,
+          "peak_gpu_mib": 1973.1279296875,
+          "peak_reserved_mib": 2084.0,
+          "peak_rss_mib": 1681.12890625,
+          "gradient_norm": 0.5237284302711487,
+          "lr": 0.0007434927355556392
+        },
+        {
+          "step": 3072,
+          "tokens": 25165824,
+          "val_loss": 1.8817956323119078,
+          "perplexity": 6.565283118822322,
+          "train_tokens_s": 39458.476893960404,
+          "elapsed_s": 678.8371465000018,
+          "peak_gpu_mib": 1973.1279296875,
+          "peak_reserved_mib": 2084.0,
+          "peak_rss_mib": 1681.17578125,
+          "gradient_norm": 0.5086081624031067,
+          "lr": 0.0006994803594557846
+        },
+        {
+          "step": 3840,
+          "tokens": 31457280,
+          "val_loss": 1.8262822769590117,
+          "perplexity": 6.210753821843511,
+          "train_tokens_s": 39569.219297455435,
+          "elapsed_s": 840.7375792999992,
+          "peak_gpu_mib": 1973.1279296875,
+          "peak_reserved_mib": 2084.0,
+          "peak_rss_mib": 1681.76953125,
+          "gradient_norm": 0.4954310655593872,
+          "lr": 0.0006453308751334843
+        },
+        {
+          "step": 4608,
+          "tokens": 37748736,
+          "val_loss": 1.790582135609932,
+          "perplexity": 5.9929401550031685,
+          "train_tokens_s": 39649.88192013735,
+          "elapsed_s": 1002.0973707999983,
+          "peak_gpu_mib": 1973.1279296875,
+          "peak_reserved_mib": 2084.0,
+          "peak_rss_mib": 1681.796875,
+          "gradient_norm": 0.46836140751838684,
+          "lr": 0.0005831597382013175
+        }
+      ],
+      "last_weights_sha256": "fcfc6963c6497e8598da986ee55ecda672ac1e53e25d5c384f06ff1acccb018e"
+    }
+  },
+  "interventions": {
+    "pythia-1/143000": {
+      "contrast": 0.0016352335611979167,
+      "recovery": null
+    },
+    "pythia-2/143000": {
+      "contrast": 0.02520275115966797,
+      "recovery": null
+    },
+    "pythia-3/143000": {
+      "contrast": 0.0009276072184244791,
+      "recovery": null
+    }
+  },
   "modal_rows": [],
   "modal_actual_usd": 0
 }

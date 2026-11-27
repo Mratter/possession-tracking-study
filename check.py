@@ -5,9 +5,12 @@ import math
 import re
 from pathlib import Path
 from statistics import mean
+import numpy as np
 
-from assay import PILOT, evaluate, margin, summary
-from prompts import LEXICON, examples
+from assay import PILOT, evaluate, family_summary, margin, sha, summary
+from family import family_rows
+from prompts import LEXICON, copy_controls, examples
+from test_resume import check_resume
 
 ROOT = Path(__file__).resolve().parent
 RESULTS = ROOT / "results"
@@ -31,6 +34,7 @@ def control_scores(split):
 
 
 def main():
+    check_resume()
     vocab = [{w for pairs in groups for pair in pairs for w in pair} for groups in LEXICON.values()]
     assert all(a.isdisjoint(b) for i, a in enumerate(vocab) for b in vocab[i + 1:])
     baselines = {split: control_scores(split) for split in LEXICON}
@@ -46,6 +50,72 @@ def main():
         assert all(math.isclose(x, y, abs_tol=1e-5) for x, y in zip(a["logits"], b["logits"]))
         assert math.isclose(a["mass"], b["mass"], abs_tol=1e-6)
     assert saved["summary"] == summary(saved["rows"])
+    family_path = RESULTS / "pilot-family.json"
+    family_replay = ROOT / "work/family-replay.json"
+    evaluate(PILOT, "pilot", family_replay, "cpu", family=True)
+    family = json.loads(family_replay.read_text())
+    assert family["summary"] == json.loads(family_path.read_text())["summary"]
+    for split in LEXICON:
+        items = list(family_rows(split))
+        assert len({r["prompt"] for r in items}) == len(items) == 448
+        for kind in ("family", "give"):
+            group = [r for r in items if r["kind"]==kind]
+            for key in ("child_has_toy", "trade", "target"):
+                assert sum(r[key] for r in group)*2 == len(group)
+    public = {}
+    for path in sorted(RESULTS.glob("pythia-*-*.json")):
+        record = json.loads(path.read_text())
+        weights = ROOT / "work" / f"pythia-{record['seed']}" / "pytorch_model.bin"
+        assert sha(weights) == record["sha256"]["pytorch_model.bin"]
+        compute = family_summary if record["family"] else summary
+        expected = list(family_rows(record["split"])) if record["family"] else [
+            *examples(record["split"]), *copy_controls(record["split"])]
+        for item, observed in zip(expected,record["rows"],strict=True):
+            assert all(observed[key] == value for key,value in item.items())
+        assert compute(record["rows"]) == record["summary"]
+        if record["split"]=="test":
+            public[path.stem] = record["summary"]
+    interventions = {}
+    for path in sorted((RESULTS/"causal").glob("*/step-*.json")):
+        record = json.loads(path.read_text())
+        raw_path = path.with_suffix(".npz")
+        assert sha(raw_path) == record["raw_sha256"]
+        with np.load(raw_path,allow_pickle=False) as archive:
+            raw = archive["margins"]
+        assert raw.shape == (2+100*len(record["modes"]),384) and np.isfinite(raw).all()
+        selection = json.loads((path.parent/"selection.json").read_text())
+        assert selection["selected"]==record["selected"]
+        discovery = path.parent/"discovery.npz"
+        assert sha(discovery)==selection["raw_sha256"]
+        with np.load(discovery,allow_pickle=False) as archive:
+            screen = archive["margins"]
+        np.testing.assert_allclose(screen[-1],screen[1],atol=5e-5,rtol=1e-5)
+        drops = (screen[0]-screen[2:-1]).mean(axis=1,dtype=np.float64)
+        assert [selection["components"][i] for i in np.argsort(-drops,kind="stable")[:3]]==record["selected"]
+        contrast = float((raw[0]-raw[1]).mean(dtype=np.float64))
+        assert math.isclose(contrast,record["contrast"])
+        for i,mode in enumerate(record["modes"]):
+            arr = (raw[0]-raw[2+100*i:102+100*i]).mean(axis=1,dtype=np.float64)
+            assert math.isclose(arr[0],record[mode]["selected"])
+            np.testing.assert_allclose(arr[1:],record[mode]["random"],rtol=1e-12)
+            assert math.isclose(sorted(arr[1:])[94],record[mode]["random95"])
+        recovery = record["patch"]["selected"]/contrast if contrast>=0.1 else None
+        assert recovery==record["recovery"]
+        interventions[f"{path.parent.name}/{record['step']}"] = dict(contrast=contrast,recovery=recovery)
+    training = {}
+    for seed in (1701,1702,1703):
+        out = ROOT / "runs" / str(seed)
+        if (out / "history.json").exists():
+            history = json.loads((out / "history.json").read_text())
+            steps = [r["step"] for r in history]
+            assert steps == sorted(set(steps))
+            assert all(r["tokens"]==r["step"]*8192 and math.isfinite(r["val_loss"]) for r in history)
+            assert all((out / f"step-{s:07}.pt").is_file() for s in steps)
+            training[seed] = dict(history=history,last_weights_sha256=sha(out / f"step-{steps[-1]:07}.pt"))
+    corpus = json.loads((RESULTS / "corpus-habits.json").read_text())
+    assert sha(Path("E:/TinyLM/data/story/train.bin")) == corpus["train_sha256"]
+    for role,c in corpus["mentions_and_actions"].items():
+        assert all(math.isclose(c[k]*1000/c["mentions"],v) for k,v in corpus["per_1000_role_mentions"][role].items())
     trials = [r for r in fresh["rows"] if r["kind"] == "story"]
     paired = list(zip(trials[::2], trials[1::2]))
     assert all(a["pair"] == b["pair"] for a, b in paired)
@@ -57,7 +127,9 @@ def main():
     actual = [r for r in costs if r["status"].lower() in {"actual", "posted"}]
     report = dict(pilot=fresh["summary"], pilot_correct=sum(margin(r) > 0 for r in trials),
                   pair_correct=sum(margin(a)>0 and margin(b)>0 for a,b in paired),
-                  baselines=baselines, modal_rows=costs, modal_actual_usd=sum(float(r["usd_estimate"]) for r in actual))
+                  baselines=baselines, pilot_family=family["summary"], pythia=public, training=training,
+                  interventions=interventions, modal_rows=costs,
+                  modal_actual_usd=sum(float(r["usd_estimate"]) for r in actual))
     (RESULTS / "check.json").write_text(json.dumps(report, indent=2) + "\n")
     print("PASS", report["pilot_correct"], "/", len(trials), "individual;",
           report["pair_correct"], "/", len(paired), "pairs; Modal USD", report["modal_actual_usd"])

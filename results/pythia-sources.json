@@ -1,0 +1,95 @@
+{
+  "1": {
+    "url": "https://huggingface.co/api/models/EleutherAI/pythia-14m-seed1/tree/370bf994df50ae0467c1acb7b2df049ac3133658",
+    "revision": "370bf994df50ae0467c1acb7b2df049ac3133658",
+    "model": "EleutherAI/pythia-14m-seed1",
+    "files": {
+      "config.json": {
+        "type": "file",
+        "oid": "d55a4348e4346101f1f859153dc3ef1266cae258",
+        "size": 595,
+        "path": "config.json"
+      },
+      "pytorch_model.bin": {
+        "type": "file",
+        "oid": "a55f2caebb1e47d4377d7615ce4f897bd42fa697",
+        "size": 53331147,
+        "lfs": {
+          "oid": "93f72e61c908323948045e0fd3a2737fb2f830701540ad3221ba25896fc57457",
+          "size": 53331147,
+          "pointerSize": 133
+        },
+        "xetHash": "4185207954fc1ef0360fee51a3bd5249f6a09d052d0bc1f48f175f30a5cd0f29",
+        "path": "pytorch_model.bin"
+      },
+      "tokenizer.json": {
+        "type": "file",
+        "oid": "08015a39463145a657e88a093aad79df9b2a76bf",
+        "size": 2113738,
+        "path": "tokenizer.json"
+      }
+    }
+  },
+  "2": {
+    "url": "https://huggingface.co/api/models/EleutherAI/pythia-14m-seed2/tree/9c4ad2f010290e885be25d37fe093b1f5ce161e9",
+    "revision": "9c4ad2f010290e885be25d37fe093b1f5ce161e9",
+    "model": "EleutherAI/pythia-14m-seed2",
+    "files": {
+      "config.json": {
+        "type": "file",
+        "oid": "d55a4348e4346101f1f859153dc3ef1266cae258",
+        "size": 595,
+        "path": "config.json"
+      },
+      "pytorch_model.bin": {
+        "type": "file",
+        "oid": "a7413ff1f4c54fed29461429d013b68594205f9a",
+        "size": 53331147,
+        "lfs": {
+          "oid": "2753eec7753cf0e2986eaf16f4768a67f0a1c14fb051bb61a700ec306e9bfcc0",
+          "size": 53331147,
+          "pointerSize": 133
+        },
+        "xetHash": "4f34d38e90e1a133b70368d9ec2e27174c06ad28b28647f2380e20c70fe08388",
+        "path": "pytorch_model.bin"
+      },
+      "tokenizer.json": {
+        "type": "file",
+        "oid": "08015a39463145a657e88a093aad79df9b2a76bf",
+        "size": 2113738,
+        "path": "tokenizer.json"
+      }
+    }
+  },
+  "3": {
+    "url": "https://huggingface.co/api/models/EleutherAI/pythia-14m-seed3/tree/0487df47f76a78021abdce55495a08b8f9584788",
+    "revision": "0487df47f76a78021abdce55495a08b8f9584788",
+    "model": "EleutherAI/pythia-14m-seed3",
+    "files": {
+      "config.json": {
+        "type": "file",
+        "oid": "d55a4348e4346101f1f859153dc3ef1266cae258",
+        "size": 595,
+        "path": "config.json"
+      },
+      "pytorch_model.bin": {
+        "type": "file",
+        "oid": "9ba06d7641f65534778dc9f08ba3c0d7008e191c",
+        "size": 53331147,
+        "lfs": {
+          "oid": "f66ae43d5c4e5432865323c16a18f1d2f723badfaa7ecd00f304359378bda19b",
+          "size": 53331147,
+          "pointerSize": 133
+        },
+        "xetHash": "f03be56542090026fd7ecc2b5c320a25d4edfbad1ea27651085323add8e46b55",
+        "path": "pytorch_model.bin"
+      },
+      "tokenizer.json": {
+        "type": "file",
+        "oid": "08015a39463145a657e88a093aad79df9b2a76bf",
+        "size": 2113738,
+        "path": "tokenizer.json"
+      }
+    }
+  }
+}

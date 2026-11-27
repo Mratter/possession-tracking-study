@@ -15,7 +15,6 @@ from tokenizers import Tokenizer
 from transformers import GPTNeoXConfig, GPTNeoXForCausalLM
 
 from assay import encoded, family_summary, score, sha, summary
-from tinylm.data import save_json
 
 REVISIONS = {1:"370bf994df50ae0467c1acb7b2df049ac3133658",
              2:"9c4ad2f010290e885be25d37fe093b1f5ce161e9",
@@ -28,8 +27,9 @@ def fetch(seed):
     directory = Path("work") / f"pythia-{seed}"
     directory.mkdir(parents=True, exist_ok=True)
     url = "https://huggingface.co"
-    with urllib.request.urlopen(f"{url}/api/models/{model}/tree/{rev}",timeout=30) as response:
-        tree = {r["path"]:r for r in json.load(response)}
+    source = json.loads(Path("results/pythia-sources.json").read_text())[str(seed)]
+    assert source["revision"]==rev and source["model"]==model
+    tree = source["files"]
     hashes = {}
     for name in ("pytorch_model.bin","config.json","tokenizer.json"):
         metadata = tree[name]
