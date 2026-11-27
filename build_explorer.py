@@ -32,8 +32,15 @@ for model,stats in modern["models"].items():
     cells="".join(f"<td>{count}</td>" for count in counts)
     control_rows.append(f"<tr><th>{escape(model)}</th>{cells}<td>{'Pass' if stats['passed'] else 'Fail'}</td></tr>")
 causal_rows=[]
+update_notes=[]
 for model,c in modern["causal"].items():
     recovery="Undefined" if c["recovery"] is None else f'{c["recovery"]:.1%}'
+    e=c["event"]
+    z=c["after_zero"]
+    update_notes.append(f'<p><strong>{escape(model)}</strong> When only the keep/trade sentence changed in the donor, '
+        f'patching the same three components shifted the margin by {e["patch"]:.2f} logits '
+        f'(random 95th percentile {e["random95"]:.2f}, whole-donor contrast {e["contrast"]:.2f}). '
+        f'After zeroing the components, the original model still solved {z["both"]} of 192 pairs.</p>')
     causal_rows.append(f'<tr><th>{escape(model)}</th><td>{", ".join(c["selected"])}</td><td>{recovery}</td>'
         f'<td>{c["patch"]:.2f} / {c["patch95"]:.2f}</td><td>{c["zero"]:.2f} / {c["zero95"]:.2f}</td>'
         f'<td>{"Pass" if c["supported"] else "Fail"}</td></tr>')
@@ -48,7 +55,7 @@ html="""<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport con
 <blockquote id=story></blockquote><p id=answer></p><details open><summary>Each final model’s choice</summary>
 <div class=scroll><table><thead><tr><th>Model</th><th>Preferred noun</th><th>Correct?</th></tr></thead><tbody id=choices></tbody></table></div></details>
 <h2>What changes when three components are replaced?</h2><p>Layers and heads are numbered from zero. Recovery is the fraction of the donor effect reproduced by the joint patch. The patch and zero columns give the selected effect and the matched random 95th percentile, in logits.</p>
-<div class=scroll><table><thead><tr><th>Model</th><th>Selected components</th><th>Recovery</th><th>Patch / random</th><th>Zero / random</th><th>Causal criterion</th></tr></thead><tbody>CAUSALROWS</tbody></table></div>
+<div class=scroll><table><thead><tr><th>Model</th><th>Selected components</th><th>Recovery</th><th>Patch / random</th><th>Zero / random</th><th>Causal criterion</th></tr></thead><tbody>CAUSALROWS</tbody></table></div>UPDATEEFFECTS
 <h2>Follow a TinyLM seed</h2><label>Seed <select id=seed><option>1701<option>1702<option>1703</select></label>
 <label>Checkpoint <input id=step type=range min=0 max=21 value=21></label><output id=readout aria-live=polite></output>
 <p>Individual accuracy (teal) and complete pairs (purple), by training step.</p><canvas id=chart width=1000 height=240 aria-label="Behavior over training"></canvas>
@@ -69,4 +76,4 @@ story.textContent=r.prompt+' ____';answer.textContent='Candidates: '+r.objects.j
 choices.replaceChildren(...Object.entries(r.choices).map(([model,word])=>{const tr=document.createElement('tr');
 for(const [i,value] of [model,word,word===gold?'Yes':'No'].entries()){const cell=document.createElement(i?'td':'th');cell.textContent=value;tr.append(cell)}return tr}));}
 itemselect.onchange=showItem;showItem();seed.onchange=step.oninput=render;render()</script></html>"""
-(root/"explorer.html").write_text(html.replace("AUDITOPTIONS",options).replace("AUDITJSON",json.dumps(audit)).replace("CONTROLROWS","".join(control_rows)).replace("CAUSALROWS","".join(causal_rows)).replace("TABLE","".join(rows)).replace("DATA",json.dumps(d["tiny"])),encoding="utf-8")
+(root/"explorer.html").write_text(html.replace("UPDATEEFFECTS","".join(update_notes)).replace("AUDITOPTIONS",options).replace("AUDITJSON",json.dumps(audit)).replace("CONTROLROWS","".join(control_rows)).replace("CAUSALROWS","".join(causal_rows)).replace("TABLE","".join(rows)).replace("DATA",json.dumps(d["tiny"])),encoding="utf-8")

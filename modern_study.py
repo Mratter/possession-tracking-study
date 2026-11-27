@@ -27,6 +27,5 @@ if __name__=="__main__":
     if boundary is None:
         raise SystemExit("No within-series fail-to-pass boundary; inspect results before intervention")
     for model in boundary:
-        size=model.split("-")[1]
         # Allow time for the exhaustive component screen and both matched test distributions.
         run(model,phase="causal",timeout=2400)

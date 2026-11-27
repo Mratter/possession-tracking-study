@@ -10,7 +10,7 @@ image = (modal.Image.debian_slim(python_version="3.11")
          .pip_install("torch==2.6.0", "transformers==4.51.3", "accelerate==1.6.0"))
 
 
-@app.function(image=(image.add_local_python_source("modern_patch") if os.environ.get("INTERP_CAUSAL")=="1" else image), gpu=os.getenv("INTERP_GPU", "T4"), cpu=(1, 2),
+@app.function(image=(image.add_local_file(Path(__file__).with_name("modern_patch.py"),"/root/modern_patch.py") if os.environ.get("INTERP_CAUSAL")=="1" else image), gpu=os.getenv("INTERP_GPU", "T4"), cpu=(1, 2),
               memory=(4096, 24576), timeout=int(os.getenv("INTERP_LIMIT", "900")),
               startup_timeout=180, retries=0, max_containers=1, scaledown_window=2)
 def measure(model, rows, phase, ref):
@@ -71,4 +71,5 @@ def main(model: str, phase: str="behavior", ref: str="main"):
     temp = dest.with_suffix(".tmp")
     temp.write_text(json.dumps(record, allow_nan=False,separators=(",",":"))+"\n")
     temp.replace(dest)
+
 

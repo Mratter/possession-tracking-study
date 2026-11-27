@@ -62,6 +62,14 @@ def causal(rec,behavior):
     raw=unpack("test",200)
     rows=[r for r in behavior["rows"] if r["kind"]=="story"]
     np.testing.assert_allclose(raw[0],[margin(r) for r in rows],atol=0.002,rtol=1e-4)
+    from re import sub
+    by_prompt={r["prompt"]:r for r in rows}
+    donor_margins=[]
+    for r in rows:
+        a,b=r["objects"]
+        donor=sub(r"\b("+a+"|"+b+r")\b",lambda m:b if m[0]==a else a,r["prompt"])
+        donor_margins.append(-margin(by_prompt[donor]))
+    np.testing.assert_allclose(raw[1],donor_margins,atol=0.002,rtol=1e-4)
     contrast=(raw[0]-raw[1]).mean(dtype=np.float64)
     effects=(raw[0]-raw[2:-2]).mean(1,dtype=np.float64).reshape(2,100)
     patch,zero=effects[:,0]
@@ -74,7 +82,15 @@ def causal(rec,behavior):
     event_contrast=(event[0]-event[1]).mean(dtype=np.float64)
     event_drops=(event[0]-event[2:-2]).mean(axis=1,dtype=np.float64)
     passed=summary(behavior["rows"])["passed"]
-    return dict(event=dict(contrast=event_contrast,patch=event_drops[0],random95=np.sort(event_drops[1:])[94],
+    def outcomes(values):
+        per_event=[int((values[i::2]>0).sum()) for i in (0,1)]
+        both=int((values.reshape(-1,2)>0).all(axis=1).sum())
+        template=np.array([r["template"] for r in rows])
+        minimum=min(float(values[template==i].mean()) for i in range(3))
+        return dict(keep=per_event[0],trade=per_event[1],both=both,
+                    passed=bool(min(per_event)>=0.60*192 and both>=0.40*192 and minimum>0))
+    return dict(after_zero=outcomes(raw[102]),after_patch=outcomes(raw[2]),
+                after_event_patch=outcomes(event[2]),event=dict(contrast=event_contrast,patch=event_drops[0],random95=np.sort(event_drops[1:])[94],
                            recovery=event_drops[0]/event_contrast if event_contrast>=0.1 else None),
                 selected=[f"L{l} MLP" if k==h else f"L{l} H{k}" for l,k in sets[0]],
         contrast=contrast,patch=patch,patch95=patch95,zero=zero,zero95=zero95,recovery=recovery,
