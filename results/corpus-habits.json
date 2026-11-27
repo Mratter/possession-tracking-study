@@ -1,0 +1,192 @@
+{
+  "train_sha256": "f7ce5b04074892853a4eeaf0ba3e040ee8dba8dc92140b8412022674a7704992",
+  "stories": 110558,
+  "story_counts": {
+    "mother": 44341,
+    "parent": 47640,
+    "child": 58202,
+    "both": 31737,
+    "father": 11565
+  },
+  "fractions": {
+    "mother": 0.4010655040793068,
+    "parent": 0.43090504531558094,
+    "child": 0.526438611407587,
+    "both": 0.28706199460916443,
+    "father": 0.10460572731055193
+  },
+  "mentions_and_actions": {
+    "child": {
+      "mentions": 118227,
+      "hold": 1656,
+      "give": 155,
+      "help": 50,
+      "toy_hold": 15
+    },
+    "parent": {
+      "mentions": 213619,
+      "give": 3134,
+      "hold": 3643,
+      "help": 737,
+      "toy_hold": 2
+    }
+  },
+  "per_1000_role_mentions": {
+    "child": {
+      "hold": 14.006952726534548,
+      "give": 1.3110372419159753,
+      "help": 0.42291523932773395,
+      "toy_hold": 0.12687457179832018
+    },
+    "parent": {
+      "hold": 17.05372649436614,
+      "give": 14.67097964132404,
+      "help": 3.45006764379573,
+      "toy_hold": 0.00936246307678624
+    }
+  },
+  "examples": {
+    "parent_give": [
+      {
+        "story": 69,
+        "text": "daddy gave the little girl a big, big hug and said it was alright. He said he still l"
+      },
+      {
+        "story": 88,
+        "text": "mommy gave him a weight to carry. It was big and heavy, but the boy didn\u2019t mind. He h"
+      },
+      {
+        "story": 116,
+        "text": "Mom gave John a hug, and she sighed. She said that she was sorry, but it was safer in"
+      }
+    ],
+    "child_hold": [
+      {
+        "story": 108,
+        "text": "boy had a red balloon which he was dropping into the pond.\nThe fairy shouted to the b"
+      },
+      {
+        "story": 110,
+        "text": "girl had a wonderful trip and returned home with lots of beautiful memories."
+      },
+      {
+        "story": 216,
+        "text": "girl had been wishing that the tower would get closer so she could touch it. And her "
+      }
+    ],
+    "parent_hold": [
+      {
+        "story": 120,
+        "text": "Papa had a party for their little girl. It was her third birthday. Everyone had come "
+      },
+      {
+        "story": 125,
+        "text": "mom had a bad ending that day. He never got the kite and he was reminded to never tak"
+      },
+      {
+        "story": 188,
+        "text": "Daddy had an idea. He said, \"Let's play a game. I'll count to three and on three you "
+      }
+    ],
+    "child_give": [
+      {
+        "story": 166,
+        "text": "girl gave the caterpillar a hug and said, \"Be careful and remember to stay safe.\" She"
+      },
+      {
+        "story": 1222,
+        "text": "girl gave each other a big hug, and the rabbit hopped away."
+      },
+      {
+        "story": 1716,
+        "text": "boy gave him a hug. \nThe little boy was scared and asked the man if he could forgive "
+      }
+    ],
+    "parent_help": [
+      {
+        "story": 399,
+        "text": "Daddy helped baby to stand up and the fun began! Baby squealed with joy as the bubble"
+      },
+      {
+        "story": 762,
+        "text": "Mommy helped Anna look for Lily. They searched the park, but they could not see her.\n"
+      },
+      {
+        "story": 773,
+        "text": "Mom helped Lily to hang her shrimp on the fridge with a magnet. Lily was proud of her"
+      }
+    ],
+    "child_help": [
+      {
+        "story": 2063,
+        "text": "girl helped mama take the broken pieces of the car to the repair shop. They worked to"
+      },
+      {
+        "story": 2647,
+        "text": "boy helped measure the flour and sugar while mommy melted the butter in a pot. \n\"Can "
+      },
+      {
+        "story": 3725,
+        "text": "girl helped too. After some time, the box was fixed and the girl was happy again.\nFro"
+      }
+    ],
+    "child_toy_hold": [
+      {
+        "story": 7588,
+        "text": "boy had a toy box. He was playing with things from his box. The dinosaur went closer "
+      },
+      {
+        "story": 17230,
+        "text": "boy had a toy gun and was shooting it around.\nThe ostrich was curious, so he walked c"
+      },
+      {
+        "story": 22659,
+        "text": "boy had a red ball that the prince wanted.\nOne day, the prince went to the little boy"
+      }
+    ],
+    "parent_toy_hold": [
+      {
+        "story": 90231,
+        "text": "Daddy had a toy gun and he let Lily shoot some hay. She giggled and said it was fun.\n"
+      },
+      {
+        "story": 95266,
+        "text": "mom had a new toy or a cake for them. They stood in the hall and held hands.\nMom came"
+      }
+    ]
+  },
+  "role_words": {
+    "mother": [
+      "mom",
+      "mommy",
+      "mum",
+      "mummy",
+      "mama",
+      "mother"
+    ],
+    "father": [
+      "dad",
+      "daddy",
+      "papa",
+      "father"
+    ],
+    "parent": [
+      "parent"
+    ],
+    "child": [
+      "child",
+      "kid",
+      "boy",
+      "girl",
+      "son",
+      "daughter",
+      "baby"
+    ]
+  },
+  "verb_patterns": {
+    "hold": "had|held|carried|owned|has|holds|carries|owns",
+    "give": "gave|gives|handed|hands",
+    "help": "helped|helps"
+  },
+  "toy_object_pattern": "\\s+(?:(?:a|an|the|their|her|his|my|little|small|big|red|blue|new|favorite)\\s+)*(?:toy car|teddy bear|toy|ball|doll|kite)s?\\b"
+}

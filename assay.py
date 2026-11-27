@@ -9,6 +9,7 @@ from statistics import mean
 import torch
 from tokenizers import Tokenizer
 
+from family import family_rows
 from prompts import copy_controls, examples
 from tinylm.model import Transformer
 
@@ -22,9 +23,11 @@ def sha(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def encoded(split, tokenizer, context):
+def encoded(split, tokenizer, context, family=False):
     rows = [dict(r, kind="story") for r in examples(split)]
     rows.extend(dict(r, kind="copy") for r in copy_controls(split))
+    if family:
+        rows = list(family_rows(split))
     for row in rows:
         p = row["prompt"]
         ids = tokenizer.encode(p).ids
@@ -75,7 +78,25 @@ def summary(rows):
                 copy=metrics(copy), by=by)
 
 
-def evaluate(path, split, out, device):
+def family_summary(rows):
+    def accuracy(items):
+        return dict(n=len(items), correct=sum(margin(r)>0 for r in items),
+                    accuracy=mean(margin(r)>0 for r in items), margin=mean(map(margin,items)))
+    result = {}
+    for kind in ("family","give"):
+        subset = [r for r in rows if r["kind"] == kind]
+        result[kind] = dict(overall=accuracy(subset))
+        for key in ("child_has_toy","parent","trade"):
+            result[kind][key] = {str(v):accuracy([r for r in subset if r[key]==v])
+                                 for v in sorted({r[key] for r in subset})}
+        if kind == "give":
+            result[kind]["giver_on_transfer"] = {
+                name:accuracy([r for r in subset if r["trade"] and r["parent_initial"] == parent])
+                for name, parent in (("parent",True),("child",False))}
+    return result
+
+
+def evaluate(path, split, out, device, family=False):
     torch.set_num_threads(2)
     checksum = sha(path)
     if split == "pilot":
@@ -87,12 +108,12 @@ def evaluate(path, split, out, device):
     net = Transformer(identity["config"])
     net.load_state_dict(ck["model"])
     net.eval().to(device)
-    rows = encoded(split, Tokenizer.from_file(str(ASSETS / "tokenizer.json")), net.config["context"])
+    rows = encoded(split, Tokenizer.from_file(str(ASSETS / "tokenizer.json")), net.config["context"], family)
     score(net, rows, device)
     record = dict(split=split, seed=net.config["seed"], step=ck["step"], sha256=checksum,
                   tokenizer_sha=identity["tokenizer_sha"], data_sha=identity["data_sha"],
                   parameters=sum(p.numel() for p in net.parameters()), torch=str(torch.__version__),
-                  device=device, summary=summary(rows), rows=rows)
+                  device=device, summary=family_summary(rows) if family else summary(rows), rows=rows)
     out.parent.mkdir(exist_ok=True, parents=True)
     tmp = out.with_suffix(".tmp")
     tmp.write_text(json.dumps(record, allow_nan=False, separators=(",", ":")) + "\n")
@@ -106,5 +127,8 @@ if __name__ == "__main__":
     parser.add_argument("--split", choices=["pilot", "discovery", "test"], default="pilot")
     parser.add_argument("--out", type=Path, default=Path("results/pilot.json"))
     parser.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
+    parser.add_argument("--family", action="store_true")
     args = parser.parse_args()
-    evaluate(args.checkpoint, args.split, args.out, args.device)
+    if args.family and args.out == Path("results/pilot.json"):
+        args.out = Path("results/pilot-family.json")
+    evaluate(args.checkpoint, args.split, args.out, args.device, args.family)
