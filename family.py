@@ -31,7 +31,8 @@ def family_rows(split):
         names = (female, male)[sex][::1 if not reverse else -1]
         pword = ("mother","father")[sex]
         answer_role = ("mom", "dad")[sex]
-        intro = f"At home, {names[role]} was the {answer_role} and {names[1-role]} was the child."
+        roles = ("child", answer_role) if role else (answer_role, "child")
+        intro = f"At home, {names[0]} was the {roles[0]} and {names[1]} was the {roles[1]}."
         toy = choices[0]
         stem = f"{intro} At first, {names[initial]} had the {toy}."
         pair = f"give-{split}-{sex}{reverse}{role}{initial}{delay}"
