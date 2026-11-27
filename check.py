@@ -167,12 +167,31 @@ def main():
     if (RESULTS/"modern/summary.json").exists():
         from modern_results import main as check_modern
         check_modern(complete=True)
+    modern_report={}
+    compilation=RESULTS/"modern/compile.json"
+    if compilation.exists():
+        from modern_study import selected as selected_boundary
+        artifacts=json.loads(compilation.read_text())
+        assert artifacts["pdf_sha256"]==sha(ROOT/"paper/main.pdf")
+        for name,digest in artifacts["source_sha256"].items():
+            assert sha(ROOT/"paper"/name)==digest
+        data=json.loads((RESULTS/"modern/summary.json").read_text())
+        boundary=selected_boundary()
+        assert boundary and set(data["causal"])=={m.split("/")[-1] for m in boundary}
+        audit=json.loads((RESULTS/"modern/audit.json").read_text())
+        browser=json.loads((RESULTS/"modern/browser.json").read_text())
+        assert browser["items"]==len(audit)==20 and all(len(r["choices"])==browser["models_per_item"] for r in audit)
+        records=[p for kind in ("behavior","causal") for p in (RESULTS/"modern"/kind).glob("*.json")]
+        modern_report=dict(models=len(data["models"]),passed=sum(s["passed"] for s in data["models"].values()),
+                           boundary=boundary,causal=data["causal"],browser=browser,
+                           model_result_bytes=sum(p.stat().st_size for p in records),
+                           largest_model_result_bytes=max(p.stat().st_size for p in records))
     report = dict(pilot=fresh["summary"], pilot_correct=sum(margin(r) > 0 for r in trials),
                   pair_correct=sum(margin(a)>0 and margin(b)>0 for a,b in paired),
                   same_preferred_object=sum((a["logits"][0]-a["logits"][1])*
                                             (b["logits"][0]-b["logits"][1])>0 for a,b in paired),
                   baselines=baselines, pilot_family=family["summary"], pythia=public, training=training,
-                  interventions=interventions, scale=scale, modal_rows=costs,
+                  interventions=interventions, scale=scale, modern=modern_report, modal_rows=costs,
                   modal_actual_usd=sum(float(r["usd_estimate"]) for r in actual))
     (RESULTS / "check.json").write_text(json.dumps(report, indent=2) + "\n")
     print("PASS", report["pilot_correct"], "/", len(trials), "individual;",

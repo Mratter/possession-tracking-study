@@ -1,0 +1,210 @@
+[
+  {
+    "purpose": "behavior-Qwen2.5-0.5B-7027206b",
+    "app": "ap-MH8s27zvelVzlGP3com2IJ",
+    "usd": "0.00570653",
+    "resources": {
+      "Network Egress": "0.00006342",
+      "Memory": "0.00026777",
+      "CPU": "0.00043842",
+      "T4": "0.00493693"
+    }
+  },
+  {
+    "purpose": "behavior-Qwen2.5-0.5B-Instruct-d4df2dda",
+    "app": "ap-yhZZN9q4HMFPv91Kht4S5v",
+    "usd": "0.00381018",
+    "resources": {
+      "Network Egress": "0.00003458",
+      "Memory": "0.00017778",
+      "CPU": "0.00032008",
+      "T4": "0.00327774"
+    }
+  },
+  {
+    "purpose": "behavior-Qwen2.5-1.5B-b731160c",
+    "app": "ap-l9OMVc4s0b9K68ZT4dMGEP",
+    "usd": "0.01128374",
+    "resources": {
+      "Network Egress": "0.00026724",
+      "Memory": "0.00051556",
+      "CPU": "0.00099530",
+      "T4": "0.00950564"
+    }
+  },
+  {
+    "purpose": "behavior-Qwen2.5-1.5B-Instruct-7d821b93",
+    "app": "ap-4rMDPUl1C0kNkJVogmmkYn",
+    "usd": "0.00907410",
+    "resources": {
+      "Network Egress": "0.00034896",
+      "Memory": "0.00040621",
+      "CPU": "0.00082951",
+      "T4": "0.00748942"
+    }
+  },
+  {
+    "purpose": "behavior-Qwen2.5-3B-644a6034",
+    "app": "ap-iGJ3RYLGuU7x9TQ5juXVq4",
+    "usd": "0.01482020",
+    "resources": {
+      "Network Egress": "0.00094699",
+      "Memory": "0.00064000",
+      "CPU": "0.00143324",
+      "T4": "0.01179997"
+    }
+  },
+  {
+    "purpose": "behavior-Qwen2.5-3B-Instruct-c03301b1",
+    "app": "ap-MUqrRkxpq5R1hrJ8SzYna3",
+    "usd": "0.01798067",
+    "resources": {
+      "Network Egress": "0.00064438",
+      "Memory": "0.00080273",
+      "CPU": "0.00173320",
+      "T4": "0.01480035"
+    }
+  },
+  {
+    "purpose": "behavior-Qwen2.5-7B-2079bc42",
+    "app": "ap-ujAOeSTinvJ2SmPXJT7plf",
+    "usd": "0.06007673",
+    "resources": {
+      "L40S": "0.05308337",
+      "Network Egress": "0.00404592",
+      "Memory": "0.00087111",
+      "CPU": "0.00207632"
+    }
+  },
+  {
+    "purpose": "behavior-Qwen2.5-7B-Instruct-eabd7e70",
+    "app": "ap-nOrDmFkkOIQpsF0PUURoV0",
+    "usd": "0.06580595",
+    "resources": {
+      "L40S": "0.05861485",
+      "Network Egress": "0.00400977",
+      "Memory": "0.00096188",
+      "CPU": "0.00221944"
+    }
+  },
+  {
+    "purpose": "behavior-Qwen2.5-14B-9bc3b40a",
+    "app": "ap-ewcZhkGbexSDxf8QAxkMGP",
+    "usd": "0.17965809",
+    "resources": {
+      "Network Egress": "0.00383566",
+      "Memory": "0.00215157",
+      "CPU": "0.00561510",
+      "A100-80GB": "0.16805576"
+    }
+  },
+  {
+    "purpose": "behavior-Qwen2.5-14B-Instruct-ebe55971",
+    "app": "ap-RfQWKzplHfKQDVjTrYvUTD",
+    "usd": "0.17383832",
+    "resources": {
+      "Network Egress": "0.00373998",
+      "Memory": "0.00208835",
+      "CPU": "0.00485804",
+      "A100-80GB": "0.16315196"
+    }
+  },
+  {
+    "purpose": "behavior-SmolLM2-135M-242328ee",
+    "app": "ap-7EbiEBcStGeZC1e7LnpfG3",
+    "usd": "0.00496150",
+    "resources": {
+      "Network Egress": "0.00001986",
+      "Memory": "0.00023609",
+      "CPU": "0.00035255",
+      "T4": "0.00435299"
+    }
+  },
+  {
+    "purpose": "behavior-SmolLM2-135M-Instruct-21367b2e",
+    "app": "ap-3tPtb8riQSEF6GklwxbfmE",
+    "usd": "0.00496490",
+    "resources": {
+      "Network Egress": "0.00001233",
+      "Memory": "0.00023676",
+      "CPU": "0.00035047",
+      "T4": "0.00436533"
+    }
+  },
+  {
+    "purpose": "behavior-SmolLM2-360M-32edab4b",
+    "app": "ap-loh9isQt9RPw7GlFTtKPQx",
+    "usd": "0.00303904",
+    "resources": {
+      "Network Egress": "0.00002260",
+      "Memory": "0.00014222",
+      "CPU": "0.00025207",
+      "T4": "0.00262215"
+    }
+  },
+  {
+    "purpose": "behavior-SmolLM2-360M-Instruct-56d98a39",
+    "app": "ap-wYKzSJRPVryZdXiZFD8F9u",
+    "usd": "0.00304552",
+    "resources": {
+      "Network Egress": "0.00002360",
+      "Memory": "0.00014222",
+      "CPU": "0.00025746",
+      "T4": "0.00262223"
+    }
+  },
+  {
+    "purpose": "behavior-SmolLM2-1.7B-0fbde55a",
+    "app": "ap-HKCdKvrdmCQdk86HFwRkXJ",
+    "usd": "0.01173656",
+    "resources": {
+      "Network Egress": "0.00028940",
+      "Memory": "0.00053333",
+      "CPU": "0.00108061",
+      "T4": "0.00983322"
+    }
+  },
+  {
+    "purpose": "behavior-SmolLM2-1.7B-Instruct-61142741",
+    "app": "ap-aA8XoJq6T4ydcYlBxCAegn",
+    "usd": "0.01172122",
+    "resources": {
+      "Network Egress": "0.00031168",
+      "Memory": "0.00053763",
+      "CPU": "0.00095938",
+      "T4": "0.00991253"
+    }
+  },
+  {
+    "purpose": "causal-Qwen2.5-1.5B-929c6d64",
+    "app": "ap-4ujnd6AzzbTfr5nPLeu347",
+    "usd": "0.05906501",
+    "resources": {
+      "Network Egress": "0.00023081",
+      "Memory": "0.00279080",
+      "CPU": "0.00458795",
+      "T4": "0.05145544"
+    }
+  },
+  {
+    "purpose": "causal-Qwen2.5-0.5B-1ffc8ee6",
+    "app": "ap-zPCyQgcATHZmJrF1SliB29",
+    "usd": "0.02187855",
+    "resources": {
+      "Network Egress": "0.00004578",
+      "Memory": "0.00103924",
+      "CPU": "0.00163263",
+      "T4": "0.01916090"
+    }
+  },
+  {
+    "purpose": "compile-draft-70f36978",
+    "app": "ap-BGgdpzXk0BBLBJEUh79l0S",
+    "usd": "0.00094110",
+    "resources": {
+      "Network Egress": "0.00000366",
+      "Memory": "0.00007920",
+      "CPU": "0.00085824"
+    }
+  }
+]

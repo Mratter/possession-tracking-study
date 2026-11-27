@@ -1,0 +1,12 @@
+{
+  "source_sha256": {
+    "main.tex": "127ad1ebc51e4e3d3a82da5f3d92576f873540cfb9e68a8ccb78d659b99f2361",
+    "modern.tex": "358778c6ad72d24862d79e899fef43653269374dc5f1554a3247e2d7927db78a",
+    "tables.tex": "1c45423607e546c0eda4a92fd049c9b1aa4a2505df8eb04ae3896cb16fb51dac"
+  },
+  "pdf_sha256": "a6517e8ae1fe2a69fe0fdfc1b6617b100f2ba21b01a7edb2af22cecd6c1b1036",
+  "log": [
+    "This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex 2026.11.27)  27 NOV 2026 22:45",
+    "Output written on main.pdf (5 pages, 187973 bytes)."
+  ]
+}

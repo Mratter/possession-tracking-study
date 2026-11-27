@@ -2236,6 +2236,101 @@
       }
     }
   },
+  "modern": {
+    "models": 16,
+    "passed": 10,
+    "boundary": [
+      "Qwen/Qwen2.5-1.5B",
+      "Qwen/Qwen2.5-0.5B"
+    ],
+    "causal": {
+      "Qwen2.5-0.5B": {
+        "after_zero": {
+          "keep": 131,
+          "trade": 72,
+          "both": 12,
+          "passed": false
+        },
+        "after_patch": {
+          "keep": 125,
+          "trade": 84,
+          "both": 26,
+          "passed": false
+        },
+        "after_event_patch": {
+          "keep": 134,
+          "trade": 66,
+          "both": 8,
+          "passed": false
+        },
+        "event": {
+          "contrast": 0.6339467217524847,
+          "patch": 0.15551901360352835,
+          "random95": 0.11697503676017125,
+          "recovery": 0.24531874409510473
+        },
+        "selected": [
+          "L16 H7",
+          "L20 H10",
+          "L16 H0"
+        ],
+        "contrast": 0.6339467217524847,
+        "patch": 0.14104223748048147,
+        "patch95": 0.0329919308423996,
+        "zero": 0.032279605666796364,
+        "zero95": 0.055456156531969704,
+        "recovery": 0.22248279333408932,
+        "supported": false,
+        "endpoints_max_abs": 1.71661376953125e-05
+      },
+      "Qwen2.5-1.5B": {
+        "after_zero": {
+          "keep": 170,
+          "trade": 188,
+          "both": 166,
+          "passed": true
+        },
+        "after_patch": {
+          "keep": 147,
+          "trade": 141,
+          "both": 96,
+          "passed": true
+        },
+        "after_event_patch": {
+          "keep": 144,
+          "trade": 170,
+          "both": 122,
+          "passed": true
+        },
+        "event": {
+          "contrast": 3.5729752580324807,
+          "patch": 0.5295910984277725,
+          "random95": 0.7990230570236841,
+          "recovery": 0.14822131702065042
+        },
+        "selected": [
+          "L22 H7",
+          "L23 H4",
+          "L27 H1"
+        ],
+        "contrast": 3.5729752580324807,
+        "patch": 0.9160587042570114,
+        "patch95": 0.2374607970317205,
+        "zero": 0.18065156042575836,
+        "zero95": 0.33172927300135296,
+        "recovery": 0.2563854037885095,
+        "supported": false,
+        "endpoints_max_abs": 3.62396240234375e-05
+      }
+    },
+    "browser": {
+      "items": 20,
+      "models_per_item": 32,
+      "readout": "Step 0 \u00b7 49.0% individual \u00b7 1.6% complete pairs \u00b7 validation loss 7.700 nats/token"
+    },
+    "model_result_bytes": 5681361,
+    "largest_model_result_bytes": 1208732
+  },
   "modal_rows": [
     {
       "date": "2026-11-27T21:39:14.987048+00:00",
@@ -2506,7 +2601,529 @@
       "seconds": "233",
       "usd_estimate": "0.16443168",
       "status": "posted"
+    },
+    {
+      "date": "2026-11-27T22:06:25.736264+00:00",
+      "project": "interp",
+      "purpose": "behavior-Qwen2.5-0.5B-7027206b",
+      "gpu": "T4",
+      "seconds": "1150",
+      "usd_estimate": "0.29",
+      "status": "reserved"
+    },
+    {
+      "date": "2026-11-27T22:07:05.243202+00:00",
+      "project": "interp",
+      "purpose": "behavior-Qwen2.5-0.5B-7027206b",
+      "gpu": "T4",
+      "seconds": "40",
+      "usd_estimate": "0.01174",
+      "status": "actual"
+    },
+    {
+      "date": "2026-11-27T22:07:05.244278+00:00",
+      "project": "interp",
+      "purpose": "behavior-Qwen2.5-0.5B-Instruct-d4df2dda",
+      "gpu": "T4",
+      "seconds": "1150",
+      "usd_estimate": "0.29",
+      "status": "reserved"
+    },
+    {
+      "date": "2026-11-27T22:12:05.742476+00:00",
+      "project": "interp",
+      "purpose": "behavior-Qwen2.5-0.5B-Instruct-d4df2dda",
+      "gpu": "T4",
+      "seconds": "301",
+      "usd_estimate": "0.075293",
+      "status": "actual"
+    },
+    {
+      "date": "2026-11-27T22:12:05.743015+00:00",
+      "project": "interp",
+      "purpose": "behavior-Qwen2.5-1.5B-b731160c",
+      "gpu": "T4",
+      "seconds": "1150",
+      "usd_estimate": "0.29",
+      "status": "reserved"
+    },
+    {
+      "date": "2026-11-27T22:12:43.646099+00:00",
+      "project": "interp",
+      "purpose": "behavior-Qwen2.5-0.5B-7027206b",
+      "gpu": "T4",
+      "seconds": "40",
+      "usd_estimate": "0.00570653",
+      "status": "posted"
+    },
+    {
+      "date": "2026-11-27T22:15:08.860929+00:00",
+      "project": "interp",
+      "purpose": "behavior-Qwen2.5-1.5B-b731160c",
+      "gpu": "T4",
+      "seconds": "183",
+      "usd_estimate": "0.046561",
+      "status": "actual"
+    },
+    {
+      "date": "2026-11-27T22:15:09.109412+00:00",
+      "project": "interp",
+      "purpose": "behavior-Qwen2.5-1.5B-Instruct-7d821b93",
+      "gpu": "T4",
+      "seconds": "1150",
+      "usd_estimate": "0.29",
+      "status": "reserved"
+    },
+    {
+      "date": "2026-11-27T22:16:09.916805+00:00",
+      "project": "interp",
+      "purpose": "behavior-Qwen2.5-1.5B-Instruct-7d821b93",
+      "gpu": "T4",
+      "seconds": "61",
+      "usd_estimate": "0.016854",
+      "status": "actual"
+    },
+    {
+      "date": "2026-11-27T22:16:09.917561+00:00",
+      "project": "interp",
+      "purpose": "behavior-Qwen2.5-3B-644a6034",
+      "gpu": "T4",
+      "seconds": "1150",
+      "usd_estimate": "0.29",
+      "status": "reserved"
+    },
+    {
+      "date": "2026-11-27T22:17:57.708322+00:00",
+      "project": "interp",
+      "purpose": "behavior-Qwen2.5-3B-644a6034",
+      "gpu": "T4",
+      "seconds": "108",
+      "usd_estimate": "0.028298",
+      "status": "actual"
+    },
+    {
+      "date": "2026-11-27T22:17:57.708622+00:00",
+      "project": "interp",
+      "purpose": "behavior-Qwen2.5-3B-Instruct-c03301b1",
+      "gpu": "T4",
+      "seconds": "1150",
+      "usd_estimate": "0.29",
+      "status": "reserved"
+    },
+    {
+      "date": "2026-11-27T22:19:36.128124+00:00",
+      "project": "interp",
+      "purpose": "behavior-Qwen2.5-3B-Instruct-c03301b1",
+      "gpu": "T4",
+      "seconds": "99",
+      "usd_estimate": "0.026106",
+      "status": "actual"
+    },
+    {
+      "date": "2026-11-27T22:19:36.128642+00:00",
+      "project": "interp",
+      "purpose": "behavior-Qwen2.5-7B-2079bc42",
+      "gpu": "L40S",
+      "seconds": "1150",
+      "usd_estimate": "0.72",
+      "status": "reserved"
+    },
+    {
+      "date": "2026-11-27T22:21:23.663929+00:00",
+      "project": "interp",
+      "purpose": "behavior-Qwen2.5-7B-2079bc42",
+      "gpu": "L40S",
+      "seconds": "108",
+      "usd_estimate": "0.069098",
+      "status": "actual"
+    },
+    {
+      "date": "2026-11-27T22:21:23.663929+00:00",
+      "project": "interp",
+      "purpose": "behavior-Qwen2.5-7B-Instruct-eabd7e70",
+      "gpu": "L40S",
+      "seconds": "1150",
+      "usd_estimate": "0.72",
+      "status": "reserved"
+    },
+    {
+      "date": "2026-11-27T22:23:19.200246+00:00",
+      "project": "interp",
+      "purpose": "behavior-Qwen2.5-7B-Instruct-eabd7e70",
+      "gpu": "L40S",
+      "seconds": "116",
+      "usd_estimate": "0.074068",
+      "status": "actual"
+    },
+    {
+      "date": "2026-11-27T22:23:19.201308+00:00",
+      "project": "interp",
+      "purpose": "behavior-Qwen2.5-14B-9bc3b40a",
+      "gpu": "A100-80GB",
+      "seconds": "1150",
+      "usd_estimate": "0.9",
+      "status": "reserved"
+    },
+    {
+      "date": "2026-11-27T22:24:30.033665+00:00",
+      "project": "interp",
+      "purpose": "behavior-Qwen2.5-0.5B-Instruct-d4df2dda",
+      "gpu": "T4",
+      "seconds": "301",
+      "usd_estimate": "0.00381018",
+      "status": "posted"
+    },
+    {
+      "date": "2026-11-27T22:24:30.034185+00:00",
+      "project": "interp",
+      "purpose": "behavior-Qwen2.5-1.5B-b731160c",
+      "gpu": "T4",
+      "seconds": "183",
+      "usd_estimate": "0.01128374",
+      "status": "posted"
+    },
+    {
+      "date": "2026-11-27T22:24:30.034185+00:00",
+      "project": "interp",
+      "purpose": "behavior-Qwen2.5-1.5B-Instruct-7d821b93",
+      "gpu": "T4",
+      "seconds": "61",
+      "usd_estimate": "0.00907410",
+      "status": "posted"
+    },
+    {
+      "date": "2026-11-27T22:24:30.034185+00:00",
+      "project": "interp",
+      "purpose": "behavior-Qwen2.5-3B-644a6034",
+      "gpu": "T4",
+      "seconds": "108",
+      "usd_estimate": "0.01482020",
+      "status": "posted"
+    },
+    {
+      "date": "2026-11-27T22:24:30.034185+00:00",
+      "project": "interp",
+      "purpose": "behavior-Qwen2.5-3B-Instruct-c03301b1",
+      "gpu": "T4",
+      "seconds": "99",
+      "usd_estimate": "0.01798067",
+      "status": "posted"
+    },
+    {
+      "date": "2026-11-27T22:24:30.034185+00:00",
+      "project": "interp",
+      "purpose": "behavior-Qwen2.5-7B-2079bc42",
+      "gpu": "L40S",
+      "seconds": "108",
+      "usd_estimate": "0.06007673",
+      "status": "posted"
+    },
+    {
+      "date": "2026-11-27T22:24:30.034185+00:00",
+      "project": "interp",
+      "purpose": "behavior-Qwen2.5-7B-Instruct-eabd7e70",
+      "gpu": "L40S",
+      "seconds": "116",
+      "usd_estimate": "0.06580595",
+      "status": "posted"
+    },
+    {
+      "date": "2026-11-27T22:27:40.318439+00:00",
+      "project": "interp",
+      "purpose": "behavior-Qwen2.5-14B-9bc3b40a",
+      "gpu": "A100-80GB",
+      "seconds": "262",
+      "usd_estimate": "0.204803",
+      "status": "actual"
+    },
+    {
+      "date": "2026-11-27T22:27:40.318439+00:00",
+      "project": "interp",
+      "purpose": "behavior-Qwen2.5-14B-Instruct-ebe55971",
+      "gpu": "A100-80GB",
+      "seconds": "1150",
+      "usd_estimate": "0.9",
+      "status": "reserved"
+    },
+    {
+      "date": "2026-11-27T22:31:36.174765+00:00",
+      "project": "interp",
+      "purpose": "behavior-Qwen2.5-14B-Instruct-ebe55971",
+      "gpu": "A100-80GB",
+      "seconds": "236",
+      "usd_estimate": "0.184677",
+      "status": "actual"
+    },
+    {
+      "date": "2026-11-27T22:31:36.175515+00:00",
+      "project": "interp",
+      "purpose": "behavior-SmolLM2-135M-242328ee",
+      "gpu": "T4",
+      "seconds": "1150",
+      "usd_estimate": "0.29",
+      "status": "reserved"
+    },
+    {
+      "date": "2026-11-27T22:32:07.665785+00:00",
+      "project": "interp",
+      "purpose": "behavior-Qwen2.5-14B-9bc3b40a",
+      "gpu": "A100-80GB",
+      "seconds": "262",
+      "usd_estimate": "0.17965809",
+      "status": "posted"
+    },
+    {
+      "date": "2026-11-27T22:32:07.665785+00:00",
+      "project": "interp",
+      "purpose": "behavior-Qwen2.5-14B-Instruct-ebe55971",
+      "gpu": "A100-80GB",
+      "seconds": "236",
+      "usd_estimate": "0.16600083",
+      "status": "posted"
+    },
+    {
+      "date": "2026-11-27T22:33:06.781130+00:00",
+      "project": "interp",
+      "purpose": "behavior-SmolLM2-135M-242328ee",
+      "gpu": "T4",
+      "seconds": "91",
+      "usd_estimate": "0.024158",
+      "status": "actual"
+    },
+    {
+      "date": "2026-11-27T22:33:06.782203+00:00",
+      "project": "interp",
+      "purpose": "behavior-SmolLM2-135M-Instruct-21367b2e",
+      "gpu": "T4",
+      "seconds": "1150",
+      "usd_estimate": "0.29",
+      "status": "reserved"
+    },
+    {
+      "date": "2026-11-27T22:33:37.955765+00:00",
+      "project": "interp",
+      "purpose": "behavior-SmolLM2-135M-Instruct-21367b2e",
+      "gpu": "T4",
+      "seconds": "32",
+      "usd_estimate": "0.009792",
+      "status": "actual"
+    },
+    {
+      "date": "2026-11-27T22:33:37.956292+00:00",
+      "project": "interp",
+      "purpose": "behavior-SmolLM2-360M-32edab4b",
+      "gpu": "T4",
+      "seconds": "1150",
+      "usd_estimate": "0.29",
+      "status": "reserved"
+    },
+    {
+      "date": "2026-11-27T22:34:04.229044+00:00",
+      "project": "interp",
+      "purpose": "behavior-SmolLM2-360M-32edab4b",
+      "gpu": "T4",
+      "seconds": "27",
+      "usd_estimate": "0.008575",
+      "status": "actual"
+    },
+    {
+      "date": "2026-11-27T22:34:04.229792+00:00",
+      "project": "interp",
+      "purpose": "behavior-SmolLM2-360M-Instruct-56d98a39",
+      "gpu": "T4",
+      "seconds": "1150",
+      "usd_estimate": "0.29",
+      "status": "reserved"
+    },
+    {
+      "date": "2026-11-27T22:34:30.830700+00:00",
+      "project": "interp",
+      "purpose": "behavior-SmolLM2-360M-Instruct-56d98a39",
+      "gpu": "T4",
+      "seconds": "27",
+      "usd_estimate": "0.008575",
+      "status": "actual"
+    },
+    {
+      "date": "2026-11-27T22:34:30.832204+00:00",
+      "project": "interp",
+      "purpose": "behavior-SmolLM2-1.7B-0fbde55a",
+      "gpu": "T4",
+      "seconds": "1150",
+      "usd_estimate": "0.29",
+      "status": "reserved"
+    },
+    {
+      "date": "2026-11-27T22:35:43.900510+00:00",
+      "project": "interp",
+      "purpose": "behavior-SmolLM2-1.7B-0fbde55a",
+      "gpu": "T4",
+      "seconds": "74",
+      "usd_estimate": "0.020019",
+      "status": "actual"
+    },
+    {
+      "date": "2026-11-27T22:35:43.901048+00:00",
+      "project": "interp",
+      "purpose": "behavior-SmolLM2-1.7B-Instruct-61142741",
+      "gpu": "T4",
+      "seconds": "1150",
+      "usd_estimate": "0.29",
+      "status": "reserved"
+    },
+    {
+      "date": "2026-11-27T22:36:57.874200+00:00",
+      "project": "interp",
+      "purpose": "behavior-SmolLM2-1.7B-Instruct-61142741",
+      "gpu": "T4",
+      "seconds": "74",
+      "usd_estimate": "0.020019",
+      "status": "actual"
+    },
+    {
+      "date": "2026-11-27T22:37:00.962866+00:00",
+      "project": "interp",
+      "purpose": "causal-Qwen2.5-1.5B-929c6d64",
+      "gpu": "T4",
+      "seconds": "2650",
+      "usd_estimate": "0.65",
+      "status": "reserved"
+    },
+    {
+      "date": "2026-11-27T22:38:52.295101+00:00",
+      "project": "interp",
+      "purpose": "behavior-Qwen2.5-14B-Instruct-ebe55971",
+      "gpu": "A100-80GB",
+      "seconds": "236",
+      "usd_estimate": "0.17383832",
+      "status": "posted"
+    },
+    {
+      "date": "2026-11-27T22:38:52.295101+00:00",
+      "project": "interp",
+      "purpose": "behavior-SmolLM2-135M-242328ee",
+      "gpu": "T4",
+      "seconds": "91",
+      "usd_estimate": "0.00496150",
+      "status": "posted"
+    },
+    {
+      "date": "2026-11-27T22:38:52.295101+00:00",
+      "project": "interp",
+      "purpose": "behavior-SmolLM2-135M-Instruct-21367b2e",
+      "gpu": "T4",
+      "seconds": "32",
+      "usd_estimate": "0.00496490",
+      "status": "posted"
+    },
+    {
+      "date": "2026-11-27T22:38:52.295650+00:00",
+      "project": "interp",
+      "purpose": "behavior-SmolLM2-360M-32edab4b",
+      "gpu": "T4",
+      "seconds": "27",
+      "usd_estimate": "0.00303904",
+      "status": "posted"
+    },
+    {
+      "date": "2026-11-27T22:38:52.295650+00:00",
+      "project": "interp",
+      "purpose": "behavior-SmolLM2-360M-Instruct-56d98a39",
+      "gpu": "T4",
+      "seconds": "27",
+      "usd_estimate": "0.00304552",
+      "status": "posted"
+    },
+    {
+      "date": "2026-11-27T22:38:52.295650+00:00",
+      "project": "interp",
+      "purpose": "behavior-SmolLM2-1.7B-0fbde55a",
+      "gpu": "T4",
+      "seconds": "74",
+      "usd_estimate": "0.01173656",
+      "status": "posted"
+    },
+    {
+      "date": "2026-11-27T22:38:52.295650+00:00",
+      "project": "interp",
+      "purpose": "behavior-SmolLM2-1.7B-Instruct-61142741",
+      "gpu": "T4",
+      "seconds": "74",
+      "usd_estimate": "0.01172122",
+      "status": "posted"
+    },
+    {
+      "date": "2026-11-27T22:42:21.356780+00:00",
+      "project": "interp",
+      "purpose": "causal-Qwen2.5-1.5B-929c6d64",
+      "gpu": "T4",
+      "seconds": "321",
+      "usd_estimate": "0.080163",
+      "status": "actual"
+    },
+    {
+      "date": "2026-11-27T22:42:21.359045+00:00",
+      "project": "interp",
+      "purpose": "causal-Qwen2.5-0.5B-1ffc8ee6",
+      "gpu": "T4",
+      "seconds": "2650",
+      "usd_estimate": "0.65",
+      "status": "reserved"
+    },
+    {
+      "date": "2026-11-27T22:44:07.422050+00:00",
+      "project": "interp",
+      "purpose": "causal-Qwen2.5-0.5B-1ffc8ee6",
+      "gpu": "T4",
+      "seconds": "107",
+      "usd_estimate": "0.028055",
+      "status": "actual"
+    },
+    {
+      "date": "2026-11-27T22:44:30.388601+00:00",
+      "project": "interp",
+      "purpose": "compile-draft-70f36978",
+      "gpu": "CPU",
+      "seconds": "730",
+      "usd_estimate": "0.02",
+      "status": "reserved"
+    },
+    {
+      "date": "2026-11-27T22:45:37.385908+00:00",
+      "project": "interp",
+      "purpose": "causal-Qwen2.5-1.5B-929c6d64",
+      "gpu": "T4",
+      "seconds": "321",
+      "usd_estimate": "0.05906501",
+      "status": "posted"
+    },
+    {
+      "date": "2026-11-27T22:45:37.386434+00:00",
+      "project": "interp",
+      "purpose": "causal-Qwen2.5-0.5B-1ffc8ee6",
+      "gpu": "T4",
+      "seconds": "107",
+      "usd_estimate": "0.02187855",
+      "status": "posted"
+    },
+    {
+      "date": "2026-11-27T22:45:55.301307+00:00",
+      "project": "interp",
+      "purpose": "compile-draft-70f36978",
+      "gpu": "CPU",
+      "seconds": "85",
+      "usd_estimate": "0.003495",
+      "status": "actual"
+    },
+    {
+      "date": "2026-11-27T22:46:20.677125+00:00",
+      "project": "interp",
+      "purpose": "compile-draft-70f36978",
+      "gpu": "CPU",
+      "seconds": "85",
+      "usd_estimate": "0.00094110",
+      "status": "posted"
     }
   ],
-  "modal_actual_usd": 0.29164716
+  "modal_actual_usd": 0.95505507
 }
