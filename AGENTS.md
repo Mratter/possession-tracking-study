@@ -122,3 +122,23 @@ before spending compute and record why.
 
 End every session with: the milestone reached, the main findings so far with the script
 behind each, Modal dollars used so far, what is unverified, and the next three steps.
+
+## Bandwidth (added 27 November 2026; this overrides anything above that conflicts)
+
+The owner's internet connection is metered and expensive. Downloads to this PC are now
+the scarcest resource in the project.
+
+- **Reuse what is on disk.** Before downloading anything, check whether it is already
+  here: this project's folders, the shared model cache `E:\Flagships\_cache\hf`, and the
+  shared package cache `E:\Flagships\_cache\uv` (set `UV_CACHE_DIR` to it; do not use a
+  per-project package cache, and do not create a new environment when an existing one
+  will do).
+- **The owner has 15 GB of data left in total, for everything they do. No single new download over 100 MB, and no more than 300 MB in total for this project from now on,**
+  without the owner's approval. If the work needs more, do not download it: record what
+  is needed, its size and why under "Waiting for the owner" in PROGRESS.md, and carry on
+  with work that does not need it.
+- **Move heavy data to the cloud side.** Where this project is allowed to use Modal,
+  fetch large models and datasets inside Modal and bring back only results, so the bytes
+  never cross the owner's connection. Where it is not allowed to use Modal, the 300 MB
+  limit simply applies. Results and model files brought back from Modal count toward it: bring back the smallest artefact that does the job (scores, logs, a quantized or half-precision model), never raw checkpoints or datasets.
+- Record every download over 20 MB (what, size, why) in PROGRESS.md.
