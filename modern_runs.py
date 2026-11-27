@@ -38,11 +38,19 @@ def run(model, phase="behavior", ref="main", timeout=None, gpu=None):
         charged={r["purpose"]:float(r["usd_estimate"]) for r in csv.DictReader(f) if r["project"]=="interp"}
     if sum(charged.values())+reserve>9:
         raise SystemExit("Reservation exceeds the $9 project cap")
+    if phase.startswith("event-") or model=="event-draft":
+        used=sum(cost for key,cost in charged.items() if key.startswith(("event-","compile-event-draft-")))
+        if used+reserve>5:
+            raise SystemExit("Reservation exceeds the $5 follow-up cap")
+        if phase.startswith("event-") and Path(f"results/event/{name}-{phase[6:]}.json").exists():
+            return
     log(limit,reserve,"reserved")
     env=dict(os.environ,UV_CACHE_DIR="E:/Flagships/_cache/uv",UV_OFFLINE="1",INTERP_GPU=gpu,
              INTERP_LIMIT=str(timeout),INTERP_CAUSAL=str(int(phase=="causal")),PYTHONUTF8="1",PYTHONIOENCODING="utf-8")
     start=time.monotonic()
     entry=(["typeset.py"] if phase=="compile" else ["cloud_modern.py","--model",model,"--phase",phase,"--ref",ref])
+    if phase.startswith("event-"):
+        entry[0]="cloud_event.py"
     proc=subprocess.run(["uv","run","--with","modal","python","-m","modal","run",*entry],env=env,capture_output=True)
     seconds=math.ceil(time.monotonic()-start)
     output=(proc.stdout+proc.stderr).decode("utf-8",errors="replace")
