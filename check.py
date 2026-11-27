@@ -34,6 +34,8 @@ def control_scores(split):
 
 
 def main():
+    import torch
+    torch.set_num_threads(2)
     check_resume()
     vocab = [{w for pairs in groups for pair in pairs for w in pair} for groups in LEXICON.values()]
     assert all(a.isdisjoint(b) for i, a in enumerate(vocab) for b in vocab[i + 1:])
@@ -102,6 +104,7 @@ def main():
         recovery = record["patch"]["selected"]/contrast if contrast>=0.1 else None
         assert recovery==record["recovery"]
         interventions[f"{path.parent.name}/{record['step']}"] = dict(contrast=contrast,recovery=recovery)
+    battery_tiny = [*examples("test"),*copy_controls("test")]
     training = {}
     for seed in (1701,1702,1703):
         out = ROOT / "runs" / str(seed)
@@ -121,7 +124,26 @@ def main():
                 measured = json.loads(path.read_text())
                 assert measured["sha256"]==log["weights_sha256"][f"step-{measured['step']:07}.pt"]
                 compute = family_summary if path.stem.endswith("-family") else summary
+                expected_rows = (family_rows("test") if compute is family_summary else battery_tiny)
+                for expected_row, observed in zip(expected_rows,measured["rows"],strict=True):
+                    assert all(observed[k]==v for k,v in expected_row.items())
                 assert compute(measured["rows"])==measured["summary"]
+    scale = {}
+    battery = [dict(r,kind="story") for r in examples("test")]
+    battery.extend(dict(r,kind="copy") for r in copy_controls("test"))
+    for path in sorted((RESULTS/"scale").glob("*.json")):
+        record = json.loads(path.read_text())
+        assert path.stem == f"{record['model'].split('/')[-1]}-step{record['step']}"
+        assert re.fullmatch(r"[0-9a-f]{40}",record["revision"])
+        assert record["license"]=="apache-2.0"
+        for expected,actual_row in zip(battery,record["rows"],strict=True):
+            assert all(actual_row[k]==v for k,v in expected.items())
+            assert len(actual_row["logits"])==2 and all(math.isfinite(v) for v in actual_row["logits"])
+            assert len(set(actual_row["choices"]))==2 and 0<=actual_row["mass"]<=1
+        scale[path.stem]=summary(record["rows"])
+    if all((RESULTS/f"tiny-{s}/step-12288.json").exists() for s in (1701,1702,1703)):
+        from summarize_behavior import main as summarize_v2
+        summarize_v2()
     corpus = json.loads((RESULTS / "corpus-habits.json").read_text())
     assert sha(Path("E:/TinyLM/data/story/train.bin")) == corpus["train_sha256"]
     for role,c in corpus["mentions_and_actions"].items():
@@ -134,13 +156,18 @@ def main():
         reader = csv.DictReader(stream)
         assert {"project","status","usd_estimate"} <= set(reader.fieldnames)
         costs = [r for r in reader if r["project"].strip().lower() == "interp"]
-    actual = [r for r in costs if r["status"].lower() in {"actual", "posted"}]
+    actual = {r["purpose"]:r for r in costs if r["status"].lower() in {"actual","posted"}}.values()
+    billing_path = RESULTS/"modal-billing.json"
+    if billing_path.exists():
+        receipts=json.loads(billing_path.read_text())
+        assert {r["purpose"]:float(r["usd"]) for r in receipts} == {r["purpose"]:float(r["usd_estimate"]) for r in actual}
+        assert all(r["status"]=="posted" for r in actual)
     report = dict(pilot=fresh["summary"], pilot_correct=sum(margin(r) > 0 for r in trials),
                   pair_correct=sum(margin(a)>0 and margin(b)>0 for a,b in paired),
                   same_preferred_object=sum((a["logits"][0]-a["logits"][1])*
                                             (b["logits"][0]-b["logits"][1])>0 for a,b in paired),
                   baselines=baselines, pilot_family=family["summary"], pythia=public, training=training,
-                  interventions=interventions, modal_rows=costs,
+                  interventions=interventions, scale=scale, modal_rows=costs,
                   modal_actual_usd=sum(float(r["usd_estimate"]) for r in actual))
     (RESULTS / "check.json").write_text(json.dumps(report, indent=2) + "\n")
     print("PASS", report["pilot_correct"], "/", len(trials), "individual;",

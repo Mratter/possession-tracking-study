@@ -1,6 +1,6 @@
 # Study status, 27 November 2026
 
-M0 and M1 are complete. M2 is running locally. Seed 1701 reached a verified save at step 4608 of 12288, with 37,748,736 targets and validation loss 1.79058 nats/token. Seeds 1702 and 1703 follow in the same process. See the training snapshot in results/check.json and the live history in runs/1701/history.json. The general-text comparison added to the brief is complete at final checkpoints.
+The registered negative branch is complete through M7. All three TinyLM trainings finished. All 66 behavioral checkpoints and their role controls are recorded. The local GPU is released. No training or intervention jobs need resuming. Protocol v2 at d11edb4 precedes the public size screen.
 
 ## Findings
 
@@ -17,32 +17,31 @@ An initial generator introduced the parent first regardless of name order. It pr
 
 All Pythia files came from EleutherAI's pinned public revisions. A TLS failure interrupted retrieval of seed 3's tokenizer. Its Git blob ID matched seed 1's downloaded tokenizer; we reused that verified file. results/pythia-sources.json records the publisher metadata so cached reruns can proceed offline. The cached-token optimization for Pythia changed some candidate margins at the third decimal place; its interventions use full fp32 forwards throughout. TinyLM's cached readout is checked against a full forward. Replacing every final-position component with its donor value recovers the donor margin.
 
-## Running and resuming
 
-On this machine use PowerShell in the repository and set the interpreter once.
+## Version 2 results
 
-~~~powershell
-$studyPython = 'E:/Alireza/sol-gpu-runtime/questions/Scripts/python.exe'
-$env:RAYON_NUM_THREADS = '1'
-$env:OPENBLAS_NUM_THREADS = '1'
-Get-Content runs/train.stdout.log -Tail 4
-Get-Content runs/analysis.stderr.log -Tail 4
-~~~
+The three TinyLM finals scored 189, 186 and 192 of 384. Mean accuracy was 49.22%, sample SD 0.78 percentage points. Both stories were correct on 11, 12 and 4 of 192 pairs. None of the 66 local saves passed. The highest complete-pair count at any local save was 16. All training, loss and behavioral histories remain available. behavior_local.py, summarize_behavior.py and check.py produce the records.
 
-The training launcher began at 14:16 Toronto time (PID 33564). It owns runs/training.lock and saves weights plus a replaceable resume.pt per seed. A one-time local process (PID 9032, started 14:34) waits for the trainer to exit. On successful training of all seeds it calls development.py on two CPU threads, then check.py. Check both logs before starting another process. There is no scheduled or recurring task. Raw trajectory files and the cross-seed TinyLM comparison will appear under results/. Commit these outputs after checking them.
+The lexical rule fits one winner per noun pair using the other two templates. It predicted 60.2%, 63.5% and 97.4% of final TinyLM choices, compared with 60.7%, 50.5% and 52.6% for last mention and 49.7%, 50.0% and 49.5% for the queried child's original noun. For Pythia-14M seeds 1 to 3 the lexical rule predicted 100%, 90.4% and 100%. These rules overlap. See results/behavior-v2.json.
 
-If the training process has exited early, run the first command below. After all three results/train-*.json files exist, the second command resumes missing interventions and behavior scores from the saved weights. The third command independently replays the pilot, checks the fixed prompt controls, checks CPU training resumption, and recomputes the available aggregates and intervention effects from raw records.
+The nine new public finals span 31M through 12B. All missed the registered pass criterion. At 410M the initial-owner rule predicted 82.3% of choices. Keep accuracy was 164/192 and trade accuracy 40/192. At 12B the model solved 39/192 complete pairs, chose the same noun on 151, and reversed the wrong way on two. Keep accuracy was 137/192 and trade accuracy was 92/192. The nine records in results/scale contain the exact revision, license, both logits and candidate probability mass. See cloud_scale.py and scale_screen.py.
 
-~~~powershell
-& $studyPython -B -u run_seeds.py
-& $studyPython -B -u development.py --device cpu
-& $studyPython -B check.py
-~~~
+### Scope and deviations
 
-The project reuses the owner's installed training environment. No new dependencies were installed. Source arrays and the pilot checkpoint stay read-only in E:/TinyLM. This project's snapshots are local under runs/. Modal spend is $0.00 with zero project ledger rows.
+The old CPU queue had completed nine seed-1701 sensitivity evaluations, including the final, before it was stopped. Preserve them as partial measurements. No behavioral pass qualified for a public intermediate-checkpoint or causal run. Earlier transient public behavior, a passing scale elsewhere, and cross-seed equivalence of a successful circuit remain unverified. Neither the paper nor the explorer assigns an onset. The model sizes above 410M have only the main seed in this screen. The owner pilot uses its own split.
 
-## Next three steps
+The first Modal app failed at worker import because a local environment variable was absent remotely. The app was stopped and the worker default corrected. The repeated 31M evaluation succeeded. The ten app-level charges, including the failed launch, are in results/modal-billing.json. Modal reported $0.29164716 on reconciliation; the ledger's posted rows supersede wall-time estimates for the same launch. The T4 fits through 2.8B in fp32. The larger jobs used L40S and A100-80GB for weight and inference workspace. None of these launches trained a model.
 
-1. Finish the three training runs, verify all 22 snapshot hashes per seed and commit the training records.
-2. Verify held-out interventions and checkpoint trajectories, including null results and undefined ratios. The new TinyLM mechanism, its onset and across-seed similarity are still unmeasured.
-3. Build and browser-check the static explorer from the completed results. Then write the venue-checked LaTeX draft and the owner tour.
+### Bandwidth and waiting for the owner
+
+All public weights and remote Python packages for this sweep were fetched inside Modal. The nine result files returned total 1,838,931 bytes. No checkpoint or individual download over 20 MB came to this PC. The local Modal client used the shared uv cache offline. Nothing awaits a download. The owner's explicit session limits were respected.
+
+### Reproduction and handoff
+
+Use the existing E:/Alireza/sol-gpu-runtime/questions/Scripts/python.exe in the repository. Set OMP_NUM_THREADS=2, MKL_NUM_THREADS=2, RAYON_NUM_THREADS=1 and OPENBLAS_NUM_THREADS=1. Run check.py, build_explorer.py and paper_tables.py in that order to verify the data and regenerate the reader artifacts. The checker hashes all 66 weight files and replays the owner pilot. Public reruns require the separately budgeted Modal launcher. The private paper is paper/main.tex, with tables.tex in the same directory. The owner tour is docs/TOUR.md and the offline explorer is explorer.html. A headless Edge check changed the seed and checkpoint and verified the displayed data. The LaTeX draft has source checks only; a TeX engine was unavailable locally.
+
+### Next three steps for the owner
+
+1. Read the 12B row alongside the 410M row in the explorer to review partial updating and initial-owner preference.
+2. Review the draft, particularly the interpretation of the single-seed scale screen and the AI-assistance disclosure.
+3. Decide whether to close the study here or authorize a new protocol with a different task or suite. No follow-on compute is scheduled.

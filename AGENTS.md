@@ -133,12 +133,16 @@ the scarcest resource in the project.
   shared package cache `E:\Flagships\_cache\uv` (set `UV_CACHE_DIR` to it; do not use a
   per-project package cache, and do not create a new environment when an existing one
   will do).
-- **The owner has 15 GB of data left in total, for everything they do. No single new download over 100 MB, and no more than 300 MB in total for this project from now on,**
-  without the owner's approval. If the work needs more, do not download it: record what
-  is needed, its size and why under "Waiting for the owner" in PROGRESS.md, and carry on
-  with work that does not need it.
+- **Download what the work truly needs, and nothing else** (updated 27 November 2026 by
+  the owner: do not let saving bandwidth seriously hold up progress, but do not waste
+  it). The owner has about 15 GB left for everything they do. A download is justified
+  when the project cannot move forward without it and there is no copy on disk and no
+  way to do the step on the cloud side. It is waste when it duplicates something already
+  here, when a smaller artefact would do, or when it is a convenience. Think twice above
+  500 MB, and for anything above 2 GB record it under "Waiting for the owner" in
+  PROGRESS.md instead of fetching it.
 - **Move heavy data to the cloud side.** Where this project is allowed to use Modal,
   fetch large models and datasets inside Modal and bring back only results, so the bytes
-  never cross the owner's connection. Where it is not allowed to use Modal, the 300 MB
+  never cross the owner's connection. Where it is not allowed to use Modal, this rule
   limit simply applies. Results and model files brought back from Modal count toward it: bring back the smallest artefact that does the job (scores, logs, a quantized or half-precision model), never raw checkpoints or datasets.
 - Record every download over 20 MB (what, size, why) in PROGRESS.md.
