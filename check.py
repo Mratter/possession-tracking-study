@@ -112,6 +112,16 @@ def main():
             assert all(r["tokens"]==r["step"]*8192 and math.isfinite(r["val_loss"]) for r in history)
             assert all((out / f"step-{s:07}.pt").is_file() for s in steps)
             training[seed] = dict(history=history,last_weights_sha256=sha(out / f"step-{steps[-1]:07}.pt"))
+        final = RESULTS/f"train-{seed}.json"
+        if final.is_file():
+            log = json.loads(final.read_text())
+            assert log["completed"] and len(log["weights_sha256"])==22
+            assert all(sha(out/name)==digest for name,digest in log["weights_sha256"].items())
+            for path in sorted((RESULTS/f"tiny-{seed}").glob("step-*.json")):
+                measured = json.loads(path.read_text())
+                assert measured["sha256"]==log["weights_sha256"][f"step-{measured['step']:07}.pt"]
+                compute = family_summary if path.stem.endswith("-family") else summary
+                assert compute(measured["rows"])==measured["summary"]
     corpus = json.loads((RESULTS / "corpus-habits.json").read_text())
     assert sha(Path("E:/TinyLM/data/story/train.bin")) == corpus["train_sha256"]
     for role,c in corpus["mentions_and_actions"].items():
@@ -127,6 +137,8 @@ def main():
     actual = [r for r in costs if r["status"].lower() in {"actual", "posted"}]
     report = dict(pilot=fresh["summary"], pilot_correct=sum(margin(r) > 0 for r in trials),
                   pair_correct=sum(margin(a)>0 and margin(b)>0 for a,b in paired),
+                  same_preferred_object=sum((a["logits"][0]-a["logits"][1])*
+                                            (b["logits"][0]-b["logits"][1])>0 for a,b in paired),
                   baselines=baselines, pilot_family=family["summary"], pythia=public, training=training,
                   interventions=interventions, modal_rows=costs,
                   modal_actual_usd=sum(float(r["usd_estimate"]) for r in actual))

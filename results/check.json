@@ -66,6 +66,7 @@
   },
   "pilot_correct": 194,
   "pair_correct": 9,
+  "same_preferred_object": 176,
   "baselines": {
     "pilot": {
       "first": 0.5,
