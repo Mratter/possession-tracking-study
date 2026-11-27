@@ -2,7 +2,7 @@
 import hashlib
 import json
 import os
-import time
+import shutil
 import urllib.request
 from pathlib import Path
 
@@ -34,40 +34,19 @@ def fetch(seed):
     for name in ("pytorch_model.bin","config.json","tokenizer.json"):
         metadata = tree[name]
         dest = directory / name
-        if not dest.exists():
-            tmp = dest.with_suffix(".chunks")
-            size = metadata["size"]
-            offset = tmp.stat().st_size if tmp.exists() else 0
-            while offset < size:
-                end = min(offset+4*1024**2,size)-1
-                request = urllib.request.Request(f"{url}/{model}/resolve/{rev}/{name}?chunk={offset}",
-                                                 headers={"Range":f"bytes={offset}-{end}"})
-                for attempt in range(3):
-                    try:
-                        with urllib.request.urlopen(request,timeout=35) as source:
-                            if source.status==200 and offset==0:
-                                data = source.read(size+1)
-                                assert len(data)==size
-                            else:
-                                assert source.headers["Content-Range"]==f"bytes {offset}-{end}/{size}"
-                                data = source.read(end-offset+2)
-                                assert len(data)==end-offset+1
-                        break
-                    except (OSError, TimeoutError):
-                        if attempt==2:
-                            raise
-                        time.sleep(1+attempt)
-                with tmp.open("ab") as out:
-                    out.write(data)
-                offset += len(data)
-            tmp.replace(dest)
-        assert dest.stat().st_size == metadata["size"]
-        hashes[name] = sha(dest)
+        path = dest if dest.exists() else dest.with_suffix(".partial")
+        if path != dest:
+            with urllib.request.urlopen(f"{url}/{model}/resolve/{rev}/{name}", timeout=120) as source, path.open("wb") as out:
+                shutil.copyfileobj(source, out)
+        assert path.stat().st_size == metadata["size"]
+        hashes[name] = sha(path)
         if "lfs" in metadata:
             assert hashes[name] == metadata["lfs"]["oid"]
         else:
-            raw = dest.read_bytes()
+            raw = path.read_bytes()
             assert hashlib.sha1(f"blob {len(raw)}\0".encode()+raw).hexdigest() == metadata["oid"]
+        if path != dest:
+            path.replace(dest)
     return directory, dict(model=model, revision=rev, step=143000, sha256=hashes)
 
 
