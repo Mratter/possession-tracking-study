@@ -67,8 +67,16 @@ def causal(rec,behavior):
     patch,zero=effects[:,0]
     patch95,zero95=np.sort(effects[:,1:],axis=1)[:,94]
     recovery=patch/contrast if contrast>=0.1 else None
+    event=unpack("event",100)
+    np.testing.assert_allclose(event[0],raw[0],atol=0.002,rtol=1e-4)
+    pairs={(r["pair"],r["trade"]):i for i,r in enumerate(rows)}
+    np.testing.assert_allclose(event[1],[-raw[0,pairs[r["pair"],1-r["trade"]]] for r in rows],atol=0.002,rtol=1e-4)
+    event_contrast=(event[0]-event[1]).mean(dtype=np.float64)
+    event_drops=(event[0]-event[2:-2]).mean(axis=1,dtype=np.float64)
     passed=summary(behavior["rows"])["passed"]
-    return dict(selected=[f"L{l} MLP" if k==h else f"L{l} H{k}" for l,k in sets[0]],
+    return dict(event=dict(contrast=event_contrast,patch=event_drops[0],random95=np.sort(event_drops[1:])[94],
+                           recovery=event_drops[0]/event_contrast if event_contrast>=0.1 else None),
+                selected=[f"L{l} MLP" if k==h else f"L{l} H{k}" for l,k in sets[0]],
         contrast=contrast,patch=patch,patch95=patch95,zero=zero,zero95=zero95,recovery=recovery,
         supported=bool(passed and recovery is not None and recovery>=0.5 and patch>patch95 and zero>zero95),
         endpoints_max_abs=float(abs(raw[-2:]-raw[:2]).max()))

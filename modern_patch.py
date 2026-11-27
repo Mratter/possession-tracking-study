@@ -45,12 +45,19 @@ def raw64(data):
 
 
 @torch.inference_mode()
-def effects(net, rows, conditions):
+def effects(net, rows, conditions, event_donor=False):
     layers=net.model.layers
     heads=net.config.num_attention_heads
     by_id={tuple(r["ids"]):i for i,r in enumerate(rows)}
+    by_pair={(r["pair"],r["trade"]):i for i,r in enumerate(rows)}
     donor_ix=[]
     for i,r in enumerate(rows):
+        if event_donor:
+            j=by_pair[r["pair"],1-r["trade"]]
+            other=rows[j]
+            assert r["choices"]==other["choices"] and r["ids"][-1]==other["ids"][-1] and r["target"]!=other["target"]
+            donor_ix.append(j)
+            continue
         a,b=r["choices"]
         ids=r["ids"]
         assert ids.count(a)==ids.count(b)==1
@@ -59,11 +66,13 @@ def effects(net, rows, conditions):
         other=rows[j]
         assert other["objects"]==r["objects"][::-1] and all(other[k]==r[k] for k in ("target","trade","delay","query","template"))
         donor_ix.append(j)
-    ordered=sorted(range(len(rows)),key=lambda i:len(rows[i]["ids"]))
+    def lengths(i):
+        return len(rows[i]["ids"]),len(rows[donor_ix[i]]["ids"])
+    ordered=sorted(range(len(rows)),key=lengths)
     output=np.full((2+len(conditions),len(rows)),np.nan,np.float32)
     # Group conditions with nearby first intervention layers to skip clean computation.
     ordering=sorted(range(len(conditions)),key=lambda k:min((l for l,h in conditions[k][1]),default=0))
-    for length,group in groupby(ordered,key=lambda i:len(rows[i]["ids"])):
+    for (length,_),group in groupby(ordered,key=lengths):
         group=list(group)
         for start in range(0,len(group),32):
             ix=group[start:start+32]
@@ -123,6 +132,38 @@ def effects(net, rows, conditions):
     return output
 
 
+@torch.inference_mode()
+def verify_full(net,rows,conditions,raw,indices):
+    """Compare interior interventions with direct full-sequence forwards."""
+    errors=[]
+    heads=net.config.num_attention_heads
+    for item in (0,1):
+        r=rows[item]
+        ids=torch.tensor([r["ids"]],device="cuda")
+        a,b=r["choices"]
+        donor=torch.tensor([[b if t==a else a if t==b else t for t in r["ids"]]],device="cuda")
+        _,attn,mlp=take_output(net,donor,heads)
+        for index in indices:
+            mode,parts=conditions[index]
+            with ExitStack() as hooks:
+                for l,h in parts:
+                    layer=net.model.layers[l]
+                    if h==heads:
+                        def post(mod,args,out,l=l):
+                            out[:,-1]=0 if mode=="zero" else mlp[l]
+                        hooks.enter_context(layer.mlp.down_proj.register_forward_hook(post))
+                    else:
+                        def pre(mod,args,l=l,h=h):
+                            width=args[0].shape[-1]//heads
+                            part=slice(h*width,(h+1)*width)
+                            args[0][:,-1,part]=0 if mode=="zero" else attn[l][:,part]
+                        hooks.enter_context(layer.self_attn.o_proj.register_forward_pre_hook(pre))
+                logits=net(ids,use_cache=False,logits_to_keep=1).logits[0,-1]
+                value=float((logits[a]-logits[b])*(1-2*r["target"]))
+            errors.append(abs(value-float(raw[2+index,item])))
+    assert max(errors)<0.002, errors
+    return max(errors)
+
 def analyze(net,rows):
     heads=net.config.num_attention_heads
     components=[(l,h) for l in range(len(net.model.layers)) for h in range(heads+1)]
@@ -132,12 +173,17 @@ def analyze(net,rows):
     screen=effects(net,train,[*configs,("patch",[]),("patch",components)])
     np.testing.assert_allclose(screen[-2:],screen[:2],atol=0.002,rtol=1e-4)
     drops=(screen[0]-screen[2:-2]).mean(axis=1,dtype=np.float64)
+    discovery_error=verify_full(net,train,configs,screen,[0,len(configs)//2,len(configs)-1])
     selected=[components[i] for i in np.argsort(-drops,kind="stable")[:3]]
     n=sum(h<heads for l,h in selected)
     rng=random.Random(20261127)
     sets=[selected]+[sorted(rng.sample([p for p in components if p[1]<heads],n)+
                             rng.sample([p for p in components if p[1]==heads],3-n)) for _ in range(99)]
-    held=effects(net,test,[(mode,s) for mode in ("patch","zero") for s in sets]+[("patch",[]),("patch",components)])
+    conditions=[(mode,s) for mode in ("patch","zero") for s in sets]
+    held=effects(net,test,conditions+[("patch",[]),("patch",components)])
     np.testing.assert_allclose(held[-2:],held[:2],atol=0.002,rtol=1e-4)
-    return dict(components=components,sets=sets,discovery=raw64(screen),test=raw64(held),
+    held_error=verify_full(net,test,conditions,held,[0,1,100,101])
+    event=effects(net,test,[("patch",s) for s in sets]+[("patch",[]),("patch",components)],event_donor=True)
+    np.testing.assert_allclose(event[-2:],event[:2],atol=0.002,rtol=1e-4)
+    return dict(event=raw64(event),full_forward_error=dict(discovery=discovery_error,test=held_error),components=components,sets=sets,discovery=raw64(screen),test=raw64(held),
                 items={s:[[r["pair"],r["trade"]] for r in rs] for s,rs in (("test",test),("discovery",train))})

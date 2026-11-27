@@ -1,0 +1,121 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B",
+  "refs": {
+    "tags": [],
+    "branches": [
+      {
+        "name": "main",
+        "ref": "refs/heads/main",
+        "targetCommit": "8faed761d45a263340a0528343f099c05c9a4323"
+      }
+    ],
+    "converts": []
+  },
+  "history": [
+    {
+      "commit": "8faed761d45a263340a0528343f099c05c9a4323",
+      "title": "Update config.json",
+      "weights": {
+        "model.safetensors": "a961db72e75d52b18e6b0c9d379e51a26973b233385e0e127fdda7d648aec796"
+      }
+    },
+    {
+      "commit": "cf341214a7c12d36db6c7fbbf8b113c7ed61502f",
+      "title": "Update metadata: Add library_name to Transformers (#1)",
+      "weights": {
+        "model.safetensors": "a961db72e75d52b18e6b0c9d379e51a26973b233385e0e127fdda7d648aec796"
+      }
+    },
+    {
+      "commit": "5f3adf4f8825bd43137c77c3d1db791c197b5bd3",
+      "title": "Upload ./tokenizer_config.json with huggingface_hub",
+      "weights": {
+        "model.safetensors": "a961db72e75d52b18e6b0c9d379e51a26973b233385e0e127fdda7d648aec796"
+      }
+    },
+    {
+      "commit": "e5dfabbcffd9b0c7b31d89b82c5a6b72e663f32c",
+      "title": "Upload ./tokenizer_config.json with huggingface_hub",
+      "weights": {
+        "model.safetensors": "a961db72e75d52b18e6b0c9d379e51a26973b233385e0e127fdda7d648aec796"
+      }
+    },
+    {
+      "commit": "2215461b9880efdf84d68aff4f3e498dd704df6b",
+      "title": "update README & LICENSE",
+      "weights": {
+        "model.safetensors": "a961db72e75d52b18e6b0c9d379e51a26973b233385e0e127fdda7d648aec796"
+      }
+    },
+    {
+      "commit": "f110c0f85f4205cb4265c3dd9f381719e94e661e",
+      "title": "Update README.md",
+      "weights": {
+        "model.safetensors": "a961db72e75d52b18e6b0c9d379e51a26973b233385e0e127fdda7d648aec796"
+      }
+    },
+    {
+      "commit": "0b2487ba211474488f1699c31fc10e7a9f166b73",
+      "title": "Create LICENSE",
+      "weights": {
+        "model.safetensors": "a961db72e75d52b18e6b0c9d379e51a26973b233385e0e127fdda7d648aec796"
+      }
+    },
+    {
+      "commit": "34412e36158e99ae69d82fd1ba4ba3938cfc345c",
+      "title": "Update README.md",
+      "weights": {
+        "model.safetensors": "a961db72e75d52b18e6b0c9d379e51a26973b233385e0e127fdda7d648aec796"
+      }
+    },
+    {
+      "commit": "b4b7d0ff85668c78171cba0bd02714ee6ebf6e69",
+      "title": "Update README.md",
+      "weights": {
+        "model.safetensors": "a961db72e75d52b18e6b0c9d379e51a26973b233385e0e127fdda7d648aec796"
+      }
+    },
+    {
+      "commit": "5c455aafaabbe2b00e41815dc8e2515c02496308",
+      "title": "Create README.md",
+      "weights": {
+        "model.safetensors": "a961db72e75d52b18e6b0c9d379e51a26973b233385e0e127fdda7d648aec796"
+      }
+    },
+    {
+      "commit": "033b7782da89bcc457997494478bba1bf19025bc",
+      "title": "Upload tokenizer_config.json with huggingface_hub",
+      "weights": {
+        "model.safetensors": "a961db72e75d52b18e6b0c9d379e51a26973b233385e0e127fdda7d648aec796"
+      }
+    },
+    {
+      "commit": "09e6328424220dbdff94a72e36498803ff47aa9e",
+      "title": "Upload folder using huggingface_hub",
+      "weights": {
+        "model.safetensors": "a961db72e75d52b18e6b0c9d379e51a26973b233385e0e127fdda7d648aec796"
+      }
+    },
+    {
+      "commit": "b55437f1769443c8e58951534e3a8026dd0fe853",
+      "title": "initial commit",
+      "weights": {}
+    }
+  ],
+  "publisher_search": [
+    "Qwen/Qwen2.5-1.5B-Instruct",
+    "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+    "Qwen/Qwen2.5-Coder-1.5B",
+    "Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF",
+    "Qwen/Qwen2.5-1.5B",
+    "Qwen/Qwen2.5-Math-1.5B",
+    "Qwen/Qwen2.5-Math-1.5B-Instruct",
+    "Qwen/Qwen2.5-1.5B-Instruct-GPTQ-Int4",
+    "Qwen/Qwen2.5-1.5B-Instruct-GPTQ-Int8",
+    "Qwen/Qwen2.5-1.5B-Instruct-AWQ",
+    "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+    "Qwen/Qwen2.5-Coder-1.5B-Instruct-GPTQ-Int4",
+    "Qwen/Qwen2.5-Coder-1.5B-Instruct-GPTQ-Int8",
+    "Qwen/Qwen2.5-Coder-1.5B-Instruct-AWQ"
+  ]
+}
