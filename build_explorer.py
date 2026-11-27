@@ -21,10 +21,34 @@ rows=[]
 for key,s in d["finals"].items():
     rows.append("<tr><th>"+escape(name(key))+"</th><td>"+str(s["correct"])+"</td><td>"+str(s["both"])+"</td>"+
                 "".join(f"<td>{s[k]:.1%}</td>" for k in ("last","original","lexical"))+"</tr>")
+audit=json.loads((r/"modern/audit.json").read_text())
+modern=json.loads((r/"modern/summary.json").read_text())
+options="".join(f'<option value="{i}">Pair {i//2+1} · {"Trade" if item["trade"] else "Keep"}</option>'
+                for i,item in enumerate(audit))
+control_rows=[]
+for model,stats in modern["models"].items():
+    counts=[round(stats["by"]["trade"][str(i)]["accuracy"]*192) for i in (0,1)]
+    counts.append(round(stats["both_correct"]*192))
+    cells="".join(f"<td>{count}</td>" for count in counts)
+    control_rows.append(f"<tr><th>{escape(model)}</th>{cells}<td>{'Pass' if stats['passed'] else 'Fail'}</td></tr>")
+causal_rows=[]
+for model,c in modern["causal"].items():
+    recovery="Undefined" if c["recovery"] is None else f'{c["recovery"]:.1%}'
+    causal_rows.append(f'<tr><th>{escape(model)}</th><td>{", ".join(c["selected"])}</td><td>{recovery}</td>'
+        f'<td>{c["patch"]:.2f} / {c["patch95"]:.2f}</td><td>{c["zero"]:.2f} / {c["zero95"]:.2f}</td>'
+        f'<td>{"Pass" if c["supported"] else "Fail"}</td></tr>')
 html="""<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
 <title>Possession after a trade</title><style>
 :root{font:17px/1.55 system-ui;color:#173741;background:#fbfaf6}body{max-width:900px;margin:4vw auto;padding:0 20px}h1,h2{font-family:Georgia,serif;line-height:1.12}h1{font-size:clamp(2.6rem,6vw,4rem)}h2{margin-top:2rem}label{display:inline-block;margin:.4em 1em .4em 0}input{width:min(280px,60vw);vertical-align:middle}output{display:block;padding:1em;background:#e1eeeb}table{border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:.45em .7em;border-bottom:1px solid #becdca;text-align:right}th:first-child{text-align:left}.scroll{overflow:auto}canvas{width:100%;max-width:800px;height:200px}
 </style><main><h1>Possession after a trade</h1><p>Two children start with different objects. Changing one sentence makes them trade. Can the model choose the right noun for the same child in both stories?</p>
+<h2>Does the same test work for stronger models?</h2>
+<p>Each column counts successes out of 192. A complete pair requires the right answer after both updates. Passing requires at least 60% on each event, 40% on pairs and a positive mean logit margin on each template.</p>
+<div class=scroll><table><thead><tr><th>Model</th><th>Keep</th><th>Trade</th><th>Complete pairs</th><th>Criterion</th></tr></thead><tbody>CONTROLROWS</tbody></table></div>
+<h2>Read twenty test items</h2><label>Story <select id=itemselect>AUDITOPTIONS</select></label>
+<blockquote id=story></blockquote><p id=answer></p><details open><summary>Each final model’s choice</summary>
+<div class=scroll><table><thead><tr><th>Model</th><th>Preferred noun</th><th>Correct?</th></tr></thead><tbody id=choices></tbody></table></div></details>
+<h2>What changes when three components are replaced?</h2><p>Layers and heads are numbered from zero. Recovery is the fraction of the donor effect reproduced by the joint patch. The patch and zero columns give the selected effect and the matched random 95th percentile, in logits.</p>
+<div class=scroll><table><thead><tr><th>Model</th><th>Selected components</th><th>Recovery</th><th>Patch / random</th><th>Zero / random</th><th>Causal criterion</th></tr></thead><tbody>CAUSALROWS</tbody></table></div>
 <h2>Follow a TinyLM seed</h2><label>Seed <select id=seed><option>1701<option>1702<option>1703</select></label>
 <label>Checkpoint <input id=step type=range min=0 max=21 value=21></label><output id=readout aria-live=polite></output>
 <p>Individual accuracy (teal) and complete pairs (purple), by training step.</p><canvas id=chart width=1000 height=240 aria-label="Behavior over training"></canvas>
@@ -39,5 +63,10 @@ for(const [key,color] of [['accuracy','#007d75'],['pair','#795292']]){c.beginPat
 const l=lossplot.getContext('2d');l.clearRect(0,0,1000,240);l.font='17px system-ui';
 const ly=v=>205-182*v/8;for(const v of [0,4,8]){l.fillStyle='#173741';l.fillText(v,20,ly(v)+4);l.strokeStyle='#c3cdca';l.beginPath();l.moveTo(65,ly(v));l.lineTo(980,ly(v));l.stroke()}
 l.beginPath();l.strokeStyle='#a04b0d';l.lineWidth=3;points.forEach((q,i)=>i?l.lineTo(x(q),ly(q.loss)):l.moveTo(x(q),ly(q.loss)));l.stroke();l.fillStyle='#a04b0d';l.beginPath();l.arc(x(p),ly(p.loss),6,0,7);l.fill();l.fillStyle='#173741';l.fillText('0',65,234);l.fillText('12,288',920,234)}
-seed.onchange=step.oninput=render;render()</script></html>"""
-(root/"explorer.html").write_text(html.replace("TABLE","".join(rows)).replace("DATA",json.dumps(d["tiny"])),encoding="utf-8")
+const items=AUDITJSON;
+function showItem(){const r=items[Number(itemselect.value)],gold=r.objects[r.target];
+story.textContent=r.prompt+' ____';answer.textContent='Candidates: '+r.objects.join(' or ')+'. Expected answer: '+gold+'.';
+choices.replaceChildren(...Object.entries(r.choices).map(([model,word])=>{const tr=document.createElement('tr');
+for(const [i,value] of [model,word,word===gold?'Yes':'No'].entries()){const cell=document.createElement(i?'td':'th');cell.textContent=value;tr.append(cell)}return tr}));}
+itemselect.onchange=showItem;showItem();seed.onchange=step.oninput=render;render()</script></html>"""
+(root/"explorer.html").write_text(html.replace("AUDITOPTIONS",options).replace("AUDITJSON",json.dumps(audit)).replace("CONTROLROWS","".join(control_rows)).replace("CAUSALROWS","".join(causal_rows)).replace("TABLE","".join(rows)).replace("DATA",json.dumps(d["tiny"])),encoding="utf-8")
