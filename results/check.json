@@ -1,0 +1,91 @@
+{
+  "pilot": {
+    "n": 384,
+    "accuracy": 0.5052083333333334,
+    "margin": -0.0005899444222450256,
+    "mass": 0.8031768831424415,
+    "pairs": 192,
+    "both_correct": 0.046875,
+    "passed": false,
+    "copy": {
+      "n": 4,
+      "accuracy": 1,
+      "margin": 5.10496199131012,
+      "mass": 0.4287564978003502
+    },
+    "by": {
+      "trade": {
+        "0": {
+          "n": 192,
+          "accuracy": 0.5052083333333334,
+          "margin": 0.008454655607541403,
+          "mass": 0.817503422498703
+        },
+        "1": {
+          "n": 192,
+          "accuracy": 0.5052083333333334,
+          "margin": -0.009634544452031454,
+          "mass": 0.78885034378618
+        }
+      },
+      "delay": {
+        "0": {
+          "n": 192,
+          "accuracy": 0.5104166666666666,
+          "margin": -0.0007945448160171509,
+          "mass": 0.8098834917570154
+        },
+        "1": {
+          "n": 192,
+          "accuracy": 0.5,
+          "margin": -0.0003853440284729004,
+          "mass": 0.7964702745278677
+        }
+      },
+      "template": {
+        "0": {
+          "n": 128,
+          "accuracy": 0.515625,
+          "margin": -0.0013258084654808044,
+          "mass": 0.8462605713866651
+        },
+        "1": {
+          "n": 128,
+          "accuracy": 0.5078125,
+          "margin": -9.700655937194824e-06,
+          "mass": 0.7931385156698525
+        },
+        "2": {
+          "n": 128,
+          "accuracy": 0.4921875,
+          "margin": -0.00043432414531707764,
+          "mass": 0.7701315623708069
+        }
+      }
+    }
+  },
+  "pilot_correct": 194,
+  "pair_correct": 9,
+  "baselines": {
+    "pilot": {
+      "first": 0.5,
+      "recent": 0.5,
+      "original_owner": 0.5,
+      "frequency_random_tie": 0.5
+    },
+    "discovery": {
+      "first": 0.5,
+      "recent": 0.5,
+      "original_owner": 0.5,
+      "frequency_random_tie": 0.5
+    },
+    "test": {
+      "first": 0.5,
+      "recent": 0.5,
+      "original_owner": 0.5,
+      "frequency_random_tie": 0.5
+    }
+  },
+  "modal_rows": [],
+  "modal_actual_usd": 0
+}

@@ -1,0 +1,60 @@
+{
+  "source": "roneneldan/TinyStories",
+  "version": "f54c09fd23315a6f9c86f9dc80f725de7d8f9c64",
+  "vocab": 2049,
+  "eos": 2048,
+  "tokenizer_sha": "ebaa13b1ad850ee98682fdfff3c217c058a6faf117fff8b8bee08041feba689a",
+  "prefixes": {
+    "valid": {
+      "prefix_bytes": 1048576,
+      "sha256": "ae55d9eb37d0e99c6e1051dbeb212f51b6c1d2d98858fccd81f5676bee92a4e7",
+      "stories": 1318,
+      "excluded": 2
+    },
+    "train": {
+      "prefix_bytes": 100663296,
+      "sha256": "f6d4393adad9c3961b0bac30ee17f3cae1fee935a330ae8e1c7459b1d161e272",
+      "stories": 110558,
+      "excluded": 1210
+    }
+  },
+  "settings": {
+    "algorithm": "ByteLevel BPE",
+    "fit": "train",
+    "size": 2048,
+    "min_frequency": 2
+  },
+  "frozen_prompts_sha": "0a0046a04e406b7ac44154151bdf960c369e3a6c29ebd3a10381fb2df6153ea5",
+  "splits": {
+    "valid": {
+      "tokens": 278234,
+      "sha256": "4463f0a7d268195cebae338d40afdbe7bf25e647bf8ea166624ab471f75fc19b",
+      "documents": [
+        {
+          "title": "1,318 complete valid stories"
+        }
+      ]
+    },
+    "train": {
+      "tokens": 26963987,
+      "sha256": "f7ce5b04074892853a4eeaf0ba3e040ee8dba8dc92140b8412022674a7704992",
+      "documents": [
+        {
+          "title": "110,558 complete train stories"
+        }
+      ]
+    }
+  },
+  "decoded": {
+    "valid": [
+      "Spot. Spot saw the shiny car and said, \"Wow, Kitty, your car is so bright and clean!\" Kitty smiled and replied, \"Thank you, Spot. I polish it every day.\"\nAfter playing with the car, Kitty and Spot felt thirsty. They found a small pond with clear water. They drank the water and felt very happy. They played together all day and became best friends.",
+      "Once upon a time, in a big forest, there lived a rhinoceros named Roxy. Roxy loved to climb. She climbed trees, rocks, and hills. One day, Roxy found an icy hill. She had never seen anything like it before. It was shiny and cold, and she wanted to climb it.\nRoxy tried to climb the icy hill, but it was very slippery. She tried again and again, but she kept falling down. Roxy was sad. She wanted to climb the icy hill so much. Then, she saw a little bird named Billy. Billy saw that Roxy was sad and asked, \"Why are you sad, Roxy?\"\nRoxy told Billy about the icy hill and how she couldn't climb it. Billy said, \"I have an idea! Let's find some big leaves to put under your feet. They will help you climb the icy hill.\" Roxy and Billy looked for big leaves and found some. Roxy put the leaves under her feet and tried to climb the icy hill again.\nThis time, Roxy didn't slip. She climbed and climbed until she reached the top of the icy hill. Roxy was so happy! She and Billy played on the icy hill all day. From that day on, Roxy and Billy were the best of friends, and they climbed and played together all the time. And Roxy learned that with a little help from a friend, she could climb anything.",
+      "Once upon a time, in a small yard, there was a small daisy. The daisy had a name. Her name was Daisy. Daisy was very small, but she was also very happy.\nOne day, Daisy saw a dog. The dog was big and had a name too. His name was Max. Max liked to play in"
+    ],
+    "train": [
+      "One day, a little girl named Lily found a needle in her room. She knew it was difficult to play with it because it was sharp. Lily wanted to share the needle with her mom, so she could sew a button on her shirt.\nLily went to her mom and said, \"Mom, I found this needle. Can you share it with me and sew my shirt?\" Her mom smiled and said, \"Yes, Lily, we can share the needle and fix your shirt.\"\nTogether, they shared the needle and sewed the button on Lily's shirt. It was not difficult for them because they were sharing and helping each other. After they finished, Lily thanked her mom for sharing the needle and fixing her shirt. They both felt happy because they had shared and worked together.",
+      "Once upon a time, there was a little car named Beep. Beep loved to go fast and play in the sun. Beep was a healthy car because he always had good fuel. Good fuel made Beep happy and strong.\nOne day, Beep was driving in the park when he saw a big tree. The tree had many leaves that were falling. Beep liked how the leaves fall and wanted to play with them. Beep drove under the tree and watched the leaves fall on him. He laughed and beeped his horn.\nBeep played with the falling leaves all day. When it was time to go home, Beep knew he needed more fuel. He went to the fuel place and got more healthy fuel. Now, Beep was ready to go fast and play again the next day. And Beep lived happily ever after.",
+      "One day, a little fish named Fin was swimming near the shore. He saw a big crab and wanted to be friends. \"Hi, I am Fin. Do you want to play?\" asked the little fish. The crab looked at Fin and said, \"No, I don't want to play. I am cold and I don't feel fine.\"\nFin felt sad but wanted to help the crab feel better. He swam away and thought of a plan. He remembered that the sun could make things warm."
+    ]
+  }
+}
