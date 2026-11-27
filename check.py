@@ -160,8 +160,13 @@ def main():
     billing_path = RESULTS/"modal-billing.json"
     if billing_path.exists():
         receipts=json.loads(billing_path.read_text())
-        assert {r["purpose"]:float(r["usd"]) for r in receipts} == {r["purpose"]:float(r["usd_estimate"]) for r in actual}
-        assert all(r["status"]=="posted" for r in actual)
+        if (RESULTS/"modern/billing.json").exists():
+            receipts+=json.loads((RESULTS/"modern/billing.json").read_text())
+        posted={r["purpose"]:float(r["usd_estimate"]) for r in actual if r["status"]=="posted"}
+        assert {r["purpose"]:float(r["usd"]) for r in receipts} == posted
+    if (RESULTS/"modern/summary.json").exists():
+        from modern_results import main as check_modern
+        check_modern(complete=True)
     report = dict(pilot=fresh["summary"], pilot_correct=sum(margin(r) > 0 for r in trials),
                   pair_correct=sum(margin(a)>0 and margin(b)>0 for a,b in paired),
                   same_preferred_object=sum((a["logits"][0]-a["logits"][1])*

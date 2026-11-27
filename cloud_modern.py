@@ -61,7 +61,11 @@ def main(model: str, phase: str="behavior", ref: str="main"):
         rows += [dict(r,kind="story") for r in examples("discovery")]
     else:
         rows.extend(dict(r,kind="copy") for r in copy_controls("test"))
-    record = measure.remote(model, rows, phase, ref)
+    pinned=ref
+    if phase=="causal":
+        prior=Path("results/modern/behavior")/(model.split("/")[-1]+".json")
+        pinned=json.loads(prior.read_text())["revision"]
+    record = measure.remote(model, rows, phase, pinned)
     dest = Path("results/modern") / phase / (model.split("/")[-1] + ("" if ref=="main" else "-"+ref) + ".json")
     dest.parent.mkdir(parents=True, exist_ok=True)
     temp = dest.with_suffix(".tmp")
