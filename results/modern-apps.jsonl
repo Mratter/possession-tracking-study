@@ -26,3 +26,8 @@
 {"purpose": "event-paths-fresh-Qwen2.5-0.5B-cfdfc6f0", "app": "ap-HtqydWjAAubf7p5mK10eg6", "seconds": 43, "returncode": 0}
 {"purpose": "event-map-fresh-SmolLM2-1.7B-f19f9f93", "app": "ap-DXAZtRmXNsqBqlsRdGNV09", "seconds": 219, "returncode": 0}
 {"purpose": "event-edge-discovery-Qwen2.5-1.5B-30cae515", "app": "ap-bwEU6nbYXSwJFqqEZPq7gU", "seconds": 101, "returncode": 0}
+{"purpose": "event-edge-fresh-Qwen2.5-1.5B-b82aab4b", "app": "ap-k3K27D2722ANaqh6WM8huK", "seconds": 121, "returncode": 0}
+{"purpose": "event-edge-fresh-Qwen2.5-0.5B-422336c8", "app": "ap-3zw9rqVXjynUbIs6mufAwo", "seconds": 34, "returncode": 1}
+{"purpose": "event-edge-fresh-Qwen2.5-0.5B-10b29e46", "app": "ap-wALDsIJMCEUy6rHlEPHAFT", "seconds": 48, "returncode": 0}
+{"purpose": "compile-event-draft-2fe7375c", "app": "ap-NLrF9zhrylNw2mIbEEyJWV", "seconds": 79, "returncode": 0}
+{"purpose": "compile-event-draft-38e37324", "app": "ap-sPRqSJI7zFq08TzRg6idIN", "seconds": 86, "returncode": 0}

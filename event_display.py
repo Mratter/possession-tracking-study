@@ -47,6 +47,17 @@ def html_section():
                 table.append(f"<tr><th>{escape(m)}</th><td>{label}</td><td>{'traded' if t=='0' else 'swap'}</td>"
                     f"<td>{pct(r['recovery'])}</td><td>{pct(r['remaining'])}</td>"
                     f"<td>{r['path_effect']:.2f} / {r['path95']:.2f}</td><td>{r['removed']:.2f} / {r['removed95']:.2f}</td></tr>")
+    fresh=summary["maps"][PRIMARY+" fresh"]
+    def span(blocks):
+        return f"{blocks[0]}–{blocks[-1]}"
+    lead=("<p><b>What the maps show.</b> In Qwen2.5-1.5B on fresh words, the event is sufficient at the verb in blocks "+
+          " and ".join(f"{span(r['verb_blocks'])} ({'traded' if t=='0' else 'swap'})" for t,r in fresh.items())+
+          ", and at the final token from block "+" and ".join(str(r['final_blocks'][0]) for r in fresh.values())+
+          f". No token in between carries half the effect in any map. A donor with the initial nouns reversed first suffices at the final token from block "+
+          " and ".join(str(r['readout']['by_donor']['noun'][0]) for r in fresh.values())+
+          ". Neither frozen route met its criterion on fresh words: the best, four verb-reading heads in blocks 15 and 16, recovered "+
+          " and ".join(pct(r['recovery']) for r in summary['edges'][PRIMARY].values())+
+          " of the event contrast against a required 50%. The mechanism is localised in depth and position but not resolved into components.</p>")
     maps=map_views()
     options="".join(f'<option value="{i}">{v["model"]} · {v["split"]} words · {v["word"]}</option>' for i,v in enumerate(maps))
     html="""<section><h2>Where does the trade change the answer?</h2>
@@ -77,6 +88,7 @@ const l=+blockChoice.value,p=+tokenChoice.value,d=effects[l][p];cellInfo.textCon
 function selectMap(){const m=maps[+mapChoice.value];mapStory.textContent=m.prompt+' ____';options(blockChoice,m.effects.map((_,l)=>l));options(tokenChoice,m.tokens.map((w,p)=>p+' · '+w));blockChoice.value=m.anchor[0];tokenChoice.value=m.anchor[1];draw()}
 mapChoice.onchange=selectMap;donorChoice.onchange=blockChoice.onchange=tokenChoice.onchange=draw;selectMap();
 })()</script>"""
+    html=html.replace("<h2>Where does the trade change the answer?</h2>","<h2>Where does the trade change the answer?</h2>"+lead,1)
     return html.replace("OPTIONS",options).replace("ROWS","".join(table)).replace("IDENTITIES","".join(identity)).replace("MAPJSON",json.dumps(maps,separators=(",",":")))
 
 

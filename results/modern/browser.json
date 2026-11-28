@@ -1,5 +1,6 @@
 {
   "items": 20,
   "models_per_item": 32,
+  "maps": 8,
   "readout": "Step 0 · 49.0% individual · 1.6% complete pairs · validation loss 7.700 nats/token"
 }
