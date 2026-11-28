@@ -5040,7 +5040,97 @@
       "seconds": "86",
       "usd_estimate": "0.003512",
       "status": "actual"
+    },
+    {
+      "date": "2026-11-28T04:47:55.842335+00:00",
+      "project": "interp",
+      "purpose": "decomp-rank-Qwen2.5-1.5B-24d9b5f2",
+      "gpu": "T4",
+      "seconds": "1750",
+      "usd_estimate": "0.43",
+      "status": "reserved"
+    },
+    {
+      "date": "2026-11-28T05:00:10.242713+00:00",
+      "project": "interp",
+      "purpose": "decomp-rank-Qwen2.5-1.5B-24d9b5f2",
+      "gpu": "T4",
+      "seconds": "735",
+      "usd_estimate": "0.180973",
+      "status": "actual"
+    },
+    {
+      "date": "2026-11-28T05:00:21.078993+00:00",
+      "project": "interp",
+      "purpose": "decomp-curves-Qwen2.5-1.5B-c24aacbd",
+      "gpu": "T4",
+      "seconds": "2650",
+      "usd_estimate": "0.65",
+      "status": "reserved"
+    },
+    {
+      "date": "2026-11-28T05:25:24.873306+00:00",
+      "project": "interp",
+      "purpose": "decomp-curves-Qwen2.5-1.5B-c24aacbd",
+      "gpu": "T4",
+      "seconds": "1504",
+      "usd_estimate": "0.368224",
+      "status": "actual"
+    },
+    {
+      "date": "2026-11-28T05:25:55.203631+00:00",
+      "project": "interp",
+      "purpose": "compile-power-draft-374e680a",
+      "gpu": "CPU",
+      "seconds": "77",
+      "usd_estimate": "0.00085084",
+      "status": "posted"
+    },
+    {
+      "date": "2026-11-28T05:25:55.203631+00:00",
+      "project": "interp",
+      "purpose": "compile-power-draft-a9263554",
+      "gpu": "CPU",
+      "seconds": "86",
+      "usd_estimate": "0.00097342",
+      "status": "posted"
+    },
+    {
+      "date": "2026-11-28T05:25:55.204166+00:00",
+      "project": "interp",
+      "purpose": "decomp-rank-Qwen2.5-1.5B-24d9b5f2",
+      "gpu": "T4",
+      "seconds": "735",
+      "usd_estimate": "0.13780557",
+      "status": "posted"
+    },
+    {
+      "date": "2026-11-28T05:25:55.204166+00:00",
+      "project": "interp",
+      "purpose": "decomp-curves-Qwen2.5-1.5B-c24aacbd",
+      "gpu": "T4",
+      "seconds": "1504",
+      "usd_estimate": "0.27912982",
+      "status": "posted"
+    },
+    {
+      "date": "2026-11-28T05:26:23.354112+00:00",
+      "project": "interp",
+      "purpose": "compile-decomp-draft-e46c6b9a",
+      "gpu": "CPU",
+      "seconds": "730",
+      "usd_estimate": "0.02",
+      "status": "reserved"
+    },
+    {
+      "date": "2026-11-28T05:27:38.227404+00:00",
+      "project": "interp",
+      "purpose": "compile-decomp-draft-e46c6b9a",
+      "gpu": "CPU",
+      "seconds": "75",
+      "usd_estimate": "0.003319",
+      "status": "actual"
     }
   ],
-  "modal_actual_usd": 2.72308263
+  "modal_actual_usd": 3.13829528
 }

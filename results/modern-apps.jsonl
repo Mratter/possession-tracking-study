@@ -43,3 +43,4 @@
 {"purpose": "compile-power-draft-a9263554", "app": "ap-rEY6UzVeqgiUJyG4CaUlPG", "seconds": 86, "returncode": 0}
 {"purpose": "decomp-rank-Qwen2.5-1.5B-24d9b5f2", "app": "ap-vlcat3HrrbyVCWJY7dVodV", "seconds": 735, "returncode": 0}
 {"purpose": "decomp-curves-Qwen2.5-1.5B-c24aacbd", "app": "ap-DPhLbSmdUJdYJQNNqrazCq", "seconds": 1504, "returncode": 0}
+{"purpose": "compile-decomp-draft-e46c6b9a", "app": "ap-hWHtD8rmUVbXZRVjarZm7A", "seconds": 75, "returncode": 0}

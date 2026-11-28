@@ -424,5 +424,47 @@
       "CPU": "0.02237366",
       "T4": "0.27234870"
     }
+  },
+  {
+    "purpose": "compile-power-draft-374e680a",
+    "app": "ap-b94DmIdKYYTPjR7VQTE9IK",
+    "usd": "0.00085084",
+    "resources": {
+      "Network Egress": "0.00000864",
+      "Memory": "0.00007426",
+      "CPU": "0.00076793"
+    }
+  },
+  {
+    "purpose": "compile-power-draft-a9263554",
+    "app": "ap-rEY6UzVeqgiUJyG4CaUlPG",
+    "usd": "0.00097342",
+    "resources": {
+      "Network Egress": "0.00000264",
+      "Memory": "0.00008263",
+      "CPU": "0.00088814"
+    }
+  },
+  {
+    "purpose": "decomp-rank-Qwen2.5-1.5B-24d9b5f2",
+    "app": "ap-vlcat3HrrbyVCWJY7dVodV",
+    "usd": "0.13780557",
+    "resources": {
+      "Network Egress": "0.00024218",
+      "Memory": "0.00656248",
+      "CPU": "0.01000520",
+      "T4": "0.12099571"
+    }
+  },
+  {
+    "purpose": "decomp-curves-Qwen2.5-1.5B-c24aacbd",
+    "app": "ap-DPhLbSmdUJdYJQNNqrazCq",
+    "usd": "0.27912982",
+    "resources": {
+      "Network Egress": "0.00017373",
+      "Memory": "0.01328898",
+      "CPU": "0.02065161",
+      "T4": "0.24501551"
+    }
   }
 ]
