@@ -54,6 +54,11 @@ def run(model, phase="behavior", ref="main", timeout=None, gpu=None):
             raise SystemExit("Reservation exceeds the $2 power-round cap")
         if phase.startswith("power-") and Path(f"results/power/{phase[6:]}.json").exists():
             return
+    if phase.startswith("decomp-") or model=="decomp-draft":
+        # Coordinator's decomposition round, 28 November: at most $2 beyond the ledger at its registration.
+        used=sum(cost for key,cost in charged.items() if key.startswith(("decomp-","compile-decomp-draft-")))
+        if used+reserve>2:
+            raise SystemExit("Reservation exceeds the $2 decomposition-round cap")
     log(limit,reserve,"reserved")
     env=dict(os.environ,UV_CACHE_DIR="E:/Flagships/_cache/uv",UV_OFFLINE="1",INTERP_GPU=gpu,
              INTERP_LIMIT=str(timeout),INTERP_CAUSAL=str(int(phase=="causal")),PYTHONUTF8="1",PYTHONIOENCODING="utf-8")
@@ -63,6 +68,8 @@ def run(model, phase="behavior", ref="main", timeout=None, gpu=None):
         entry[0]="cloud_event.py"
     if phase.startswith("power-"):
         entry=["cloud_power.py","--stage",phase[6:]]
+    if phase.startswith("decomp-"):
+        entry=["cloud_decomp.py","--stage",phase[7:]]
     proc=subprocess.run(["uv","run","--with","modal","python","-m","modal","run",*entry],env=env,capture_output=True)
     seconds=math.ceil(time.monotonic()-start)
     output=(proc.stdout+proc.stderr).decode("utf-8",errors="replace")
