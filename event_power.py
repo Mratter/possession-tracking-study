@@ -276,6 +276,32 @@ class Rows:
         return patch, clamp
 
 
+def map_order(groups):
+    """Deviation order: every name pair with the first two noun pairs first, then the rest."""
+    nouns = []
+    for n,o in groups:
+        if o not in nouns:
+            nouns.append(o)
+    first = [g for g in groups if g[1] in nouns[:2]]
+    return first+[g for g in groups if g not in first]
+
+
+@torch.inference_mode()
+def stream_maps(net, tok, toks, templates):
+    """Yield one group (both templates) at a time so a timeout keeps finished groups."""
+    fresh = lexicon(toks,templates,FRESH)
+    yield dict(lexicon=dict(discovery=lexicon(toks,templates,DISCOVERY),fresh=fresh))
+    for names,nouns in map_order(fresh["groups"]):
+        out = dict(names=names,nouns=nouns,templates={})
+        for template in (0,2):
+            t = Trace(net,tok,stories(templates,template,names,nouns))
+            g = base(t)
+            raw = t.map()[:,t.verb:]
+            g.update(event_map=pack(raw.astype(np.float32)),**final_donors(t),joint=joint_sets(t))
+            out["templates"][str(template)] = g
+        yield out
+
+
 @torch.inference_mode()
 def measure(net, tok, toks, templates, stage, plan):
     disc, fresh = lexicon(toks,templates,DISCOVERY), lexicon(toks,templates,FRESH)

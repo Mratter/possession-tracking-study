@@ -19,7 +19,7 @@ def main():
     receipts=[]
     for a in launches:
         purpose=a["purpose"]
-        rows=[r for r in report if r.object_id==a["app"] and r.description in ("interp-modern-controls","interp-private-typeset","interp-event-paths")]
+        rows=[r for r in report if r.object_id==a["app"] and r.description in ("interp-modern-controls","interp-private-typeset","interp-event-paths","interp-event-power")]
         if not rows:
             continue
         cost=sum(r.cost for r in rows)
