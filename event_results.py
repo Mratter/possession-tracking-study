@@ -168,7 +168,10 @@ def verify_paths(phase):
                 for l,p,h in original[stage]:
                     position=(len(r["tokens"][0])-1 if p==len(original["tokens"][0])-1 else
                               r["verb"] if p==original["verb"] else r["anchor"][1])
-                    mapped.add((scale(l,original["layers"],r["layers"]),position,r["heads"] if h==original["heads"]
+                    block=scale(l,original["layers"],r["layers"])
+                    if phase=="edge" and stage=="receivers":
+                        block=max(block,r["window"][1]+1)
+                    mapped.add((block,position,r["heads"] if h==original["heads"]
                                 else scale(h,original["heads"],r["heads"])))
                 assert mapped==set(map(tuple,r[stage])) and collisions==4-len(mapped)
     return stats

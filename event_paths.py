@@ -225,10 +225,11 @@ def verb_study(t,plan):
     common = dict(window=[first,last],anchor=[last,t.T-1])
     if "senders" not in plan:
         return dict(**common,**path.screen())
-    def convert(units):
-        return sorted(set((transfer(l,plan["layers"],t.L),t.T-1,
+    def convert(units,floor=0):
+        # A receiver must follow the sender window; rounding can merge them at a smaller depth.
+        return sorted(set((max(floor,transfer(l,plan["layers"],t.L)),t.T-1,
                        t.H if h==plan["heads"] else transfer(h,plan["heads"],t.H)) for l,p,h in units))
-    ss,rr = convert(plan["senders"]),convert(plan["receivers"])
+    ss,rr = convert(plan["senders"]),convert(plan["receivers"],last+1)
     assert set(ss)<=set(path.sender_pool) and all(l>last for l,p,h in rr)
     return dict(**common,senders=ss,receivers=rr,collisions=[4-len(ss),4-len(rr)],
                 **path.evaluate(ss,rr),**path.full_check(ss,rr))
