@@ -35,3 +35,5 @@
 {"purpose": "power-circuits-Qwen2.5-1.5B-b03b23f7", "app": "ap-EO1b0DPXX944mVXpz4cTzF", "seconds": 2068, "returncode": 0}
 {"purpose": "power-long-Qwen2.5-1.5B-64d74812", "app": "ap-sBc897SEGhVu5qLX91CGaX", "seconds": 808, "returncode": 0}
 {"purpose": "power-maps-Qwen2.5-1.5B-26196d25", "app": "ap-b0wYEykpWnMi53m6f4TPkl", "seconds": 2417, "returncode": 1}
+{"purpose": "power-mapstream-Qwen2.5-1.5B-ece9e99b", "app": null, "seconds": 2, "returncode": 1}
+{"purpose": "power-mapstream-Qwen2.5-1.5B-a26e61ac", "app": "ap-9fB3kFb1EYEdqJ7cAB1pvo", "seconds": 311, "returncode": 1}

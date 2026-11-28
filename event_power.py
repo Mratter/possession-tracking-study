@@ -287,11 +287,13 @@ def map_order(groups):
 
 
 @torch.inference_mode()
-def stream_maps(net, tok, toks, templates):
+def stream_maps(net, tok, toks, templates, skip=()):
     """Yield one group (both templates) at a time so a timeout keeps finished groups."""
     fresh = lexicon(toks,templates,FRESH)
     yield dict(lexicon=dict(discovery=lexicon(toks,templates,DISCOVERY),fresh=fresh))
     for names,nouns in map_order(fresh["groups"]):
+        if [list(names),list(nouns)] in [list(map(list,s)) for s in skip]:
+            continue
         out = dict(names=names,nouns=nouns,templates={})
         for template in (0,2):
             t = Trace(net,tok,stories(templates,template,names,nouns))

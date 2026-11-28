@@ -29,7 +29,7 @@ def evaluate(model,rev,small,small_rev,templates,stage,plan):
 
 @app.function(image=image,gpu="T4",cpu=(1,2),memory=(4096,24576),max_containers=1,
               timeout=int(os.environ.get("INTERP_LIMIT","1800")),startup_timeout=180,scaledown_window=2)
-def stream(model,rev,small,small_rev,templates):
+def stream(model,rev,small,small_rev,templates,skip):
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
     from event_power import stream_maps
@@ -39,7 +39,7 @@ def stream(model,rev,small,small_rev,templates):
     other = AutoTokenizer.from_pretrained(small,revision=small_rev)
     net = AutoModelForCausalLM.from_pretrained(model,revision=rev,torch_dtype=torch.float32,
                     attn_implementation="eager",device_map={"":"cuda"}).eval()
-    yield from stream_maps(net,tok,[tok,other],templates)
+    yield from stream_maps(net,tok,[tok,other],templates,skip)
 
 
 @app.local_entrypoint()
@@ -56,8 +56,13 @@ def main(stage:str):
     rev = lambda name: json.loads(Path(f"results/modern/behavior/{name}.json").read_text())["revision"]
     if stage == "mapstream":
         dest = folder/"maps.jsonl"
-        with dest.open("w") as f:
-            for part in stream.remote_gen("Qwen/Qwen2.5-1.5B",rev("Qwen2.5-1.5B"),"Qwen/Qwen2.5-0.5B",rev("Qwen2.5-0.5B"),TEMPLATES):
+        done = [json.loads(s) for s in dest.read_text().splitlines()] if dest.exists() else []
+        skip = [[d["names"],d["nouns"]] for d in done[1:]]
+        with dest.open("a" if done else "w") as f:
+            for part in stream.remote_gen("Qwen/Qwen2.5-1.5B",rev("Qwen2.5-1.5B"),"Qwen/Qwen2.5-0.5B",rev("Qwen2.5-0.5B"),TEMPLATES,skip):
+                if done and "lexicon" in part:
+                    assert part["lexicon"]==done[0]["lexicon"]
+                    continue
                 f.write(json.dumps(part,separators=(",",":"),allow_nan=False)+"\n")
                 f.flush()
                 print("group done",part.get("names"),part.get("nouns"),flush=True)
