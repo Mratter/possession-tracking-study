@@ -39,3 +39,5 @@
 {"purpose": "power-mapstream-Qwen2.5-1.5B-a26e61ac", "app": "ap-9fB3kFb1EYEdqJ7cAB1pvo", "seconds": 311, "returncode": 1}
 {"purpose": "power-mapstream-Qwen2.5-1.5B-d47428b3", "app": "ap-3uqPhK8UXdSnc5oxm3VxwN", "seconds": 51, "returncode": 1}
 {"purpose": "power-mapstream-Qwen2.5-1.5B-ec554f73", "app": "ap-C23gdsRHHIMm9OSfN0uYcz", "seconds": 1671, "returncode": 1}
+{"purpose": "compile-power-draft-374e680a", "app": "ap-b94DmIdKYYTPjR7VQTE9IK", "seconds": 77, "returncode": 0}
+{"purpose": "compile-power-draft-a9263554", "app": "ap-rEY6UzVeqgiUJyG4CaUlPG", "seconds": 86, "returncode": 0}

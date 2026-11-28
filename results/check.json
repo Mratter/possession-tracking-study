@@ -4716,7 +4716,331 @@
       "seconds": "86",
       "usd_estimate": "0.003512",
       "status": "actual"
+    },
+    {
+      "date": "2026-11-28T02:25:13.408385+00:00",
+      "project": "interp",
+      "purpose": "power-screen-Qwen2.5-1.5B-f8136989",
+      "gpu": "T4",
+      "seconds": "1450",
+      "usd_estimate": "0.36",
+      "status": "reserved"
+    },
+    {
+      "date": "2026-11-28T02:33:24.487662+00:00",
+      "project": "interp",
+      "purpose": "power-screen-Qwen2.5-1.5B-f8136989",
+      "gpu": "T4",
+      "seconds": "492",
+      "usd_estimate": "0.121802",
+      "status": "actual"
+    },
+    {
+      "date": "2026-11-28T02:33:38.712531+00:00",
+      "project": "interp",
+      "purpose": "power-circuits-Qwen2.5-1.5B-b03b23f7",
+      "gpu": "T4",
+      "seconds": "2650",
+      "usd_estimate": "0.65",
+      "status": "reserved"
+    },
+    {
+      "date": "2026-11-28T03:08:06.195512+00:00",
+      "project": "interp",
+      "purpose": "power-circuits-Qwen2.5-1.5B-b03b23f7",
+      "gpu": "T4",
+      "seconds": "2068",
+      "usd_estimate": "0.505558",
+      "status": "actual"
+    },
+    {
+      "date": "2026-11-28T03:08:06.308200+00:00",
+      "project": "interp",
+      "purpose": "power-long-Qwen2.5-1.5B-64d74812",
+      "gpu": "T4",
+      "seconds": "2650",
+      "usd_estimate": "0.65",
+      "status": "reserved"
+    },
+    {
+      "date": "2026-11-28T03:21:33.629771+00:00",
+      "project": "interp",
+      "purpose": "power-long-Qwen2.5-1.5B-64d74812",
+      "gpu": "T4",
+      "seconds": "808",
+      "usd_estimate": "0.198748",
+      "status": "actual"
+    },
+    {
+      "date": "2026-11-28T03:21:33.726938+00:00",
+      "project": "interp",
+      "purpose": "power-maps-Qwen2.5-1.5B-26196d25",
+      "gpu": "T4",
+      "seconds": "2650",
+      "usd_estimate": "0.65",
+      "status": "reserved"
+    },
+    {
+      "date": "2026-11-28T04:01:50.093193+00:00",
+      "project": "interp",
+      "purpose": "power-maps-Qwen2.5-1.5B-26196d25",
+      "gpu": "T4",
+      "seconds": "2417",
+      "usd_estimate": "0.590539",
+      "status": "actual"
+    },
+    {
+      "date": "2026-11-28T04:02:50.663750+00:00",
+      "project": "interp",
+      "purpose": "power-mapstream-Qwen2.5-1.5B-ece9e99b",
+      "gpu": "T4",
+      "seconds": "2200",
+      "usd_estimate": "0.54",
+      "status": "reserved"
+    },
+    {
+      "date": "2026-11-28T04:02:52.027073+00:00",
+      "project": "interp",
+      "purpose": "power-mapstream-Qwen2.5-1.5B-ece9e99b",
+      "gpu": "T4",
+      "seconds": "2",
+      "usd_estimate": "0.002487",
+      "status": "actual"
+    },
+    {
+      "date": "2026-11-28T04:03:08.786568+00:00",
+      "project": "interp",
+      "purpose": "power-mapstream-Qwen2.5-1.5B-a26e61ac",
+      "gpu": "T4",
+      "seconds": "2200",
+      "usd_estimate": "0.54",
+      "status": "reserved"
+    },
+    {
+      "date": "2026-11-28T04:08:19.230394+00:00",
+      "project": "interp",
+      "purpose": "power-mapstream-Qwen2.5-1.5B-a26e61ac",
+      "gpu": "T4",
+      "seconds": "311",
+      "usd_estimate": "0.077729",
+      "status": "actual"
+    },
+    {
+      "date": "2026-11-28T04:08:57.192233+00:00",
+      "project": "interp",
+      "purpose": "power-mapstream-Qwen2.5-1.5B-d47428b3",
+      "gpu": "T4",
+      "seconds": "1950",
+      "usd_estimate": "0.48",
+      "status": "reserved"
+    },
+    {
+      "date": "2026-11-28T04:09:47.688819+00:00",
+      "project": "interp",
+      "purpose": "power-mapstream-Qwen2.5-1.5B-d47428b3",
+      "gpu": "T4",
+      "seconds": "51",
+      "usd_estimate": "0.014419",
+      "status": "actual"
+    },
+    {
+      "date": "2026-11-28T04:10:03.982529+00:00",
+      "project": "interp",
+      "purpose": "power-mapstream-Qwen2.5-1.5B-ec554f73",
+      "gpu": "T4",
+      "seconds": "1900",
+      "usd_estimate": "0.47",
+      "status": "reserved"
+    },
+    {
+      "date": "2026-11-28T04:37:54.297221+00:00",
+      "project": "interp",
+      "purpose": "power-mapstream-Qwen2.5-1.5B-ec554f73",
+      "gpu": "T4",
+      "seconds": "1671",
+      "usd_estimate": "0.408889",
+      "status": "actual"
+    },
+    {
+      "date": "2026-11-28T04:38:27.763901+00:00",
+      "project": "interp",
+      "purpose": "event-map-fresh-Qwen2.5-0.5B-dff42fa0",
+      "gpu": "T4",
+      "seconds": "73",
+      "usd_estimate": "0.01019819",
+      "status": "posted"
+    },
+    {
+      "date": "2026-11-28T04:38:27.798032+00:00",
+      "project": "interp",
+      "purpose": "event-paths-fresh-Qwen2.5-0.5B-cfdfc6f0",
+      "gpu": "T4",
+      "seconds": "43",
+      "usd_estimate": "0.00654958",
+      "status": "posted"
+    },
+    {
+      "date": "2026-11-28T04:38:27.798782+00:00",
+      "project": "interp",
+      "purpose": "event-map-fresh-SmolLM2-1.7B-f19f9f93",
+      "gpu": "T4",
+      "seconds": "219",
+      "usd_estimate": "0.03945254",
+      "status": "posted"
+    },
+    {
+      "date": "2026-11-28T04:38:27.798782+00:00",
+      "project": "interp",
+      "purpose": "event-edge-discovery-Qwen2.5-1.5B-30cae515",
+      "gpu": "T4",
+      "seconds": "101",
+      "usd_estimate": "0.01752383",
+      "status": "posted"
+    },
+    {
+      "date": "2026-11-28T04:38:27.798782+00:00",
+      "project": "interp",
+      "purpose": "event-edge-fresh-Qwen2.5-1.5B-b82aab4b",
+      "gpu": "T4",
+      "seconds": "121",
+      "usd_estimate": "0.02131022",
+      "status": "posted"
+    },
+    {
+      "date": "2026-11-28T04:38:27.798782+00:00",
+      "project": "interp",
+      "purpose": "event-edge-fresh-Qwen2.5-0.5B-422336c8",
+      "gpu": "T4",
+      "seconds": "34",
+      "usd_estimate": "0.00494851",
+      "status": "posted"
+    },
+    {
+      "date": "2026-11-28T04:38:27.798782+00:00",
+      "project": "interp",
+      "purpose": "event-edge-fresh-Qwen2.5-0.5B-10b29e46",
+      "gpu": "T4",
+      "seconds": "48",
+      "usd_estimate": "0.00737167",
+      "status": "posted"
+    },
+    {
+      "date": "2026-11-28T04:38:27.798782+00:00",
+      "project": "interp",
+      "purpose": "compile-event-draft-2fe7375c",
+      "gpu": "CPU",
+      "seconds": "79",
+      "usd_estimate": "0.00090847",
+      "status": "posted"
+    },
+    {
+      "date": "2026-11-28T04:38:27.798782+00:00",
+      "project": "interp",
+      "purpose": "compile-event-draft-38e37324",
+      "gpu": "CPU",
+      "seconds": "86",
+      "usd_estimate": "0.00096190",
+      "status": "posted"
+    },
+    {
+      "date": "2026-11-28T04:38:27.798782+00:00",
+      "project": "interp",
+      "purpose": "power-screen-Qwen2.5-1.5B-f8136989",
+      "gpu": "T4",
+      "seconds": "492",
+      "usd_estimate": "0.08948344",
+      "status": "posted"
+    },
+    {
+      "date": "2026-11-28T04:38:27.798782+00:00",
+      "project": "interp",
+      "purpose": "power-circuits-Qwen2.5-1.5B-b03b23f7",
+      "gpu": "T4",
+      "seconds": "2068",
+      "usd_estimate": "0.38895176",
+      "status": "posted"
+    },
+    {
+      "date": "2026-11-28T04:38:27.799532+00:00",
+      "project": "interp",
+      "purpose": "power-long-Qwen2.5-1.5B-64d74812",
+      "gpu": "T4",
+      "seconds": "808",
+      "usd_estimate": "0.15022561",
+      "status": "posted"
+    },
+    {
+      "date": "2026-11-28T04:38:27.799532+00:00",
+      "project": "interp",
+      "purpose": "power-maps-Qwen2.5-1.5B-26196d25",
+      "gpu": "T4",
+      "seconds": "2417",
+      "usd_estimate": "0.44760364",
+      "status": "posted"
+    },
+    {
+      "date": "2026-11-28T04:38:27.799532+00:00",
+      "project": "interp",
+      "purpose": "power-mapstream-Qwen2.5-1.5B-a26e61ac",
+      "gpu": "T4",
+      "seconds": "311",
+      "usd_estimate": "0.05544877",
+      "status": "posted"
+    },
+    {
+      "date": "2026-11-28T04:38:27.799532+00:00",
+      "project": "interp",
+      "purpose": "power-mapstream-Qwen2.5-1.5B-d47428b3",
+      "gpu": "T4",
+      "seconds": "51",
+      "usd_estimate": "0.00811700",
+      "status": "posted"
+    },
+    {
+      "date": "2026-11-28T04:38:27.799532+00:00",
+      "project": "interp",
+      "purpose": "power-mapstream-Qwen2.5-1.5B-ec554f73",
+      "gpu": "T4",
+      "seconds": "1671",
+      "usd_estimate": "0.30965559",
+      "status": "posted"
+    },
+    {
+      "date": "2026-11-28T04:39:49.913878+00:00",
+      "project": "interp",
+      "purpose": "compile-power-draft-374e680a",
+      "gpu": "CPU",
+      "seconds": "730",
+      "usd_estimate": "0.02",
+      "status": "reserved"
+    },
+    {
+      "date": "2026-11-28T04:41:06.160930+00:00",
+      "project": "interp",
+      "purpose": "compile-power-draft-374e680a",
+      "gpu": "CPU",
+      "seconds": "77",
+      "usd_estimate": "0.003354",
+      "status": "actual"
+    },
+    {
+      "date": "2026-11-28T04:41:19.667861+00:00",
+      "project": "interp",
+      "purpose": "compile-power-draft-a9263554",
+      "gpu": "CPU",
+      "seconds": "730",
+      "usd_estimate": "0.02",
+      "status": "reserved"
+    },
+    {
+      "date": "2026-11-28T04:42:45.079327+00:00",
+      "project": "interp",
+      "purpose": "compile-power-draft-a9263554",
+      "gpu": "CPU",
+      "seconds": "86",
+      "usd_estimate": "0.003512",
+      "status": "actual"
     }
   ],
-  "modal_actual_usd": 1.33151691
+  "modal_actual_usd": 2.72308263
 }

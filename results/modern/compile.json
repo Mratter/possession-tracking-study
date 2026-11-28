@@ -1,13 +1,15 @@
 {
   "source_sha256": {
     "event.tex": "a9343c8711167bce5af415ef3d074b4aa20d8b6e886ed982c75fcdc2c6b2c2ca",
-    "main.tex": "26bffa0e6d20d87baf0055fa6a785d9238af08e5d859b4b49748a75479b26ad9",
+    "main.tex": "097c961d321d7c453179af1db320bb4ab96c7a0475331f791163e9df40f305d8",
     "modern.tex": "358778c6ad72d24862d79e899fef43653269374dc5f1554a3247e2d7927db78a",
+    "power.tex": "6f85113348c4c8ca6e8342753e1d6244f2e7e53bcfdbb902efbe212ccf7801ce",
     "tables.tex": "1c45423607e546c0eda4a92fd049c9b1aa4a2505df8eb04ae3896cb16fb51dac"
   },
-  "pdf_sha256": "0071a5792014c918dcac0a7125c8647e2039a9b9f5e831b51a3af132caa5cd51",
+  "pdf_sha256": "bf641eb27cebd69cd55c43166478ec1a3410ec958b0fcf7b7b467e3ade715efa",
   "log": [
-    "This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex 2026.11.28)  28 NOV 2026 02:12",
-    "Output written on main.pdf (7 pages, 233537 bytes)."
+    "This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex 2026.11.28)  28 NOV 2026 04:42",
+    "Overfull \\hbox (4.63425pt too wide) in paragraph at lines 1--12",
+    "Output written on main.pdf (8 pages, 263831 bytes)."
   ]
 }
