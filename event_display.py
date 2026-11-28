@@ -32,6 +32,14 @@ def map_views():
     return views
 
 
+def power_note():
+    path = ROOT/"results/power/summary.json"
+    if not path.exists():
+        return ""
+    c = json.loads(path.read_text())["circuits"]
+    return ", and "+" and ".join(f"{100*c[t]['verb_edge']['recovery']['value']:.1f}%" for t in ("0","2"))+" on 128 fresh pairs per template (next section)"
+
+
 def html_section():
     summary=json.loads((FOLDER/"summary.json").read_text())
     table=[]
@@ -57,7 +65,7 @@ def html_section():
           " and ".join(str(r['readout']['by_donor']['noun'][0]) for r in fresh.values())+
           ". Neither frozen route met its criterion on fresh words: the best, four verb-reading heads in blocks 15 and 16, recovered "+
           " and ".join(pct(r['recovery']) for r in summary['edges'][PRIMARY].values())+
-          " of the event contrast against a required 50%. The mechanism is localised in depth and position but not resolved into components.</p>")
+          " of the event contrast against a required 50% on 8 pairs per template"+power_note()+". The mechanism is localised in depth and position but not resolved into components.</p>")
     maps=map_views()
     options="".join(f'<option value="{i}">{v["model"]} · {v["split"]} words · {v["word"]}</option>' for i,v in enumerate(maps))
     html="""<section><h2>Where does the trade change the answer?</h2>

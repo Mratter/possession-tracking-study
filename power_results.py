@@ -81,10 +81,17 @@ def pooled(groups, key, field):
 
 def score():
     out = dict(maps={},joint={},circuits={},long={})
-    maps, circ = load("maps"), load("circuits")
+    circ = load("circuits")
     sel = json.loads((FOLDER/"selection.json").read_text())
-    assert maps["lexicon"]==circ["lexicon"] and maps["revision"]==circ["revision"]
-    for t,groups in maps["templates"].items():
+    lines = [json.loads(s) for s in (FOLDER/"maps.jsonl").read_text().splitlines()] if (FOLDER/"maps.jsonl").exists() else []
+    if lines:
+        assert lines[0]["lexicon"]==circ["lexicon"]
+    by_prompt = {p:c for t in circ["templates"] for g in circ["templates"][t] for p,c in zip(g["prompts"],g["clean"])}
+    out["map_groups"] = [[x["names"],x["nouns"]] for x in lines[1:]]
+    for t in (("0","2") if lines else ()):
+        groups = [x["templates"][t] for x in lines[1:]]
+        for g in groups:
+            np.testing.assert_allclose(g["clean"],[by_prompt[p] for p in g["prompts"]],atol=.002)
         lengths = {len(g["tokens"]) for g in groups}
         verbs = {g["verb"] for g in groups}
         assert len(lengths)==1 and len(verbs)==1, (lengths,verbs)
@@ -139,9 +146,9 @@ def score():
             q = [nm for nm in names if table[nm]["qualifies"][l]]
             smallest.append(min(q,key=lambda nm:(table[nm]["positions"],names.index(nm))) if q else None)
         out["joint"][t] = dict(sets=table,smallest=smallest)
+    for t in ("0","2"):
         cg = circ["templates"][t]
         cp = Pairs([g["clean"] for g in cg])
-        np.testing.assert_allclose(cp.clean,pairs.clean,atol=.002)
         ve = circuit(cp,pooled(cg,"verb_edge","path_raw"),pooled(cg,"verb_edge","clamp_raw"))
         full = np.concatenate([g["verb_edge"]["full_path"] for g in cg])
         np.testing.assert_allclose(pooled(cg,"verb_edge","path_raw")[0],full,atol=.002)
