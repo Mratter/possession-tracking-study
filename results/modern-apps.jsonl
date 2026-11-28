@@ -31,3 +31,4 @@
 {"purpose": "event-edge-fresh-Qwen2.5-0.5B-10b29e46", "app": "ap-wALDsIJMCEUy6rHlEPHAFT", "seconds": 48, "returncode": 0}
 {"purpose": "compile-event-draft-2fe7375c", "app": "ap-NLrF9zhrylNw2mIbEEyJWV", "seconds": 79, "returncode": 0}
 {"purpose": "compile-event-draft-38e37324", "app": "ap-sPRqSJI7zFq08TzRg6idIN", "seconds": 86, "returncode": 0}
+{"purpose": "power-screen-Qwen2.5-1.5B-f8136989", "app": "ap-h4TG98t5c4l0kKvb4ryGXV", "seconds": 492, "returncode": 0}
