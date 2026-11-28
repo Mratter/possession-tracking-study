@@ -27,7 +27,7 @@ def evaluate(model,rev,small,small_rev,templates,stage,plan):
     return dict(model=model,revision=rev,**measure(net,tok,[tok,other],templates,stage,plan))
 
 
-@app.function(image=image,gpu="T4",cpu=(1,2),memory=(4096,24576),max_containers=1,retries=0,
+@app.function(image=image,gpu="T4",cpu=(1,2),memory=(4096,24576),max_containers=1,
               timeout=int(os.environ.get("INTERP_LIMIT","1800")),startup_timeout=180,scaledown_window=2)
 def stream(model,rev,small,small_rev,templates):
     import torch
