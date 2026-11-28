@@ -61,7 +61,7 @@ def main(stage:str):
         with dest.open("a" if done else "w") as f:
             for part in stream.remote_gen("Qwen/Qwen2.5-1.5B",rev("Qwen2.5-1.5B"),"Qwen/Qwen2.5-0.5B",rev("Qwen2.5-0.5B"),TEMPLATES,skip):
                 if done and "lexicon" in part:
-                    assert part["lexicon"]==done[0]["lexicon"]
+                    assert json.loads(json.dumps(part["lexicon"]))==done[0]["lexicon"]
                     continue
                 f.write(json.dumps(part,separators=(",",":"),allow_nan=False)+"\n")
                 f.flush()
