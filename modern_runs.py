@@ -42,6 +42,9 @@ def run(model, phase="behavior", ref="main", timeout=None, gpu=None):
         used=sum(cost for key,cost in charged.items() if key.startswith(("event-","compile-event-draft-")))
         if used+reserve>5:
             raise SystemExit("Reservation exceeds the $5 follow-up cap")
+        # Owner's continuation of 27 November: at most $4 beyond the event charges on record then.
+        if used+reserve>0.31413084+4:
+            raise SystemExit("Reservation exceeds the $4 continuation cap")
         if phase.startswith("event-") and Path(f"results/event/{name}-{phase[6:]}.json").exists():
             return
     log(limit,reserve,"reserved")
