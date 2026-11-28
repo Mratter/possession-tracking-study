@@ -17,3 +17,12 @@
 {"purpose": "causal-Qwen2.5-1.5B-929c6d64", "app": "ap-4ujnd6AzzbTfr5nPLeu347", "seconds": 321, "returncode": 0}
 {"purpose": "causal-Qwen2.5-0.5B-1ffc8ee6", "app": "ap-zPCyQgcATHZmJrF1SliB29", "seconds": 107, "returncode": 0}
 {"purpose": "compile-draft-70f36978", "app": "ap-BGgdpzXk0BBLBJEUh79l0S", "seconds": 85, "returncode": 0}
+{"purpose": "event-map-discovery-Qwen2.5-1.5B-385ae7a8", "app": "ap-3zw3GxDvbBv8vGv7dNzosK", "seconds": 474, "returncode": 1}
+{"purpose": "event-map-discovery-Qwen2.5-1.5B-59cd5fed", "app": "ap-naIJKkYICgYXj61JhbxUNm", "seconds": 160, "returncode": 0}
+{"purpose": "event-paths-discovery-Qwen2.5-1.5B-94af66cf", "app": "ap-6w384OihWpRFuOVlmOMpd4", "seconds": 177, "returncode": 0}
+{"purpose": "event-map-fresh-Qwen2.5-1.5B-b117558b", "app": "ap-FN7FXAvSxzg7FVZ6Ebx3Sa", "seconds": 140, "returncode": 0}
+{"purpose": "event-paths-fresh-Qwen2.5-1.5B-8ad24ddc", "app": "ap-P2lmXn3uoo2DU4BSmyiRUI", "seconds": 114, "returncode": 0}
+{"purpose": "event-map-fresh-Qwen2.5-0.5B-dff42fa0", "app": "ap-rEqTQ5EL8LgNRJlXvcJkKo", "seconds": 73, "returncode": 0}
+{"purpose": "event-paths-fresh-Qwen2.5-0.5B-cfdfc6f0", "app": "ap-HtqydWjAAubf7p5mK10eg6", "seconds": 43, "returncode": 0}
+{"purpose": "event-map-fresh-SmolLM2-1.7B-f19f9f93", "app": "ap-DXAZtRmXNsqBqlsRdGNV09", "seconds": 219, "returncode": 0}
+{"purpose": "event-edge-discovery-Qwen2.5-1.5B-30cae515", "app": "ap-bwEU6nbYXSwJFqqEZPq7gU", "seconds": 101, "returncode": 0}

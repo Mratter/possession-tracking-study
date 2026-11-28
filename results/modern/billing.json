@@ -206,5 +206,49 @@
       "Memory": "0.00007920",
       "CPU": "0.00085824"
     }
+  },
+  {
+    "purpose": "event-map-discovery-Qwen2.5-1.5B-59cd5fed",
+    "app": "ap-naIJKkYICgYXj61JhbxUNm",
+    "usd": "0.03014557",
+    "resources": {
+      "Network Egress": "0.00027848",
+      "Memory": "0.00141614",
+      "CPU": "0.00234095",
+      "T4": "0.02611001"
+    }
+  },
+  {
+    "purpose": "event-paths-discovery-Qwen2.5-1.5B-94af66cf",
+    "app": "ap-6w384OihWpRFuOVlmOMpd4",
+    "usd": "0.01560327",
+    "resources": {
+      "Network Egress": "0.00014258",
+      "Memory": "0.00072889",
+      "CPU": "0.00129298",
+      "T4": "0.01343882"
+    }
+  },
+  {
+    "purpose": "event-map-fresh-Qwen2.5-1.5B-b117558b",
+    "app": "ap-FN7FXAvSxzg7FVZ6Ebx3Sa",
+    "usd": "0.02306207",
+    "resources": {
+      "Network Egress": "0.00015403",
+      "Memory": "0.00108444",
+      "CPU": "0.00182918",
+      "T4": "0.01999442"
+    }
+  },
+  {
+    "purpose": "event-paths-fresh-Qwen2.5-1.5B-8ad24ddc",
+    "app": "ap-P2lmXn3uoo2DU4BSmyiRUI",
+    "usd": "0.01373393",
+    "resources": {
+      "Network Egress": "0.00017248",
+      "Memory": "0.00063681",
+      "CPU": "0.00118352",
+      "T4": "0.01174113"
+    }
   }
 ]

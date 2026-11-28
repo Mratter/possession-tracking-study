@@ -186,7 +186,10 @@ def main():
                            boundary=boundary,causal=data["causal"],browser=browser,
                            model_result_bytes=sum(p.stat().st_size for p in records),
                            largest_model_result_bytes=max(p.stat().st_size for p in records))
-    report = dict(pilot=fresh["summary"], pilot_correct=sum(margin(r) > 0 for r in trials),
+    from event_results import summarize as check_event
+    event=check_event()
+    assert event==json.loads((RESULTS/"event/summary.json").read_text())
+    report = dict(event=event,pilot=fresh["summary"], pilot_correct=sum(margin(r) > 0 for r in trials),
                   pair_correct=sum(margin(a)>0 and margin(b)>0 for a,b in paired),
                   same_preferred_object=sum((a["logits"][0]-a["logits"][1])*
                                             (b["logits"][0]-b["logits"][1])>0 for a,b in paired),

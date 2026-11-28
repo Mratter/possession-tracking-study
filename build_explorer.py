@@ -76,4 +76,6 @@ story.textContent=r.prompt+' ____';answer.textContent='Candidates: '+r.objects.j
 choices.replaceChildren(...Object.entries(r.choices).map(([model,word])=>{const tr=document.createElement('tr');
 for(const [i,value] of [model,word,word===gold?'Yes':'No'].entries()){const cell=document.createElement(i?'td':'th');cell.textContent=value;tr.append(cell)}return tr}));}
 itemselect.onchange=showItem;showItem();seed.onchange=step.oninput=render;render()</script></html>"""
+from event_display import html_section
+html=html.replace("<h2>What changes when three components",html_section()+"<h2>What changes when three components")
 (root/"explorer.html").write_text(html.replace("UPDATEEFFECTS","".join(update_notes)).replace("AUDITOPTIONS",options).replace("AUDITJSON",json.dumps(audit)).replace("CONTROLROWS","".join(control_rows)).replace("CAUSALROWS","".join(causal_rows)).replace("TABLE","".join(rows)).replace("DATA",json.dumps(d["tiny"])),encoding="utf-8")

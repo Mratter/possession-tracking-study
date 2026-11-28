@@ -32,6 +32,7 @@ def baseline(r):
     assert clean.shape==donor.shape==(16,) and np.isfinite(clean).all()
     np.testing.assert_array_equal(donor,-clean[np.arange(16)^1])
     assert len({row["prompt"] for row in r["rows"]})==16
+    assert all(len(tokens)==len(r["tokens"][0]) for tokens in r["tokens"])
     assert r["replay_error"]<.002
     for i,row in enumerate(r["rows"]):
         assert row["target"]==row["query"]^row["trade"]
@@ -89,11 +90,16 @@ def path_stats(r):
     removed = B-remaining
     e95 = float(sorted(effect[1:])[37])
     c95 = float(sorted(removed[1:])[37])
-    return dict(anchor=r["anchor"],contrast=B,senders=r["senders"],receivers=r["receivers"],collisions=r["collisions"],
+    stats=dict(anchor=r["anchor"],contrast=B,senders=r["senders"],receivers=r["receivers"],collisions=r["collisions"],
                 path_effect=float(effect[0]),path95=e95,recovery=ratio(effect[0],B),
                 remaining=ratio(remaining[0],B),removed=float(removed[0]),removed95=c95,
                 clamped_mean=float(clamp[0].mean()),passed=bool(B>=.1 and effect[0]>=.5*B and
                 abs(remaining[0])<=.2*B and effect[0]>e95 and removed[0]>c95))
+    if "sender_joint_raw" in r:
+        x=(clean-array(r["sender_joint_raw"])).mean(1)
+        stats.update(sender_joint_effect=float(x[0]),sender_joint_recovery=ratio(x[0],B),
+                     sender_joint_random95=float(sorted(x[1:])[37]))
+    return stats
 
 
 def windows():
@@ -146,6 +152,7 @@ def verify_paths(phase):
             assert [r[stage+"_pool"][i] for i in ranking]==r[stage+"s"]
     for model in (PRIMARY,SMALL):
         data = read(model,phase,"fresh")
+        assert data["revision"]==read(model,"map","fresh")["revision"]
         stats[model]={t:path_stats(r) for t,r in data["templates"].items()}
         for t,r in data["templates"].items():
             ref = read(model,"map","fresh")["templates"][t]
@@ -153,9 +160,17 @@ def verify_paths(phase):
             if phase=="edge":
                 for field in ("path","clamp"):
                     np.testing.assert_allclose(array(r[field+"_raw"])[0],r["full_"+field],atol=.002)
-            if model==PRIMARY:
-                assert set(map(tuple,r["senders"]))==set(map(tuple,discovered[t]["senders"]))
-                assert set(map(tuple,r["receivers"]))==set(map(tuple,discovered[t]["receivers"]))
+            original=discovered[t]
+            def scale(n,a,b):
+                return int(np.floor(n*(b-1)/(a-1)+.5))
+            for stage,collisions in zip(("senders","receivers"),r["collisions"]):
+                mapped=set()
+                for l,p,h in original[stage]:
+                    position=(len(r["tokens"][0])-1 if p==len(original["tokens"][0])-1 else
+                              r["verb"] if p==original["verb"] else r["anchor"][1])
+                    mapped.add((scale(l,original["layers"],r["layers"]),position,r["heads"] if h==original["heads"]
+                                else scale(h,original["heads"],r["heads"])))
+                assert mapped==set(map(tuple,r[stage])) and collisions==4-len(mapped)
     return stats
 
 
@@ -171,6 +186,15 @@ def summarize():
         controls = data if model==OTHER else read(model,"edge",split)
         for t,r in data["templates"].items():
             summary["maps"][key][t]["readout"]=answer_stats(r,controls["templates"][t])
+            anchor=read(PRIMARY,"map","discovery")["templates"][t]
+            l,p=anchor["anchor"]
+            assert r["anchor"]==[int(np.floor(l*(r["layers"]-1)/(anchor["layers"]-1)+.5)),
+                                 len(r["tokens"][0])-len(anchor["tokens"][0])+p]
+            expected={"bag","doll"} if split=="discovery" else {"ring","coin"}
+            for row in r["rows"]:
+                assert set(row["objects"])==expected
+                names=("Sam","Anna") if split=="discovery" else ("Rose","John")
+                assert all(name in row["prompt"] for name in names)
     summary["family_transfer"] = all(r["event_pass"] for r in summary["maps"][OTHER+" fresh"].values())
     summary["circuit_support"] = {key:all(r["passed"] for r in summary[key][PRIMARY].values()) for key in ("paths","edges")}
     return summary

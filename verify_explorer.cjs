@@ -30,7 +30,26 @@ const assert = require('node:assert/strict');
     }
     const readout=await evaluate("seed.value='1703';step.value=0;step.dispatchEvent(new Event('input'));readout.textContent");
     assert.match(readout,/^Step 0 /);
-    const result={items:audit.length,models_per_item:Object.keys(audit[0].choices).length,readout};
+    const maps=JSON.parse(fs.readFileSync('results/event/summary.json','utf8')).maps;
+    let mapCount=0;
+    for(const [model,group] of Object.entries(maps)){
+      for(const [template,r] of Object.entries(group)){
+        const shown=await evaluate(`(()=>{mapChoice.value=${mapCount};mapChoice.dispatchEvent(new Event('change'));
+          return [mapChoice.selectedOptions[0].text,Number(blockChoice.value),Number(tokenChoice.value),cellInfo.textContent]})()`);
+        const [family,split]=model.split(' ');
+        assert.ok(shown[0].includes(family)&&shown[0].includes(split)&&shown[0].includes(template==='0'?'traded':'swap'));
+        assert.deepEqual(shown.slice(1,3),r.anchor);
+        assert.ok(shown[3].includes(r.mean_effect.toFixed(3)+' logits'));
+        const queryValue=await evaluate("donorChoice.value='query_effects';donorChoice.dispatchEvent(new Event('change'));cellInfo.textContent");
+        assert.ok(queryValue.includes(r.query_effect.toFixed(3)+' logits')||
+                  Math.abs(r.query_effect)<0.0005 && queryValue.includes('0.000 logits'));
+        await evaluate("donorChoice.value='effects';donorChoice.dispatchEvent(new Event('change'))");
+        const endpoint=await evaluate("blockChoice.selectedIndex=blockChoice.length-1;tokenChoice.selectedIndex=tokenChoice.length-1;tokenChoice.dispatchEvent(new Event('change'));cellInfo.textContent");
+        assert.ok(endpoint.includes(r.contrast>=.1?'100.0%':'undefined'));
+        mapCount++;
+      }
+    }
+    const result={items:audit.length,models_per_item:Object.keys(audit[0].choices).length,maps:mapCount,readout};
     fs.writeFileSync('results/modern/browser.json',JSON.stringify(result,null,2)+'\n');
     console.log(result);
   } finally {await call('Browser.close');socket.close();}

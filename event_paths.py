@@ -117,17 +117,19 @@ class Paths:
             return sorted(set(pool) | set(selected))
         sp,rp = matched_pool(senders,self.sender_pool),matched_pool(receivers,self.receiver_pool)
         sets = [(senders,receivers)]+[(self.matched(senders,sp,rng),self.matched(receivers,rp,rng)) for _ in range(39)]
-        faith,clamp = [],[]
+        faith,clamp,at_anchor = [],[],[]
         for off in range(0,len(sets),4):
             group = sets[off:off+4]
             ss,rr = zip(*group)
-            received = self.received(self.landmark(ss),rr)
+            anchor_values = self.landmark(ss)
+            at_anchor.extend(t.downstream(self.l,self.p,anchor_values))
+            received = self.received(anchor_values,rr)
             out = self.edit(rr,t.L,lambda slot,u:received[slot,u])
             faith.extend(t.margin(out))
             merged = [sorted(set(s+r)) for s,r in group]
             out = self.edit(merged,t.L,lambda slot,u:(self.clean(u)+self.clean(u)[t.event])*.5)
             clamp.extend(t.margin(out))
-        return dict(sets=sets,path_raw=pack(faith),clamp_raw=pack(clamp))
+        return dict(sets=sets,path_raw=pack(faith),clamp_raw=pack(clamp),sender_joint_raw=pack(at_anchor))
 
 
 def path_study(t,plan):
